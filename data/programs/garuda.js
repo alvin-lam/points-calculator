@@ -47,7 +47,7 @@ module.exports = {
   // Month the earning rules were last checked against the source.
   reviewed: "2026-11",
   code: "GA",
-  color: "#00748F",
+  color: "#243480",
   source: "https://www.garuda-indonesia.com/oc/en/garudamiles/perolehan-miles/terbang/garuda-indonesia",
   examples: [
     // Jakarta to Bali, 610 miles: Y 100% = 610.

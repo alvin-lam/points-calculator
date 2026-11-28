@@ -209,7 +209,7 @@ window.BRAND_COLORS = {
   "flyingblue:transavia": "#05CE78",
   "flyingblue:sb": "#004388",
   "frontier": "#006643",
-  "garuda": "#00748F",
+  "garuda": "#243480",
   "gol": "#FF7020",
   "hainan": "#E60012",
   "hawaiian": "#413691",

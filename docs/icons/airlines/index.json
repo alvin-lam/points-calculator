@@ -1160,8 +1160,8 @@
   "garuda": {
     "file": "icons/airlines/garuda.png",
     "title": "Garuda Indonesia logo",
-    "source": "https://www.garuda-indonesia.com/ (site header logo, from the page PDF supplied by the site owner; white logo recolored to teal, tagline and SkyTeam mark removed)",
-    "license": "Trademark of PT Garuda Indonesia (Persero) Tbk; official logo artwork",
+    "source": "https://www.garuda-indonesia.com/ (site header logo, from the page PDF supplied by the site owner; tagline and SkyTeam mark removed)",
+    "license": "Trademark of PT Garuda Indonesia (Persero) Tbk; official logo artwork, recolored to the official colors (gray text, navy to teal bird) from a reference image supplied by the site owner",
     "square": "icons/airlines/square/garuda.png",
     "circle": "icons/airlines/circle/garuda.png",
     "iconSource": "Garuda bird from the official logo, centered on white"
