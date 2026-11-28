@@ -256,7 +256,7 @@ Everything the site serves lives in `docs/`, which GitHub Pages publishes. Devel
 ```text
 docs/index.html                   The calculator page
 docs/privacy.html                 Privacy policy
-docs/airlines/<name>/index.html   One generated page per program (74)
+docs/airlines/<name>/index.html   One generated page per airline (121), plus 2 redirect pages
 docs/js/app.js                    Calculator, airline search, airport lookup and Appearance panel
 docs/js/programs.js               Earning data the browser loads (generated from data/, do not edit)
 docs/js/distance.js               Great-circle distance between two airports
@@ -279,10 +279,13 @@ README.md                         This file
 data/programs/<program>.js        One file per loyalty program: rules, code, color, source, review month, examples
 data/alliances.js                 Alliance of each program or airline, and the alliance tier for each status
 data/countries.js                 Country groups in the program menu
+data/hq-airports.js               Home airport of each airline (checked against the airport list at build)
 data/README.md                    Program file fields and how to add a program
 tools/build.js                    Builds docs/js/programs.js from data/, then runs build-pages.js
 tools/build-pages.js              Builds the program pages, sitemap.xml and robots.txt
 tools/og-image.html               Source for docs/icons/og-image.png
+.claude/agents/qc.md              QC agent: on-demand checks of display, calculations, program changes, airports and README accuracy
+.claude/agents/bug-hunter.md      Bug Hunter agent: on-demand hunt for edge cases, security and privacy issues, and hidden bugs
 ```
 
 ### Data design

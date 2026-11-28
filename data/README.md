@@ -24,6 +24,7 @@ Other files:
 
 - `alliances.js`: the alliance of each program or airline, and the alliance tier for each status.
 - `countries.js`: the country groups in the airline menu.
+- `hq-airports.js`: each airline's home airport. The build checks that each one is in the airport list.
 
 ## Rule fields
 
@@ -55,4 +56,18 @@ statuses, cards, and note (IAG).
 baseFareOnly (optional): the program earns on the base fare only, not on
 carrier-imposed fees (Southwest, Allegiant). Others earn on both.
 
+Distance options (method "distance"):
 
+- minDistance (optional): a flight shorter than this counts as this
+  distance before the class share (Thai, Copa, Ethiopian, Cedar Miles).
+  A route type can set its own (TAROM: 500 domestic, 750 international).
+- status.bonus (optional): a status bonus figured as a share of the
+  distance and added to the class miles (ShebaMiles, Cedar Miles), in
+  place of a multiplier on the earned miles.
+- bonusOnFlown (optional): the status bonus uses the actual distance
+  flown, not the minimum distance (Cedar Miles: Beirut to Cairo, 351
+  miles, earns 500 x the class share plus the bonus on 351).
+- roundParts (optional): the base and the bonus are rounded separately
+  (ShebaMiles).
+- fareType.earn (optional): one share per route type, in the order of
+  the zones (Saudia: domestic, then international).
