@@ -8,9 +8,9 @@
    - "Enjoy Exclusive Privileges on Every Journey with GarudaMiles": Gold
      and Platinum members earn 25% bonus Award Miles, only on flights
      operated by Garuda Indonesia.
-   Neither page states the distance the class share applies to, a minimum
-   or a rounding rule. The distance flown is assumed, with no minimum,
-   and the 25% bonus is applied to the miles earned. BNI co-brand card
+   The site owner confirmed that GarudaMiles is distance-based, so the
+   class share applies to the distance flown. Neither page states a
+   minimum or a rounding rule, so none is applied, and the 25% bonus is applied to the miles earned. BNI co-brand card
    rates are not published on these pages. */
 const rules = {
   name: "Garuda Indonesia | GarudaMiles",
@@ -39,7 +39,7 @@ const rules = {
     { id: "platinum", name: "Platinum", multiplier: 1.25 }
   ],
   cards: null,
-  note: "GarudaMiles earns the distance flown times the booking class share: 400% in First (F, A, P), 300% in J, 250% in C and D, 200% in I, 100% in Y, 80% in W, B, M, K and N, 30% in Q, T, V, H, S and G, 10% in L and 2% in E, U and Z. Award Miles and Tier Miles are earned the same way. Gold and Platinum members earn 25% bonus Award Miles on flights operated by Garuda Indonesia. Garuda does not state the distance basis, a minimum or rounding, so this uses the distance flown with no minimum."
+  note: "GarudaMiles earns the distance flown times the booking class share: 400% in First (F, A, P), 300% in J, 250% in C and D, 200% in I, 100% in Y, 80% in W, B, M, K and N, 30% in Q, T, V, H, S and G, 10% in L and 2% in E, U and Z. Award Miles and Tier Miles are earned the same way. Gold and Platinum members earn 25% bonus Award Miles on flights operated by Garuda Indonesia. Garuda does not state a minimum or a rounding rule, so none is applied."
 };
 
 module.exports = {

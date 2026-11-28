@@ -10,8 +10,9 @@
    - "Membership Tiers" (Tier Credit and Benefit): Silver (Elite) earns
      25% and Gold (Elite Plus) 50% more Reward Miles. The earning page
      says this is "based on the base Miles".
-   Neither page states the distance the earning rate applies to, a minimum
-   or a rounding rule. The distance flown is assumed, with no minimum.
+   The site owner confirmed that Alfursan is distance-based, so the
+   earning rate applies to the distance flown. Neither page states a
+   minimum or a rounding rule, so none is applied.
    No co-brand card is listed on these pages. */
 const rules = {
   name: "Saudia | Alfursan",
@@ -47,7 +48,7 @@ const rules = {
     { id: "gold", name: "Gold", multiplier: 1.5 }
   ],
   cards: null,
-  note: "Alfursan earns Reward Miles as a share of the distance by fare. Guest (Economy) earns 0% on Saver, 60% on Basic, 80% on Semi Flex and 110% on Flex. Business earns 175%, 225% and 250% on Basic, Semi Flex and Flex within Saudi Arabia, and 125%, 150% and 175% on international flights. First earns 350% within Saudi Arabia and 250% internationally. Silver (Elite) members earn 25% and Gold (Elite Plus) members 50% more Reward Miles. Saudia does not state the distance basis, a minimum or rounding, so this uses the distance flown with no minimum. Miles are earned on the cabin paid for, not the one flown, and children aged 2 to 11 earn 75%. Saver fares, award tickets, group tickets and many discounted tickets do not earn."
+  note: "Alfursan earns Reward Miles as a share of the distance by fare. Guest (Economy) earns 0% on Saver, 60% on Basic, 80% on Semi Flex and 110% on Flex. Business earns 175%, 225% and 250% on Basic, Semi Flex and Flex within Saudi Arabia, and 125%, 150% and 175% on international flights. First earns 350% within Saudi Arabia and 250% internationally. Silver (Elite) members earn 25% and Gold (Elite Plus) members 50% more Reward Miles. Saudia does not state a minimum or a rounding rule, so none is applied. Miles are earned on the cabin paid for, not the one flown, and children aged 2 to 11 earn 75%. Saver fares, award tickets, group tickets and many discounted tickets do not earn."
 };
 
 module.exports = {
