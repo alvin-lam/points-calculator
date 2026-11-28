@@ -34,11 +34,13 @@ const rules = {
     { id: "vip", name: "VIP", multiplier: 3 }
   ],
   // C airBaltic payment card (Citadele, Latvia, Lithuania and Estonia):
-  // 1 point per euro from the card plus 3 from airBaltic on flight tickets.
+  // 3 points per euro in total on airBaltic flights (owner's decision,
+  // matching airBaltic's "3 airBaltic Club points for every €1 spent on
+  // airBaltic flights"); 1 per euro on other purchases.
   cards: [
-    { id: "c-airbaltic", name: "C airBaltic payment card", rate: 4, bank: "Citadele (Latvia, Lithuania, Estonia)" }
+    { id: "c-airbaltic", name: "C airBaltic payment card", rate: 3, bank: "Citadele (Latvia, Lithuania, Estonia)" }
   ],
-  note: "airBaltic Club earns 1 point per euro at Club level and 3 at Executive and VIP, on the ticket's total charges, including taxes and fuel charges, and on extra services bought from airBaltic. Classic, Flex, Business Experience and Business fares add 50, 100, 150 and 200 bonus points. Only airBaltic tickets for flights operated by airBaltic earn; codeshare flights on Air France and KLM earn 1 point per euro. The C airBaltic payment card earns 1 point per euro, plus 3 more per euro from airBaltic on flight tickets, awarded after the flight."
+  note: "airBaltic Club earns 1 point per euro at Club level and 3 at Executive and VIP, on the ticket's total charges, including taxes and fuel charges, and on extra services bought from airBaltic. Classic, Flex, Business Experience and Business fares add 50, 100, 150 and 200 bonus points. Only airBaltic tickets for flights operated by airBaltic earn; codeshare flights on Air France and KLM earn 1 point per euro. The C airBaltic payment card earns 3 points per euro on airBaltic flights, and 1 per euro on other purchases."
 };
 
 module.exports = {

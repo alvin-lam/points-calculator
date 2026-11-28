@@ -27,7 +27,7 @@ const rules = {
     { id: "silver", name: "Silver", multiplier: 1.5 },
     { id: "gold", name: "Gold", multiplier: 1.75 }
   ],
-  note: "Club Tiare earns a share of the distance by booking class on Air Tahiti Nui flights: 25% (S) to 150% (Poerava Business C, J); class S earns 50% between Papeete and Paris. Classes O, X, U, I, F and R and infants under 2 earn nothing. Silver earns 50% and Gold 75% more, per the Club Tiare terms. Codeshare flights with Alaska Airlines do not earn."
+  note: "Club Tiare earns a share of the distance by booking class on Air Tahiti Nui flights: 25% (S) to 150% (Poerava Business C, J); class S earns 50% between Papeete and Paris. Classes O, X, U, I, F and R and infants under 2 earn nothing. Silver earns 50% and Gold 75% more on all the miles earned for the flight, with no cap, per the Club Tiare terms. Codeshare flights with Alaska Airlines do not earn."
 };
 
 module.exports = {
