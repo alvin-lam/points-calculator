@@ -397,6 +397,8 @@ Each card needs its current earning rate on airline purchases, confirmed from th
 Added in November 2026: Amex KrisFlyer Credit Card (Singapore Airlines and Scoot); Inbursa Aeroméxico Ascend, Elevate, Horizon and debit; Cardless TAP Miles&Go and Millennium bcp TAP Classic, Gold and Platinum; Cardless Avianca LifeMiles Amex and Amex Elite, and Bancolombia Visa LifeMiles (the Banco Popular Avianca Vuela Visa was removed, as Banco Popular closed its Avianca cards in 2022); Aktia Finnair Visa Credit by tier and Credit Light; Alpha Bank Aegean Bonus Visa Debit; Cornèrcard Miles & More (SWISS and Edelweiss); Erste and Sparkasse Austrian Miles & More Premiumcard; Beobank Brussels Airlines Explore, Horizon and Altitude; and AlRayan Bank Qatar Airways Visa Infinite and Signature.
 
 
+Co-brand cards for Garuda Indonesia (BNI), Saudia (AlFursan) and Middle East Airlines (Cedar Miles) are skipped, as the site owner decided in November 2026.
+
 The two South African Airways Voyager "$" Mastercards are Ecobank Ghana cards that earn per US dollar, so they are not home-market cards and are not shown.
 
 ### Site improvements
