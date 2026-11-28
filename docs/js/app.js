@@ -1039,6 +1039,9 @@
         // A route type can set its own minimum (TAROM: 500 domestic, 750 international).
         var minDist = (dZone && dZone.minDistance) || p.minDistance;
         var minDistUsed = minDist && dist < minDist;
+        // Some programs figure the status bonus on the actual distance,
+        // not the minimum (Cedar Miles).
+        var flown = dist;
         if (minDistUsed) dist = minDist;
         var base = dist * share;
         var minUsed = min != null && base < min;
@@ -1048,8 +1051,16 @@
         // bonus can also be added on top of the fare share (Etihad).
         if (status.bonus != null) {
           // Some programs round the base and the bonus separately (ShebaMiles).
-          points = p.roundParts ? Math.round(base) + Math.round(dist * status.bonus) : base + dist * status.bonus;
+          var bonusDist = p.bonusOnFlown ? flown : dist;
+          points = p.roundParts ? Math.round(base) + Math.round(bonusDist * status.bonus) : base + bonusDist * status.bonus;
           rateLabel = num.format(share + status.bonus) + " " + unitFor(share + status.bonus, p.unit) + " per " + unitName;
+          if (p.bonusOnFlown && minDistUsed && status.bonus) {
+            // The class share is on the minimum; the status bonus on the
+            // distance flown.
+            rateLabel = num.format(share) + " " + unitFor(share, p.unit) + " per mile on the " + num.format(minDist) +
+              " miles minimum, plus " + num.format(status.bonus) + " per mile flown for status";
+            minDistUsed = false;
+          }
         } else {
           var mult = fareType && fareType.noBonus ? 1 : (status.multiplier || 1);
           // A status can set its multiplier per route type (Philippine

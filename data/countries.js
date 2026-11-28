@@ -65,5 +65,6 @@ module.exports = [
   { id: "KE", label: "Kenya \u{1F1F0}\u{1F1EA}", codes: ["KE", "KEN"] },
   { id: "RO", label: "Romania \u{1F1F7}\u{1F1F4}", codes: ["RO", "ROU"] },
   { id: "EC", label: "Ecuador \u{1F1EA}\u{1F1E8}", codes: ["EC", "ECU"] },
-  { id: "PY", label: "Paraguay \u{1F1F5}\u{1F1FE}", codes: ["PY", "PRY"] }
+  { id: "PY", label: "Paraguay \u{1F1F5}\u{1F1FE}", codes: ["PY", "PRY"] },
+  { id: "LB", label: "Lebanon \u{1F1F1}\u{1F1E7}", codes: ["LB", "LBN"] }
 ];

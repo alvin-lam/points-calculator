@@ -1,6 +1,6 @@
 # Airline and alliance logos
 
-Logos and icons for the 117 airlines in the calculator, the 3 alliances (oneworld, SkyTeam and Star Alliance) and 7 alliance status badges. `index.json` maps each key to its files, name, source and license.
+Logos and icons for the 118 airlines in the calculator, the 3 alliances (oneworld, SkyTeam and Star Alliance) and 7 alliance status badges. `index.json` maps each key to its files, name, source and license.
 
 ## Logo sheet
 
@@ -44,7 +44,7 @@ When you replace a full logo or icon, rebuild the matching `menu/` or `small/` c
 
 - **Official files supplied by the site owner** (38 full logos), from airline and alliance media kits, including the status badges, and the UNI Air logo. The SkyTeam Elite and Elite Plus badges come from skyteam.com. The ITA Airways logo was taken from its app screen and recolored from white to blue.
 - **Wikimedia Commons** (54 full logos, including the Shenzhen Airlines file via Wikipedia). Each file page is linked in `index.json`. 25 are marked public domain on Commons; for the others, check the license on the file page.
-- **The airline's or alliance's own website** (33 full logos). The page or file is linked in `index.json`. White logos were recolored, such as Frontier in Frontier green.
+- **The airline's or alliance's own website** (34 full logos, including Middle East Airlines from the header of its Cedar Miles page). The page or file is linked in `index.json`. White logos were recolored, such as Frontier in Frontier green.
 - **Official app icons** (2 full logos): El Al and Emirates, from their App Store icons.
 
 `LICENSE.md` holds the license text for any remaining files from third-party icon sets.
