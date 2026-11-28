@@ -1156,5 +1156,23 @@
     "square": "icons/airlines/square/mea.png",
     "circle": "icons/airlines/circle/mea.png",
     "iconSource": "Cedar from the official MEA logo, centered on white"
+  },
+  "garuda": {
+    "file": "icons/airlines/garuda.png",
+    "title": "Garuda Indonesia logo",
+    "source": "https://www.garuda-indonesia.com/ (site header logo, from the page PDF supplied by the site owner; white logo recolored to teal, tagline and SkyTeam mark removed)",
+    "license": "Trademark of PT Garuda Indonesia (Persero) Tbk; official logo artwork",
+    "square": "icons/airlines/square/garuda.png",
+    "circle": "icons/airlines/circle/garuda.png",
+    "iconSource": "Garuda bird from the official logo, centered on white"
+  },
+  "saudia": {
+    "file": "icons/airlines/saudia.png",
+    "title": "Saudia logo",
+    "source": "https://www.saudia.com/ (site header logo, from the page PDF supplied by the site owner)",
+    "license": "Trademark of Saudi Arabian Airlines; official logo artwork",
+    "square": "icons/airlines/square/saudia.png",
+    "circle": "icons/airlines/circle/saudia.png",
+    "iconSource": "Emblem from the official Saudia logo, centered on white"
   }
 }

@@ -65,7 +65,11 @@ module.exports = function applyAlliances(P) {
     sas: { silver: "Elite", gold: "Elite Plus", diamond: "Elite Plus" },
     kenya: { silver: "Elite", gold: "Elite Plus", platinum: "Elite Plus" },
     // Cedar Miles: Silver is Elite; Gold and Platinum are Elite Plus.
-    mea: { silver: "Elite", gold: "Elite Plus", platinum: "Elite Plus" }
+    mea: { silver: "Elite", gold: "Elite Plus", platinum: "Elite Plus" },
+    // GarudaMiles: Silver is Elite; Gold and Platinum are Elite Plus.
+    garuda: { silver: "Elite", gold: "Elite Plus", platinum: "Elite Plus" },
+    // Alfursan: Silver is Elite and Gold is Elite Plus (Saudia's tier page).
+    saudia: { silver: "Elite", gold: "Elite Plus" }
   };
 
   // Alliance of each program, or of each airline for group programs.
@@ -78,7 +82,7 @@ module.exports = function applyAlliances(P) {
       "krisflyer", "eva:br", "lifemiles", "airnz", "turkish", "phoenix:ca",
       "milesandmore:lo", "milesandmore:ou", "copa", "aegean", "thai", "airindia", "saa", "phoenix:zh", "egyptair", "ethiopian"],
     SkyTeam: ["delta", "aeromexico", "flyingblue:af", "flyingblue:kl", "virgin", "chinaairlines:ci",
-      "korean", "aireuropa", "chinaeastern", "xiamen", "sas", "vietnam", "aerolineas", "kenya", "flyingblue:tarom", "mea"]
+      "korean", "aireuropa", "chinaeastern", "xiamen", "sas", "vietnam", "aerolineas", "kenya", "flyingblue:tarom", "mea", "garuda", "saudia"]
   };
   Object.keys(ALLIANCES).forEach(function (name) {
     ALLIANCES[name].forEach(function (key) {

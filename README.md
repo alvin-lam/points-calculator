@@ -1,6 +1,6 @@
 # Airline Points Calculator
 
-A static web app that estimates the points or miles you earn on a flight. It covers 118 airlines in 92 loyalty programs, with status levels, alliance tiers and co-branded credit cards.
+A static web app that estimates the points or miles you earn on a flight. It covers 120 airlines in 94 loyalty programs, with status levels, alliance tiers and co-branded credit cards.
 
 Live site: https://points.alltripsconsidered.com/
 
@@ -8,7 +8,7 @@ Live site: https://points.alltripsconsidered.com/
 
 ## Airlines covered
 
-118 airlines in 92 programs, grouped by country as in the program menu. Each entry shows the airline, its code and the program its flights earn in. Airlines that fly from several countries (JetSMART, LATAM, Transavia) appear under each.
+120 airlines in 94 programs, grouped by country as in the program menu. Each entry shows the airline, its code and the program its flights earn in. Airlines that fly from several countries (JetSMART, LATAM, Transavia) appear under each.
 
 - **United States:** Alaska Airlines (AS): Atmos Rewards; Allegiant Air (G4): Allways Rewards; American Airlines (AA): AAdvantage; Breeze Airways (MX): Breezy Rewards; Delta Air Lines (DL): SkyMiles; Frontier Airlines (F9): Frontier Miles; Hawaiian Airlines (HA): Atmos Rewards; JetBlue Airways (B6): TrueBlue; Southwest Airlines (WN): Rapid Rewards; United Airlines (UA): MileagePlus
 - **Canada:** Air Canada (AC): Aeroplan; Air Transat (TS): Staria; Porter Airlines (PD): VIPorter; WestJet (WS): WestJet Rewards
@@ -34,6 +34,7 @@ Live site: https://points.alltripsconsidered.com/
 - **Hong Kong:** Cathay Pacific (CX): Asia Miles; HK Express (UO): Asia Miles; Hong Kong Airlines (HX): Fortune Wings Club
 - **Iceland:** Icelandair (FI): Saga Club
 - **India:** Air India (AI): Maharaja Club; IndiGo (6E): BluChip; SpiceJet (SG): SpiceClub
+- **Indonesia:** Garuda Indonesia (GA): GarudaMiles
 - **Ireland:** Aer Lingus (EI): AerClub
 - **Israel:** El Al (LY): Matmid
 - **Italy:** Air Dolomiti (EN): Miles & More; ITA Airways (AZ): Miles & More
@@ -59,6 +60,7 @@ Live site: https://points.alltripsconsidered.com/
 - **Portugal:** TAP Air Portugal (TP): Miles&Go
 - **Qatar:** Qatar Airways (QR): Privilege Club
 - **Romania:** TAROM (RO): Flying Blue
+- **Saudi Arabia:** Saudia (SV): Alfursan
 - **Scandinavia:** SAS Scandinavian Airlines (SK): EuroBonus
 - **Singapore:** Scoot (TR): KrisFlyer; Singapore Airlines (SQ): KrisFlyer
 - **South Africa:** South African Airways (SA): Voyager
@@ -161,6 +163,8 @@ The second fee field takes each airline's own name for its charge (`carrierLabel
 - Ethiopian Airlines (ET) ShebaMiles follows Ethiopian's official Earn Miles calculator, since no written chart is published (approved as the source by the site owner). International flights earn the distance, counted as at least 500 miles (`minDistance`), times the class share: C 200%, J 150%, D 125%, P and Y, G, S, B 100%, L, V, M, K 75%, H, U, Q, T 50% and E, O, W 25%. Silver, Gold and Platinum add 25%, 75% and 100% of that distance in every class (`status.bonus`), rounded separately as the calculator does (`roundParts`). Flights within Ethiopia earn a fixed 300 (Business), 150 (Y, G, S, B) or 100 (other Economy), raised by the same share (`bonusOnFixed`). Status miles are not shown. Cards (Ethiopia): Bank of Abyssinia (50 per Br 1,000), Awash (3 per Br 100) and Hibir (5 per Br 100). Five calculator results are tests.
 - Kenya Airways (KQ) Asante Rewards earns fixed points per flight from the Reward Points Chart on Asante's Earn page (a JavaScript page, read in a headless browser): 13 regions to and from Kenya and 13 fifth-freedom routes (`method: "zone"`), by fare: Business Super Flex (J, C) 200%, Flex (I, D) 150%, Lite (Z) 100%; Economy Super Flex (Y, B) 125%, Flex (M, U, K, H) 100%, Standard (L, Q, T, E, N) 75% and Best Buy (V, R, G, W) 50%. Silver, Gold and Platinum add 50%, 75% and 100% to the base points. The chart is followed even where it lists less than the page's stated 250-point minimum (Lubumbashi to Ndola and Cape Town to Livingstone in Best Buy: 150). The official Nairobi to London example (Ruby 5,000, Silver 7,500, Gold 8,750, Platinum 10,000) is a test. Cards (Kenya): Absa Bank Asante Global Signature and Platinum credit cards, 2 points per KSh 200 on Kenya Airways purchases, from section 7 of the card terms.
 - Middle East Airlines (ME) Cedar Miles earns the sector distance flown times the booking class share, from MEA's "Earn Miles With MEA" page (supplied by the site owner as a PDF, since mea.com.lb is behind Cloudflare): 200% in Business (J, C, D, I, Z), 125% in full-fare Economy (Y, B, M) and 100% in other Economy classes (U, K, H, L, Q, T, N, R, V). Sectors under 500 miles count as 500. The tier bonus (Silver 25%, Gold 50%, Platinum 75%) is figured on the actual flown miles, not the minimum (`bonusOnFlown`). The page's table lists only B and M as full-fare Economy, but its text names Y, B and M, so Y is included. No co-brand card is listed.
+- Garuda Indonesia (GA) GarudaMiles earns the distance flown times the booking class share from the Mileage Accrual Table effective 8 September 2025: F, A, P 400%; J 300%; C, D 250%; I 200%; Y 100%; W, B, M, K, N 80%; Q, T, V, H, S, G 30%; L 10%; E, U, Z 2%. Gold and Platinum earn 25% bonus Award Miles on Garuda-operated flights. Both come from garuda-indonesia.com pages supplied by the site owner as PDFs (the site is behind Cloudflare). Garuda states no distance basis, minimum or rounding, so the distance flown is assumed, with no minimum. BNI card rates are not published there, so no card is shown.
+- Saudia (SV) Alfursan earns a share of the distance by cabin and fare brand, with separate domestic and international tables: Guest Saver 0%, Basic 60%, Semi Flex 80% and Flex 110%; Business Basic, Semi Flex and Flex 175%, 225% and 250% within Saudi Arabia and 125%, 150% and 175% internationally; First 350% and 250%. Silver (Elite) earns 25% and Gold (Elite Plus) 50% more. Both come from saudia.com pages supplied by the site owner as PDFs (saudia.com blocks automated access). Saudia states no distance basis, minimum or rounding, so the distance flown is assumed, with no minimum. Child fares (75%) are not modeled.
 - Pegasus Airlines (PC) BolBol earns 1 BolPoint per ₺2 of the total paid for the flight, taxes included, from the Pegasus BolBol General Rules and FAQ. Package upgrades, extra baggage, seats, Pegasus Cafe, Free Cancellation and pets earn at the same rate (`addonsRate`). BolBol Extra doubles the points on the lowest package fare only. Flights bought from online travel agencies and codeshare flights do not earn. Cards: ING Pegasus BolBol Premium and Classic (1 per ₺1 at Pegasus, from ING's card page).
 - SunExpress (XQ) SunExpress your benefits earns 1 Point per euro of the airfare, taxes and surcharges on flights booked through SunExpress's own channels, from its Loyalty Program Terms & Conditions (supplied as a PDF). Seats, bundles and baggage earn 1 Point per euro for Welcome, 1.5 for Silver and 1.75 for Gold (`addonsRate` per status). Points are rounded up (`roundUp`), and 1 Point is worth EUR 0.01. Agency bookings earn a fixed amount the terms do not state, so they are not covered.
 - KM Malta Airlines (KM) KMrewards earns SkyBux (1 SkyBux = EUR 0.01) as a percentage of the base fare, excluding taxes, fees and charges, by fare family: Economy Basic 1.5%, Value 2%, Plus 3% and Flex 4.5%, and Business 5.25% to 8.25%. KM Elite adds 4% (Traveller), 8% (Explorer) or 14% (Pioneer) on those SkyBux. Extras earn 2% with no tier bonus. Results round to the nearest SkyBux, as in KMrewards' Collecting Scenarios.
@@ -374,10 +378,7 @@ Each new program needs an official, complete earning table before it is built. M
 
 ### Programs to add
 
-Researched in November 2026. Each one is blocked on an official source, so a screenshot or PDF of the earning page is the quickest way to add it.
-
-- [ ] **Garuda Indonesia GarudaMiles** (Asia, SkyTeam): the official class table, effective 8 September 2025, is confirmed from a PDF of garuda-indonesia.com supplied by the site owner: F, A, P 400%; J 300%; C, D 250%; I 200%; Y 100%; W, B, M, K, N 80%; Q, T, V, H, S, G 30%; L 10%; E, U, Z 2%. Still needed: the Gold and Platinum tier bonus (the page says only that it is unchanged; +25% is from search summaries), the distance basis, any minimum and rounding, and the BNI card rates. The site is behind Cloudflare.
-- [ ] **Saudia Alfursan** (Middle East, SkyTeam): the official fare-family table is confirmed from a PDF of saudia.com supplied by the site owner. Within Saudi Arabia: Guest Saver 0%, Basic 60%, Semi Flex 80%, Flex 110%; Business Basic 175%, Semi Flex 225%, Flex 250%; First 350%. International: the same Guest rates; Business Basic 125%, Semi Flex 150%, Flex 175%; First 250%. Children 2 to 11 earn 75%. Still needed: the Silver and Gold bonus amounts (the terms say only that they earn additional Reward Miles on the base miles) and the distance basis. saudia.com blocks automated access.
+None at the moment. Garuda Indonesia, Saudia and Middle East Airlines were added in November 2026 from pages the site owner supplied.
 
 ### No earning program (checked November 2026)
 
@@ -387,7 +388,7 @@ Researched in November 2026. Each one is blocked on an official source, so a scr
 
 - [ ] **oneworld:** none left. Philippine Airlines (in the calculator) is reported to join in 2027.
 - [ ] **Star Alliance:** none left. Asiana leaves Star Alliance in December 2026 and is on the watch list.
-- [ ] **SkyTeam:** Saudia and Garuda Indonesia (both above).
+- [x] **SkyTeam:** none left. Middle East Airlines, Saudia and Garuda Indonesia were added in November 2026.
 
 ### Credit cards to add
 
@@ -400,7 +401,7 @@ The two South African Airways Voyager "$" Mastercards are Ecobank Ghana cards th
 
 ### Site improvements
 
-- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines" and "90+ loyalty programs" (118 airlines in 92 programs today). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines or 100 programs.
+- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines" and "90+ loyalty programs" (120 airlines in 94 programs today). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines or 100 programs.
 
 ### Watch list
 
