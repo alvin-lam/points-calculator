@@ -625,10 +625,26 @@
     rulesEl.value = "";
     $("rulesHint").textContent = up.hint || "These rules are announced but not yet in force. Choose them to see what the trip would earn then.";
   }
+  // Amounts typed for one currency mean nothing in another (US$500 is not
+  // ₩500), so they are cleared when the currency changes. Switching
+  // between programs in the same currency keeps them, to compare.
+  var amountsCurrency = null;
+  function clearAmountsIfCurrencyChanged() {
+    var p = current();
+    var cur = p ? (p.currency || "USD") : null;
+    if (!cur) return;
+    if (amountsCurrency && cur !== amountsCurrency) {
+      moneyEls.forEach(function (el) { var input = el.querySelector("input"); if (!input.readOnly) input.value = ""; });
+      $("extraFields").querySelectorAll("input").forEach(function (input) { input.value = ""; });
+      resultEl.hidden = true;
+    }
+    amountsCurrency = cur;
+  }
   function onProgramChange() {
     syncRulesField();
     syncAirportExamples();
     applyProgram();
+    clearAmountsIfCurrencyChanged();
   }
 
   // How the form looks before any program is chosen, so clearing the
@@ -2162,6 +2178,8 @@
   fareTypeEl.addEventListener("change", function () {
     var p = current();
     if (p) setCurrency(p.currency || "USD");
+    // A fare in another currency (GOL: reais or US dollars) clears amounts.
+    clearAmountsIfCurrencyChanged();
     resultEl.hidden = true;
   });
   directYes.addEventListener("change", function () { resultEl.hidden = true; });

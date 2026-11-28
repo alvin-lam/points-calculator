@@ -12,8 +12,9 @@ const rules = {
   // Classic or Refundable and 7 in Extra for General Members, 2 with the
   // other Basic experiences (Comfort, First, Premium Select, Delta One),
   // and none in Delta Main Basic. Medallion members earn 7, 8, 9 or 11 in
-  // Classic or Refundable (Delta's Medallion page). Their Extra rates
-  // (2 more) and Basic rates (2, as for members) are assumed.
+  // Classic or Refundable (Delta's Medallion page) and 2 with the other
+  // Basic experiences, like members (confirmed by the owner). Their Extra
+  // rates (2 more than Classic) are assumed.
   defaultFareType: "classic",
   fareTypes: [
     { id: "basic", name: "Delta Main Basic" },
@@ -35,7 +36,7 @@ const rules = {
     { id: "plat", name: "Delta SkyMiles Platinum Amex", rate: 3, bank: "American Express (US)" },
     { id: "reserve", name: "Delta SkyMiles Reserve Amex", rate: 3, bank: "American Express (US)" }
   ],
-  note: "SkyMiles are earned on base fare and carrier-imposed surcharges, and on paid upgrades and Comfort or Preferred seats. General SkyMiles Members earn 5 miles per dollar in Classic or Refundable and 7 in Extra on Delta-marketed flights. Other Basic experiences (Comfort, First, Premium Select or Delta One Basic) earn 2 miles per dollar, and Delta Main Basic earns none. Medallion members earn 7, 8, 9 or 11 in Classic or Refundable; their Extra and Basic rates here are estimates. There is no earning cap."
+  note: "SkyMiles are earned on base fare and carrier-imposed surcharges, and on paid upgrades and Comfort or Preferred seats. General SkyMiles Members earn 5 miles per dollar in Classic or Refundable and 7 in Extra on Delta-marketed flights. Other Basic experiences (Comfort, First, Premium Select or Delta One Basic) earn 2 miles per dollar, and Delta Main Basic earns none. Medallion members earn 7, 8, 9 or 11 in Classic or Refundable and 2 with the other Basic experiences; their Extra rates here are estimates. There is no earning cap."
 };
 
 module.exports = {

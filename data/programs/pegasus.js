@@ -27,7 +27,10 @@ const rules = {
   unit: "BolPoints",
   method: "spend",
   ratePer: 2,
-  // The rules earn on the total paid for the flight, airport taxes included.
+  // The rules earn on the total paid for the flight, airport taxes included:
+  // BolBol membership agreement 14.4.1.3 ("calculated on the monetary
+  // totals paid for Scheduled Flights") and 14.4.2.5 (airport taxes are
+  // among the Transportation Fare items). Checked November 2026.
   taxesEarn: true,
   noCarrier: true,
   // Higher packages and ancillaries earn 1 per TRY 2 for every member;
