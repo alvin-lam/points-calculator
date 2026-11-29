@@ -53,6 +53,10 @@ elite, and its note is added to the program note. An airline's program
 object, when present, replaces program fields such as currency,
 statuses, cards, and note (IAG).
 
+aliases (optional): other names the airline menu search matches, such
+as "SIA" for Singapore Airlines. A grouped airline can have its own.
+Names of three or more words already match their initials ("MEA").
+
 baseFareOnly (optional): the program earns on the base fare only, not on
 carrier-imposed fees (Southwest, Allegiant). Others earn on both.
 

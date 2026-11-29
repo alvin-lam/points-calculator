@@ -9,6 +9,8 @@
    oneworld in 2027. */
 const rules = {
   name: "Philippine Airlines | Mabuhay Miles",
+  // Other names people search for.
+  aliases: ["PAL"],
   programName: "Mabuhay Miles",
   country: "PH",
   currency: "PHP",

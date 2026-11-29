@@ -326,13 +326,23 @@
     .sort(function (a, b) { return a.label.localeCompare(b.label); });
   var countryOrder = pinned.concat(others);
   var CODES = window.AIRLINE_CODES || {};
-  function searchText(value, label, country, p) {
+  // Short names an airline is searched by: its aliases ("SIA"), and the
+  // initials of a name of three or more words ("Middle East Airlines":
+  // "MEA", "South African Airways": "SAA").
+  function shortNames(label, al, p) {
+    var name = label.split(" | ")[0].replace(/[()]/g, "");
+    var words = name.split(/\s+/).filter(Boolean);
+    var list = ((al ? al.aliases : p.aliases) || []).slice();
+    if (words.length >= 3) list.push(words.map(function (w) { return w.charAt(0); }).join(""));
+    return list.map(function (s) { return s.toLowerCase(); });
+  }
+  function searchText(value, label, country, p, al) {
     // Grouped airlines match on their own name, program, and code, not the
     // group's name ("Lufthansa Group"), so "luft" finds only Lufthansa.
     var group = value.indexOf(":") === -1 ? (p.name || "") : "";
     // The airline name without spaces too, so "elal" finds "El Al".
     var compact = label.split(" | ")[0].replace(/\s+/g, "");
-    return [label, compact, country.label, CODES[value] || "", p.programName || "", group].join(" ").toLowerCase();
+    return [label, compact, country.label, CODES[value] || "", p.programName || "", group].concat(shortNames(label, al, p)).join(" ").toLowerCase();
   }
   // Whether a typed word is one of the country's two- or three-letter
   // ISO codes (or "UK"), compared without regard to case.
@@ -350,8 +360,8 @@
       var choices = [];
       Object.keys(PROGRAMS).forEach(function (key) {
         var p = PROGRAMS[key];
-        var add = function (value, label) {
-          var text = searchText(value, label, c, p);
+        var add = function (value, label, al) {
+          var text = searchText(value, label, c, p, al);
           // A two-letter code matches only as a whole code (so "AA" does not
           // match every name with a double a).
           var ok = words.every(function (w) {
@@ -362,7 +372,7 @@
             if (isAnyCountryCode(w)) return false;
             return text.indexOf(w) !== -1;
           });
-          if (ok) choices.push([value, label]);
+          if (ok) choices.push([value, label, al]);
         };
         if (p.airlines) {
           // Each airline sits under its own country.
@@ -372,7 +382,7 @@
             // An airline credited to a choice of programs (Condor) is listed
             // once; the form then asks which program (creditChoice).
             if (al.menuHidden) return;
-            if (homes.indexOf(c.id) !== -1) add(key + ":" + al.id, al.menuLabel || airlineLabel(p, al));
+            if (homes.indexOf(c.id) !== -1) add(key + ":" + al.id, al.menuLabel || airlineLabel(p, al), al);
           });
         } else if ((p.countries || [p.country || "US"]).indexOf(c.id) !== -1) {
           // A single program can sit under several countries (LATAM).
@@ -390,7 +400,8 @@
       groups = groups.map(function (g) {
         var rest = g.items.filter(function (ch) {
           var name = ch[1].split(" | ")[0].toLowerCase();
-          var hit = name.indexOf(q) === 0 || name.replace(/\s+/g, "").indexOf(q.replace(/\s+/g, "")) === 0;
+          var hit = name.indexOf(q) === 0 || name.replace(/\s+/g, "").indexOf(q.replace(/\s+/g, "")) === 0 ||
+            shortNames(ch[1], ch[2], PROGRAMS[ch[0].split(":")[0]]).indexOf(q) !== -1;
           if (hit && !best.some(function (t) { return t[0] === ch[0]; })) best.push(ch);
           return !hit;
         });

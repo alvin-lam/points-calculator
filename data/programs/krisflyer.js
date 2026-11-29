@@ -1,5 +1,7 @@
 const rules = {
   name: "Singapore Airlines | KrisFlyer",
+  // Other names people search for.
+  aliases: ["SIA"],
   country: "SG",
   currency: "SGD",
   unit: "KrisFlyer miles",

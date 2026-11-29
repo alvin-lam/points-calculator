@@ -1,5 +1,7 @@
 const rules = {
   name: "Malaysia Airlines | Enrich",
+  // Other names people search for.
+  aliases: ["MAS"],
   country: "MY",
   currency: "MYR",
   unit: "Enrich Points",
