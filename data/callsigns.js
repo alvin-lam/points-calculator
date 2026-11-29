@@ -27,7 +27,7 @@ module.exports = {
   "milesandmore:lh": "LUFTHANSA", "milesandmore:ew": "EUROWINGS", "milesandmore:de": "OCEAN",
   "milesandmore:os": "AUSTRIAN", "milesandmore:lx": "SWISS", "milesandmore:sn": "BEE-LINE",
   "milesandmore:wk": "EDELWEISS", "milesandmore:en": "DOLOMITI", "milesandmore:az": "ITARROW",
-  "milesandmore:lo": "LOT", "milesandmore:ou": "CROATIA",
+  "milesandmore:lg": "LUXAIR", "milesandmore:lo": "LOT", "milesandmore:ou": "CROATIA",
   "norwegian:dy": "NORDIC", "norwegian:wf": "WIDEROE",
   // Middle East and Africa
   elal: "ELAL", emirates: "EMIRATES", etihad: "ETIHAD", qatar: "QATARI", omanair: "OMAN AIR",

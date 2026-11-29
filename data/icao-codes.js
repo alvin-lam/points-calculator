@@ -30,7 +30,7 @@ module.exports = {
   "milesandmore:lh": "DLH", "milesandmore:ew": "EWG", "milesandmore:de": "OCN",
   "milesandmore:os": "AUA", "milesandmore:lx": "SWR", "milesandmore:sn": "BEL",
   "milesandmore:wk": "EDW", "milesandmore:en": "DLA", "milesandmore:az": "ITY",
-  "milesandmore:lo": "LOT", "milesandmore:ou": "CTN",
+  "milesandmore:lg": "LGL", "milesandmore:lo": "LOT", "milesandmore:ou": "CTN",
   "norwegian:dy": "NOZ", "norwegian:wf": "WIF",
   // Middle East and Africa
   elal: "ELY", emirates: "UAE", etihad: "ETD", qatar: "QTR", omanair: "OMA",

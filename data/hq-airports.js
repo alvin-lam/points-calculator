@@ -24,7 +24,7 @@ module.exports = {
   "milesandmore:lh": "FRA", "milesandmore:ew": "CGN", "milesandmore:de": "FRA",
   "milesandmore:os": "VIE", "milesandmore:lx": "ZRH", "milesandmore:sn": "BRU",
   "milesandmore:wk": "ZRH", "milesandmore:en": "VRN", "milesandmore:az": "FCO",
-  "milesandmore:lo": "WAW", "milesandmore:ou": "ZAG",
+  "milesandmore:lg": "LUX", "milesandmore:lo": "WAW", "milesandmore:ou": "ZAG",
   // Middle East
   elal: "TLV", saa: "JNB", emirates: "DXB", etihad: "AUH", qatar: "DOH",
   // Asia

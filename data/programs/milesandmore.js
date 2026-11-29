@@ -82,6 +82,13 @@ const rules = {
     { id: "en", name: "Air Dolomiti", country: "IT", eliteRate: 6, noAlliance: true,
       program: { minPoints: 125 },
       note: "Air Dolomiti tickets (ticket number 101) and Lufthansa tickets earn at least 125 miles per flight. Air Dolomiti's own status rate has not been published, so it uses the Lufthansa rate." },
+    // Luxair: a Miles & More partner. 4 miles per euro of the ticket price,
+    // at least 125 per flight (Miles & More, as reported by aeroTELEGRAPH).
+    // Its status rate is not published, so it uses the Lufthansa rate, as
+    // the site owner decided (November 2026).
+    { id: "lg", name: "Luxair", country: "LU", eliteRate: 6, noAlliance: true,
+      program: { minPoints: 125, cards: usCards },
+      note: "Luxair flights earn 4 miles per euro of the ticket price, and at least 125 miles per flight. Luxair's own status rate has not been published, so it uses the Lufthansa rate." },
     { id: "az", name: "ITA Airways", country: "IT", program: {
       method: "distance",
       defaultFareType: "m",
@@ -206,6 +213,7 @@ module.exports = {
     sn: { code: "SN", color: "#002A5C" },
     wk: { code: "WK", color: "#B3122E", source: "https://travel-dealz.com/?p=99681" },
     en: { code: "EN", color: "#0A2E6B" },
+    lg: { code: "LG", color: "#00A1DE", source: "https://www.miles-and-more.com/be/en/program/partners/luxair.html" },
     az: { code: "AZ", color: "#0047BB", source: "https://cwsi.net/calc/az/" },
     lo: { code: "LO", color: "#11397E", source: "https://cwsi.net/fares/lot-polish-airlines/" },
     ou: { code: "OU", color: "#0D2C6C", source: "https://cwsi.net/fares/croatia-airlines/" }
