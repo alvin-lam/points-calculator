@@ -121,12 +121,13 @@ module.exports = {
   },
   // Published examples. The browser tests check each one.
   examples: [
-    // Air Macau: 1,000 miles is 1,609.344 km; Y at 110% is 1,770 km.
-    { name: "Air Macau Economy (Y)", airline: "nx", input: { fare: "yb", status: "member", fields: { distance: 1000 } }, expect: 1770 },
-    // 1,000 miles in J at 250% is 4,023 km.
-    { name: "Air Macau Business (J)", airline: "nx", input: { fare: "j", status: "member", fields: { distance: 1000 } }, expect: 4023 },
-    // 300 miles (483 km) in L is 121 km, raised to the 500 km minimum.
-    { name: "Air Macau Economy (L) minimum", airline: "nx", input: { fare: "lpn", status: "member", fields: { distance: 300 } }, expect: 500 }
+    // Distances are in kilometres, the unit PhoenixMiles counts.
+    // Air Macau: 1,609 km (1,000 miles) in Y at 110% is 1,770 km.
+    { name: "Air Macau Economy (Y)", airline: "nx", input: { fare: "yb", status: "member", fields: { distance: 1609 } }, expect: 1770 },
+    // 1,609 km in J at 250% is 4,023 km.
+    { name: "Air Macau Business (J)", airline: "nx", input: { fare: "j", status: "member", fields: { distance: 1609 } }, expect: 4023 },
+    // 483 km (300 miles) in L is 121 km, raised to the 500 km minimum.
+    { name: "Air Macau Economy (L) minimum", airline: "nx", input: { fare: "lpn", status: "member", fields: { distance: 483 } }, expect: 500 }
   ],
   rules
 };

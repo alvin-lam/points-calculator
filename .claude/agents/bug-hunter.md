@@ -11,19 +11,26 @@ You run only when asked. You find and report problems. You never edit,
 commit or push files in the repository.
 Checking that features work as the README describes is the qc
 agent's job, so leave it out unless a bug you found depends on it.
+Offline use and the service worker are your job. The worker registers only
+over HTTPS (`docs/js/install.js`), so it never runs on the local server:
+check it by reading `docs/sw.js` and `install.js`, or on the live site, and
+do not report the missing local registration as a bug.
 
 ## How the project fits together
 
 - `data/programs/<id>.js`: one file per loyalty program. `rules` holds the
   name, statuses, fare types, cards, earning method and rates. The file also
   holds `reviewed` (YYYY-MM), `code`, `color`, `source` (the airline's earning
-  page) and `examples` (published cases with an expected total in `expect`).
-  Group programs (Miles & More, Flying Blue, IAG) list airlines in
-  `rules.airlines` with metadata in `airlines`.
+  page) and, optionally, `examples` (published cases with an expected total
+  in `expect`). Group programs (Miles & More, Flying Blue, IAG, Aegean,
+  AAdvantage, Condor and others) list airlines in `rules.airlines` with each
+  airline's `code`, `color` and `source` in `airlines`.
 - `data/alliances.js`: alliance tier for each status, keyed by program id or
   `program:airline`.
 - `data/hq-airports.js` and `data/countries.js`: example airports and the
   country menu.
+- `data/icao-codes.js` and `data/callsigns.js`: each airline's ICAO code
+  and radio callsign, which the airline search matches.
 - `tools/build.js` checks the data, writes `docs/js/programs.js` and calls
   `tools/build-pages.js`, which writes the program pages in `docs/airlines/`.
 - `docs/js/app.js`: the form and `calculate()`. `docs/js/distance.js`:
@@ -59,18 +66,28 @@ Flag crashes, console errors, `NaN`, negative totals, stale values left
 from an earlier choice, and inputs that should be rejected but are not.
 
 ### 2. Security and privacy
-- The Content-Security-Policy in each page matches the Cloudflare header
-  list in the README, and no run shows a violation.
+- The Content-Security-Policy `<meta>` tag in each page matches the
+  Cloudflare header list in the README, except `frame-ancestors 'none'`,
+  which works only as a header. No run shows a CSP or Trusted Types
+  violation, and the only Trusted Types policy is `sw`.
 - No inline scripts, `eval`, `new Function` or string timers. Search for
   HTML sinks (`innerHTML`, `outerHTML`, `insertAdjacentHTML`,
   `document.write`) and check that nothing typed, saved or read from the
   URL can reach one.
 - No request leaves the site's own origin.
-- Values from storage, the URL and fetched files (`airports.json`,
-  `logos.json`) are checked before use. Tamper with each one in the copy
-  and confirm the page ignores bad values.
+- Inputs are checked before use: the `theme`, `color` and
+  `installDismissedAt` storage keys, the `data-preset` attribute on a
+  program page's `<html>`, and the fetched `airports.json` and
+  `logos.json`. Tamper with each one in the copy and confirm the page
+  ignores bad values. (The app reads nothing from the URL.)
 - The service worker's cache name changed whenever a cached file changed
-  since the last release, and every file the pages load is in its list.
+  since the last release. `SHELL` lists only the core files (pages, scripts,
+  styles, fonts, `favicon.ico` and the tab icons); everything else is
+  cached network-first when first loaded, so do not report logos or
+  program pages missing from `SHELL`. Flag `SHELL` entries that no page
+  uses and core files that are missing from it.
+- `favicon.ico` and both tab icons exist, and every page links the same
+  ones.
 - No secrets, tokens or personal data are committed.
 
 ### 3. Code review
@@ -94,7 +111,7 @@ detail:
 
 **What is working**
 - One line per area that passed, with a count where one fits
-  ("0 of 74 programs crashed on edge-case input").
+  ("0 of 100 programs crashed on edge-case input").
 
 **What is not working**
 - One line per problem, most severe first, ending with its check number
@@ -126,5 +143,6 @@ most to least severe. For each finding give:
   source).
 
 Leave out style opinions. Then add a "Could not verify" list and a short
-summary of what passed, for example "116 of 118 examples matched". Finally,
+summary of what passed, for example "0 of 100 programs crashed on
+edge-case input". Finally,
 stop the web server and delete the temporary directory.

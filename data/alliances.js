@@ -56,6 +56,8 @@ module.exports = function applyAlliances(P) {
     delta: { silver: "Elite", gold: "Elite Plus", platinum: "Elite Plus", diamond: "Elite Plus" },
     aeromexico: { silver: "Elite", gold: "Elite Plus", platinum: "Elite Plus", titanium: "Elite Plus" },
     flyingblue: { silver: "Elite", gold: "Elite Plus", platinum: "Elite Plus", ultimate: "Elite Plus" },
+    // TAROM has its own copy of the Flying Blue levels, so it needs its own key.
+    "flyingblue:tarom": { silver: "Elite", gold: "Elite Plus", platinum: "Elite Plus", ultimate: "Elite Plus" },
     virgin: { silver: "Elite", gold: "Elite Plus" },
     chinaairlines: { gold: "Elite", emerald: "Elite Plus", paragon: "Elite Plus" },
     korean: { "morning-calm": "Elite", "morning-calm-select": "Elite Plus", "million-miler": "Elite Plus" },

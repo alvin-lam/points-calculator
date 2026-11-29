@@ -20,12 +20,12 @@ const rules = {
   // Listed by status, lowest to highest. JAL Global Club (oneworld
   // Sapphire) ranks above Crystal (Ruby), though its mile bonus is smaller.
   statuses: [
-    { id: "member", name: "JMB Member", multiplier: 1 },
-    { id: "crystal", name: "JMB Crystal", multiplier: 1.55 },
+    { id: "member", name: "Member", multiplier: 1 },
+    { id: "crystal", name: "Crystal", multiplier: 1.55 },
     { id: "jgc", name: "JAL Global Club", multiplier: 1.35 },
-    { id: "sapphire", name: "JMB Sapphire", multiplier: 2.05 },
+    { id: "sapphire", name: "Sapphire", multiplier: 2.05 },
     { id: "jgc-premier", name: "JGC Premier", multiplier: 2.05 },
-    { id: "diamond", name: "JMB Diamond", multiplier: 2.3 }
+    { id: "diamond", name: "Diamond", multiplier: 2.3 }
   ],
   // US co-branded card (First National Bank of Omaha): extra miles per US
   // dollar charged for tickets bought directly from JAL.
