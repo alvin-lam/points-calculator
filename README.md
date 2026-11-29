@@ -1,6 +1,6 @@
 # Airline Points Calculator
 
-A static web app that estimates the points or miles you earn on a flight. It covers 122 airlines in 94 loyalty programs, with status levels, alliance tiers and co-branded credit cards.
+A static web app that estimates the points or miles you earn on a flight. It covers 123 airlines in 95 loyalty programs, with status levels, alliance tiers and co-branded credit cards.
 
 Live site: https://points.alltripsconsidered.com/
 
@@ -8,7 +8,7 @@ Live site: https://points.alltripsconsidered.com/
 
 ## Airlines covered
 
-122 airlines in 94 programs, grouped by country as in the program menu. Each entry shows the airline, its code and the program its flights earn in. Airlines that fly from several countries (JetSMART, LATAM, Transavia) appear under each.
+123 airlines in 95 programs, grouped by country as in the program menu. Each entry shows the airline, its code and the program its flights earn in. Airlines that fly from several countries (JetSMART, LATAM, Transavia) appear under each.
 
 - **United States:** Alaska Airlines (AS): Atmos Rewards; Allegiant Air (G4): Allways Rewards; American Airlines (AA): AAdvantage; Breeze Airways (MX): Breezy Rewards; Delta Air Lines (DL): SkyMiles; Frontier Airlines (F9): Frontier Miles; Hawaiian Airlines (HA/AS): Atmos Rewards; JetBlue Airways (B6): TrueBlue; Southwest Airlines (WN): Rapid Rewards; United Airlines (UA): MileagePlus
 - **Canada:** Air Canada (AC): Aeroplan; Air Transat (TS): Staria; Porter Airlines (PD): VIPorter; WestJet (WS): WestJet Rewards
@@ -41,7 +41,7 @@ Live site: https://points.alltripsconsidered.com/
 - **Ireland:** Aer Lingus (EI): AerClub
 - **Israel:** El Al (LY): Matmid
 - **Italy:** Air Dolomiti (EN): Miles & More; ITA Airways (AZ): Miles & More
-- **Japan:** ANA (NH): ANA Mileage Club; Japan Airlines (JL): JAL Mileage Bank; Jetstar Japan (GK): JAL Mileage Bank
+- **Japan:** ANA (NH): ANA Mileage Club; Japan Airlines (JL): JAL Mileage Bank; Jetstar Japan (GK): JAL Mileage Bank; Solaseed Air (6J): Solaseed Smile Club
 - **Jordan:** Royal Jordanian (RJ): Royal Club
 - **Kenya:** Kenya Airways (KQ): Asante Rewards
 - **Latvia:** airBaltic (BT): airBaltic Club
@@ -107,6 +107,7 @@ Every page, including each airline's page, uses the browser title "Points Calcul
 - LATAM is one entry listed under Chile, Brazil, Peru, Colombia, Ecuador and Paraguay (`countries` on a single program), with the codes LA, JJ, LP, 4C, XL and PZ. LATAM Brasil (JJ) is assumed to earn the same LATAM Pass rates, as the site owner decided, because LATAM Pass Brasil's own earning page blocks automated access.
 - Avianca is one entry listed under Colombia, Ecuador, Costa Rica, El Salvador and Guatemala, where Avianca Group has an operating airline: Avianca (AV), Avianca Ecuador (2K), Avianca Costa Rica (LR), Avianca El Salvador (which flies as AV) and Avianca Guatemala (GU). All earn on the same LifeMiles table, so they share one entry, as the site owner decided. The co-brand cards stay those issued in Colombia and the US.
 - Luxair (LG) is listed under Miles & More. It earns 4 miles per euro of the ticket price, at least 125 per flight, as reported by aeroTELEGRAPH from Miles & More (the Miles & More Luxair page blocks automated access). Its status rate is not published, so it uses the Lufthansa rate of 6 miles per euro, as the site owner decided. Luxair is not a Star Alliance member, so it shows the shared-status note. Only the US card is shown.
+- Solaseed Air (6J) Solaseed Smile Club awards a fixed number of miles per one-way flight on each of its 14 routes, at 150%, 100%, 75% or 50% of the route's base miles by fare, from the official route and fare tables on solaseedair.jp (fares from 19 May 2026). The program has no status tiers that add miles. Flights sold under an ANA codeshare number earn ANA miles instead.
 - Miles & More (Lufthansa Group), Flying Blue (Air France, KLM, and Transavia), and IAG are single programs. Each of their airlines is listed under its own country as "Airline | Program", such as "Lufthansa | Miles & More" under Germany. For Miles & More, the airline sets the status earning rate. For IAG, the airline picks the loyalty program: AerClub in euros, British Airways Club in pounds, Iberia Club in euros (Iberia and LEVEL), or Vueling Club in euros, each with its own status levels and cards.
 - After a program is chosen, an Alliance line shows the oneworld, Star Alliance or SkyTeam logo for an alliance member. Beside the Alliance field, on the same row above the level menu, an "[Alliance] Status" field shows the tier's circular badge (for example Star Alliance Gold). It is hidden for a level with no alliance tier, such as a basic member. Both logos are centered in their fields. An airline that shares an alliance airline's program without being a member (Eurowings, Air Dolomiti, Edelweiss, Discover, Transavia, LEVEL, Jetstar, HK Express) shows "Not part of [alliance]." with a line that its status is recognized on member airlines but not on its own flights. For any other airline the Alliance line is hidden.
 - The level menu is named after the program ("AAdvantage Level", "MileagePlus Level") and lists the airline's own status levels without repeating the program name ("Member", not "MileagePlus Member"; "Gold", not "Egret Gold"). Tier names that need the word stay whole, such as "Breezy 1", and base tiers named after the program ("Matmid", "Suma") are kept. China Southern, China Eastern, EVA Air, Hainan and Hong Kong Airlines drop "Card" from their levels ("Silver", not "Silver Card"), and the base Fortune Wings Club level is "Member".
@@ -392,11 +393,17 @@ Each new program needs an official, complete earning table before it is built. M
 
 ### Programs to add
 
-None at the moment. Garuda Indonesia, Saudia and Middle East Airlines were added in November 2026 from pages the site owner supplied.
+Researched in November 2026. Each one needs an official earning table, so a screenshot or PDF of the page is the quickest way to add it.
+
+- [ ] **AIR DO (HD)** (Japan): since 29 September 2026 My AIRDO earns route miles times a fare rate, and status members get 80% or 120% of flight miles as a bonus (airdo.jp, MILEAGE STARDOM). Still needed: the rate for each fare. Search summaries give Flex, Dōmin and DO Business 100%, shareholder and DO Value 75%, DO Senior 65, DO Youth 25 and job-hunting 50%, DO Sale 30%.
+- [ ] **Royal Brunei Airlines (BI)** Royal Skies: distance times a booking-class share, with Silver +50% and Gold +100%. The class table sits behind the site's mileage calculator, and search snippets conflict (120%, 60%, 30% or an older 100% and 10%).
+- [ ] **Gulf Air (GF)** Falconflyer: distance times a class share, with tier bonuses. gulfair.com publishes no class table; it says only "up to 250%" for Falcon Gold.
+- [ ] **StarFlyer (7G)** STAR LINK: route miles times a fare rate, printed on each fare page. Only normal 100%, STAR1 75% and Sora-tabi 50% are confirmed.
+- [ ] **Sun PhuQuoc Airways (9G)** Sun Signature: distance times a class and route-group rate. Only fragments of the table were found, none for flights from 13 June 2026.
 
 ### No earning program (checked November 2026)
 
-- Air Greenland (Club Timmisa is a prize draw), TUI (Smiles count only toward levels and cannot be spent), Volotea (Megavolotea is a paid discount membership), Lion Air Group (BookCabin CabinClub publishes no earning rate), French bee, SKY express, Sunclass, Greater Bay Airlines, Czech Airlines, Smartwings, Neos, Aeroitalia, Jet2, Flair, Wingo, Air Seoul and Eastar Jet.
+- Lion Air (BookCabin CabinClub publishes no earning rate; it works like an in-app cashback club), Air Cairo (no program, and its flights do not earn EgyptAir Plus), Thai VietJet (SkyJoy covers only VietJet-operated flights), Air Vanuatu (liquidated in 2024; domestic flights only since, with no program), Jetstar Asia (closed on 31 July 2025), Air Greenland (Club Timmisa is a prize draw), TUI (Smiles count only toward levels and cannot be spent), Volotea (Megavolotea is a paid discount membership), French bee, SKY express, Sunclass, Greater Bay Airlines, Czech Airlines, Smartwings, Neos, Aeroitalia, Jet2, Flair, Wingo, Air Seoul and Eastar Jet.
 
 ### Alliance members not yet in the calculator
 
@@ -417,7 +424,7 @@ The two South African Airways Voyager "$" Mastercards are Ecobank Ghana cards th
 
 ### Site improvements
 
-- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines" and "90+ loyalty programs" (122 airlines in 94 programs today). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines or 100 programs.
+- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines" and "90+ loyalty programs" (123 airlines in 95 programs today). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines or 100 programs.
 
 ### Watch list
 

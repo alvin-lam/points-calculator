@@ -1174,5 +1174,14 @@
     "square": "icons/airlines/square/saudia.png",
     "circle": "icons/airlines/circle/saudia.png",
     "iconSource": "Emblem from the official Saudia logo, centered on white"
+  },
+  "solaseed": {
+    "file": "icons/airlines/solaseed.png",
+    "title": "Solaseed Air logo",
+    "source": "https://www.solaseedair.jp/ (site header logo, logo_s.svg)",
+    "license": "Trademark of Solaseed Air Inc.; official logo artwork",
+    "square": "icons/airlines/square/solaseed.png",
+    "circle": "icons/airlines/circle/solaseed.png",
+    "iconSource": "Smile mark from the official Solaseed Air logo, centered on white"
   }
 }
