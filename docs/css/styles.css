@@ -90,6 +90,10 @@ h1 { font-size: 24px; margin: 0 0 4px; }
    the second is hidden, the first takes the full width. */
 .field-pair { display: flex; gap: 12px; }
 .field-pair > .field { flex: 1 1 0; }
+/* The alliance logo always sits in the left half, with the alliance status
+   on the right, even when there is no status. A non-member's note (text)
+   takes the full row. */
+.alliance-pair:has(#allianceValue.logo-value) > .field { flex: 0 0 calc(50% - 6px); }
 label { font-weight: 600; margin-bottom: 6px; }
 .field-label { font-weight: 600; margin-bottom: 6px; }
 .static-value {
