@@ -297,10 +297,10 @@
     // A level with no alliance tier (a basic member) shows no status.
     if (!st || !st.alliance) { field.hidden = true; return; }
     $("allianceStatusLabel").textContent = alliance + " Status";
-    // The alliance tier shows as its circle badge.
+    // The alliance tier shows as its wordmark ("Priority Ruby", "ELITE PLUS", "Gold").
     var key = ALLIANCE_KEYS[alliance];
     showLogo($("allianceStatusValue"), key ? "status:" + key + ":" + st.alliance.toLowerCase().replace(/\s+/g, "-") : null,
-      "circle", alliance + " " + st.alliance, st.alliance);
+      "wordmark", alliance + " " + st.alliance, st.alliance);
     field.hidden = false;
   }
 

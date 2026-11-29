@@ -52,6 +52,12 @@ const beCards = [
   { id: "beobank-horizon", name: "Beobank Brussels Airlines Horizon Mastercard", rate: 2, bank: "Beobank (Belgium)" },
   { id: "beobank-altitude", name: "Beobank Brussels Airlines Altitude Mastercard", rate: 2, bank: "Beobank (Belgium)" }
 ];
+// Luxembourg card (Spuerkeess): 1 award mile per 2 euros spent, with no
+// extra for Luxair purchases. From
+// https://www.spuerkeess.lu/en/private-customers/daily-management/miles/the-benefits/
+const luCards = [
+  { id: "spuerkeess-luxair", name: "Miles & More Luxair Visa", rate: 1 / 2, per: 2, bank: "Spuerkeess (Luxembourg)" }
+];
 
 const rules = {
   name: "Lufthansa Group | Miles & More",
@@ -88,7 +94,7 @@ const rules = {
     // euro. Luxair's Miles & More page lists "Min. 25% more Miles" for
     // Frequent Traveller, Senator and HON Circle (luxair.lu, November 2026).
     { id: "lg", name: "Luxair", country: "LU", eliteRate: 5, noAlliance: true,
-      program: { minPoints: 125, cards: usCards },
+      program: { minPoints: 125, cards: usCards.concat(luCards) },
       note: "Luxair flights earn 4 miles per euro of the ticket price, and at least 125 miles per flight. Status members get a 25% bonus on Luxair, for 5 miles per euro." },
     { id: "az", name: "ITA Airways", country: "IT", program: {
       method: "distance",
@@ -129,7 +135,7 @@ const rules = {
   // calculator asks for the international/national surcharge separately.
   carrierLabel: "International/National Surcharge",
   carrierHint: "The surcharge levied by the airline (YQ/YR), entered separately from taxes. It earns miles like the fare.",
-  note: "Miles & More earns award miles per euro of the ticket price plus the airline's surcharges, not by distance: 4 per euro for members. Frequent Traveller, Senator, and HON Circle earn 6 per euro on Lufthansa, SWISS, Austrian, Brussels, and Air Dolomiti, and 5 on Eurowings, Discover, and Luxair. Eurowings, Air Dolomiti, and Luxair flights earn at least 125 miles. Taxes, fees and product or service charges do not earn. Enter fares in euros. The US Barclays card earns per US dollar charged. Lufthansa, Eurowings and Discover also list the German Deutsche Bank Miles & More credit cards, which earn 1 mile per 2 euros. SWISS and Edelweiss list the Swiss Swisscard SWISS Miles & More cards, which earn per CHF 2: 1.5, 2 or 2.4 miles on the Classic, Gold or Platinum American Express, and 0.6, 0.8 or 1 on the matching Visa or Mastercard. They also list the Cornèrcard Miles & More cards, which earn per CHF 2 in Swiss francs: 0.8, 1 or 1.2 miles on the Classic, Gold or Platinum Visa, and 2, 2 or 2.4 on the matching Diners Club card. Austrian lists the Austrian Miles & More Premiumcard from Erste Bank and Sparkasse, which earns 1 mile per 1.50 euros plus 1 bonus mile per euro spent on austrian.com. Brussels Airlines lists the Belgian Beobank Brussels Airlines Mastercards, which earn 2 miles per euro spent with Brussels Airlines."
+  note: "Miles & More earns award miles per euro of the ticket price plus the airline's surcharges, not by distance: 4 per euro for members. Frequent Traveller, Senator, and HON Circle earn 6 per euro on Lufthansa, SWISS, Austrian, Brussels, and Air Dolomiti, and 5 on Eurowings, Discover and Luxair. Eurowings, Air Dolomiti and Luxair flights earn at least 125 miles. Taxes, fees and product or service charges do not earn. Enter fares in euros. The US Barclays card earns per US dollar charged. Lufthansa, Eurowings and Discover also list the German Deutsche Bank Miles & More credit cards, which earn 1 mile per 2 euros. SWISS and Edelweiss list the Swiss Swisscard SWISS Miles & More cards, which earn per CHF 2: 1.5, 2 or 2.4 miles on the Classic, Gold or Platinum American Express, and 0.6, 0.8 or 1 on the matching Visa or Mastercard. They also list the Cornèrcard Miles & More cards, which earn per CHF 2 in Swiss francs: 0.8, 1 or 1.2 miles on the Classic, Gold or Platinum Visa, and 2, 2 or 2.4 on the matching Diners Club card. Austrian lists the Austrian Miles & More Premiumcard from Erste Bank and Sparkasse, which earns 1 mile per 1.50 euros plus 1 bonus mile per euro spent on austrian.com. Brussels Airlines lists the Belgian Beobank Brussels Airlines Mastercards, which earn 2 miles per euro spent with Brussels Airlines. Luxair lists the Luxembourg Spuerkeess Miles & More Luxair Visa, which earns 1 mile per 2 euros."
 };
 
 /* LOT and Croatia Airlines credit to Miles & More; they join that program

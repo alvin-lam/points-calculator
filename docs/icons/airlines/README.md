@@ -1,6 +1,6 @@
 # Airline and alliance logos
 
-Logos and icons for the 128 airlines in the calculator, the 3 alliances (oneworld, SkyTeam and Star Alliance) and 7 alliance status badges. `index.json` maps each key to its files, name, source and license.
+Logos and icons for the 130 airlines in the calculator, the 3 alliances (oneworld, SkyTeam and Star Alliance) and 7 alliance status badges. `index.json` maps each key to its files, name, source and license.
 
 ## Logo sheet
 
@@ -26,7 +26,7 @@ The site itself loads two smaller copies, listed in `js/logos.json`:
 
 - `menu/`: 64 by 64 copies of the circular icons, shown at 24 pixels beside each airline in the program menu.
 - `small/`: the full logos shrunk to fit 480 by 96 pixels. Airline logos show on the result card, and alliance logos show in the form's Alliance field.
-- `circle/`: the status badges' circular icons show in the form's "[Alliance] Status" field, for levels with an alliance tier.
+- `wordmark/`: the tier part of each official status badge, cropped below the alliance logo, shown in the form's "[Alliance] Status" field: "Priority" with its color mark (oneworld), "ELITE" and "ELITE PLUS" (SkyTeam), and the "SILVER" and "GOLD" panels (Star Alliance).
 
 The same icons are used in light and dark mode. On the result, logos sit on a white panel. In the form, alliance logos and badges show without a box, with a white backing only in dark mode, so they stay readable.
 
@@ -42,7 +42,7 @@ When you replace a full logo or icon, rebuild the matching `menu/` or `small/` c
 
 ## Sources
 
-- **Official files supplied by the site owner** (45 full logos), from airline and alliance media kits, including the status badges, and logo files or page PDFs the site owner sent (UNI Air, Olympic Air, AIR DO, Gulf Air, Shanghai Airlines, Middle East Airlines, Saudia and Garuda Indonesia). The SkyTeam Elite and Elite Plus badges come from skyteam.com. The ITA Airways logo was taken from its app screen and recolored from white to blue.
+- **Official files supplied by the site owner** (47 full logos), from airline and alliance media kits, including the status badges, and logo files or page PDFs the site owner sent (UNI Air, Olympic Air, AIR DO, Gulf Air, Shanghai Airlines, Luxair, Juneyao Air, Middle East Airlines, Saudia and Garuda Indonesia). The SkyTeam Elite and Elite Plus badges come from skyteam.com. The ITA Airways logo was taken from its app screen and recolored from white to blue.
 - **Wikimedia Commons** (54 full logos, including the Shenzhen Airlines file via Wikipedia). Each file page is linked in `index.json`. 25 are marked public domain on Commons; for the others, check the license on the file page.
 - **The airline's or alliance's own website** (36 full logos, including Solaseed Air, Royal Brunei Airlines and StarFlyer from their site headers; StarFlyer's white logo is shown in black). The page or file is linked in `index.json`. White logos were recolored, such as Frontier in Frontier green.
 - **Official app icons** (2 full logos): El Al and Emirates, from their App Store icons.
