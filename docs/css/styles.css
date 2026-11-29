@@ -109,13 +109,17 @@ label { font-weight: 600; margin-bottom: 6px; }
 .static-value.logo-value { display: flex; align-items: center; justify-content: center; padding: 0; border: 0; }
 .static-value.logo-logo img { display: block; height: 40px; width: auto; max-width: 100%; }
 .static-value.logo-circle img { display: block; width: 48px; height: 48px; border-radius: 50%; }
+/* Alliance status wordmarks ("Priority Ruby", "ELITE PLUS", "Gold"). */
+.static-value.logo-wordmark img { display: block; height: 30px; width: auto; max-width: 100%; }
 /* Dark logos need a light backing on the dark theme. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .static-value.logo-logo img { padding: 4px 10px; box-sizing: border-box; border-radius: 6px; background: #fff; }
   :root:not([data-theme="light"]) .static-value.logo-circle img { background: #fff; }
+  :root:not([data-theme="light"]) .static-value.logo-wordmark img { padding: 6px 10px; box-sizing: content-box; border-radius: 6px; background: #fff; }
 }
 :root[data-theme="dark"] .static-value.logo-logo img { padding: 4px 10px; box-sizing: border-box; border-radius: 6px; background: #fff; }
 :root[data-theme="dark"] .static-value.logo-circle img { background: #fff; }
+:root[data-theme="dark"] .static-value.logo-wordmark img { padding: 6px 10px; box-sizing: content-box; border-radius: 6px; background: #fff; }
 small { color: var(--muted); margin-top: 4px; font-size: 0.85rem; }
 
 

@@ -26,7 +26,7 @@ The site itself loads two smaller copies, listed in `js/logos.json`:
 
 - `menu/`: 64 by 64 copies of the circular icons, shown at 24 pixels beside each airline in the program menu.
 - `small/`: the full logos shrunk to fit 480 by 96 pixels. Airline logos show on the result card, and alliance logos show in the form's Alliance field.
-- `circle/`: the status badges' circular icons show in the form's "[Alliance] Status" field, for levels with an alliance tier.
+- `wordmark/`: text-only wordmarks for the alliance statuses (Inter Bold, in each tier's color), shown in the form's "[Alliance] Status" field: "Priority Ruby", "Priority Sapphire" and "Priority Emerald" (oneworld), "ELITE" and "ELITE PLUS" (SkyTeam), and "Silver" and "Gold" (Star Alliance).
 
 The same icons are used in light and dark mode. On the result, logos sit on a white panel. In the form, alliance logos and badges show without a box, with a white backing only in dark mode, so they stay readable.
 
