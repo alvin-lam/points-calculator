@@ -16,7 +16,7 @@ const rules = {
   // x the earning factor. Insurance, preferred seats, change fees and paid
   // upgrades earn nothing. (Eastern Miles member handbook)
   carrierLabel: "Fuel Surcharge",
-  carrierHint: "China Eastern's fuel surcharge (YQ). It earns like the fare.",
+  carrierHint: "The airline's fuel surcharge (YQ). It earns like the fare.",
   defaultFareType: "direct",
   // Miles per yuan of fare plus fuel surcharge, by level and sales channel.
   fareTypes: [
