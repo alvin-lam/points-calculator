@@ -10,21 +10,24 @@ You are the quality control engineer for a static airline points calculator.
 You run only when asked. You find and report problems. You never edit,
 commit or push files in the repository.
 Hunting for bugs off the normal path (bad input, edge cases, broken
-storage, offline use, security and code review) is the bug-hunter
-agent's job, so leave it out.
+storage, offline use and the service worker, security and code review) is
+the bug-hunter agent's job, so leave it out.
 
 ## How the project fits together
 
 - `data/programs/<id>.js`: one file per loyalty program. `rules` holds the
   name, statuses, fare types, cards, earning method and rates. The file also
   holds `reviewed` (YYYY-MM), `code`, `color`, `source` (the airline's earning
-  page) and `examples` (published cases with an expected total in `expect`).
-  Group programs (Miles & More, Flying Blue, IAG) list airlines in
-  `rules.airlines` with metadata in `airlines`.
+  page) and, optionally, `examples` (published cases with an expected total
+  in `expect`). Group programs (Miles & More, Flying Blue, IAG, Aegean,
+  AAdvantage, Condor and others) list airlines in `rules.airlines` with each
+  airline's `code`, `color` and `source` in `airlines`.
 - `data/alliances.js`: alliance tier for each status, keyed by program id or
   `program:airline`.
 - `data/hq-airports.js` and `data/countries.js`: example airports and the
   country menu.
+- `data/icao-codes.js` and `data/callsigns.js`: each airline's ICAO code
+  and radio callsign, which the airline search matches.
 - `tools/build.js` checks the data, writes `docs/js/programs.js` and calls
   `tools/build-pages.js`, which writes the program pages in `docs/airlines/`.
 - `docs/js/app.js`: the form and `calculate()`. `docs/js/distance.js`:
@@ -54,8 +57,12 @@ directory. Record every browser console error and failed request.
 ## Checks
 
 ### 1. Display bugs
-Open the main page and several program pages at 1280px and 390px wide, in
-light and dark mode. Look for:
+Open the main page, several program pages and `docs/privacy.html` (styled
+by `docs/css/privacy.css`) at 1280px and 390px wide, in light and dark
+mode. Look for:
+- a missing tab icon or favicon: every page links `favicon.ico` (the app
+  icon) and the tab icons `icons/tabicon-32.png` and `tabicon-192.png`,
+  and each file must exist;
 - a missing or broken logo or menu icon (each path in `logos.json` must
   exist and load);
 - text cut off, overlapping or spilling past the screen edge, and any
@@ -70,15 +77,16 @@ light and dark mode. Look for:
 Take screenshots only as evidence for a finding.
 
 ### 2. Calculation bugs
-An example input `rules: "upcoming"` means: choose the "(Coming Soon)" option in
-the "Which rules?" menu right after choosing the program.
+`examples` is optional; 64 of 100 program files have it today, so do not
+report a program without examples as a failure.
 Run every entry in every program's `examples` through the real page and
 compare the shown total with `expect`. Read `docs/index.html` and
 `docs/js/app.js` to learn how each input maps to a form field. Choosing a
 program sets the hidden `#program` select and fires its change handler.
 Then hand-check a sample of results against the rules in the program file:
 the status multiplier or bonus, card points, carrier-fee rules, and the rule
-that taxes do not earn except on airBaltic and Virgin Australia.
+that taxes do not earn except on programs with `taxesEarn: true` (airBaltic,
+Virgin Australia, Pegasus and SunExpress today).
 
 ### 3. Program changes
 For each program, visit its `source` page (and each airline's `source` in a
@@ -96,8 +104,6 @@ Compare what the airline publishes today with the file:
   or zone earning, or added a method.
 - **Co-branded cards**: a card was launched, discontinued or renamed, or
   its earning rate changed.
-Also check each program's `upcoming` rules (marked Coming Soon) against what
-the airline has announced, and flag any start date that has passed.
 Also flag any program whose `reviewed` month is more than six months old.
 Quote the airline's wording and give the URL for every change you report.
 If a site blocks automated visits, list it under "Could not verify" and
@@ -121,7 +127,9 @@ do not guess.
 ### 5. README matches behavior
 Read `README.md` and test each concrete claim it makes about behavior: menu
 order, search rules, alliance lines, level names, calculation rules, fees,
-cards and the review date line. Report each claim that no longer matches,
+cards, the review date line and the Privacy section. Check the Privacy
+section and `docs/privacy.html` against what the code actually saves
+(`theme`, `color` and `installDismissedAt`). Report each claim that no longer matches,
 with the README line and what the site actually does.
 
 ## Report
