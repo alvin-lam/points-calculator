@@ -16,7 +16,7 @@ module.exports = {
   "american:ja": "ROCKSMART", lifemiles: "AVIANCA", skyairline: "AEROSKY",
   latam: "LAN CHILE/TAM/LAN PERU/LAN COLOMBIA/LAN ECUADOR/PARAGUAYA",
   // Europe
-  aegean: "AEGEAN", airbaltic: "AIR BALTIC", aireuropa: "EUROPA", finnair: "FINNAIR",
+  "aegean:a3": "AEGEAN", "aegean:oa": "OLYMPIC", airbaltic: "AIR BALTIC", aireuropa: "EUROPA", finnair: "FINNAIR",
   icelandair: "ICEAIR", kmmalta: "SKY KNIGHT", loganair: "LOGAN", sas: "SCANDINAVIAN",
   tap: "AIR PORTUGAL", virgin: "VIRGIN", pegasus: "SUNTURK", sunexpress: "SUNEXPRESS",
   turkish: "TURKISH",

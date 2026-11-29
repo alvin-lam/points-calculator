@@ -80,7 +80,7 @@ module.exports = function applyAlliances(P) {
     "Star Alliance": ["united", "aircanada", "milesandmore:lh", "milesandmore:lx",
       "milesandmore:os", "milesandmore:sn", "milesandmore:az", "tap", "ana",
       "krisflyer", "eva:br", "lifemiles", "airnz", "turkish", "phoenix:ca",
-      "milesandmore:lo", "milesandmore:ou", "copa", "aegean", "thai", "airindia", "saa", "phoenix:zh", "egyptair", "ethiopian"],
+      "milesandmore:lo", "milesandmore:ou", "copa", "aegean:a3", "thai", "airindia", "saa", "phoenix:zh", "egyptair", "ethiopian"],
     SkyTeam: ["delta", "aeromexico", "flyingblue:af", "flyingblue:kl", "virgin", "chinaairlines:ci",
       "korean", "aireuropa", "chinaeastern", "xiamen", "sas", "vietnam", "aerolineas", "kenya", "flyingblue:tarom", "mea", "garuda", "saudia"]
   };

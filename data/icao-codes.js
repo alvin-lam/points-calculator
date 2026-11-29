@@ -19,7 +19,7 @@ module.exports = {
   "american:ja": "JAT", lifemiles: "AVA/GLG/LRC/TAI/GUG", skyairline: "SKU",
   latam: "LAN/TAM/LPE/ARE/LNE/LAP",
   // Europe
-  aegean: "AEE", airbaltic: "BTI", aireuropa: "AEA", finnair: "FIN",
+  "aegean:a3": "AEE", "aegean:oa": "OAL", airbaltic: "BTI", aireuropa: "AEA", finnair: "FIN",
   icelandair: "ICE", kmmalta: "KMM", loganair: "LOG", sas: "SAS",
   tap: "TAP", virgin: "VIR", pegasus: "PGT", sunexpress: "SXS",
   turkish: "THY",

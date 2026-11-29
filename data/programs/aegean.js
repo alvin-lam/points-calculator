@@ -18,6 +18,12 @@ const dom = ["domestic"], intl = ["international"];
 const rules = {
   name: "Aegean Airlines | Miles+Bonus",
   programName: "Miles+Bonus",
+  // Olympic Air, Aegean's regional subsidiary, earns on the same tables.
+  // It is not a Star Alliance member itself.
+  airlines: [
+    { id: "a3", name: "Aegean Airlines", country: "GR" },
+    { id: "oa", name: "Olympic Air", country: "GR" }
+  ],
   country: "GR",
   currency: "EUR",
   unit: "miles",
@@ -79,17 +85,19 @@ module.exports = {
   id: "aegean",
   // Month the earning rules were last checked against the source.
   reviewed: "2026-11",
-  code: "A3",
-  color: "#0B2E59",
-  source: "https://en.aegeanair.com/milesandbonus/partners-v1/airlines/aegean/",
+  // Two-letter code, brand color, and source page for each airline.
+  airlines: {
+    a3: { code: "A3", color: "#0B2E59", source: "https://en.aegeanair.com/milesandbonus/partners-v1/airlines/aegean/" },
+    oa: { code: "OA", color: "#0B2E59", source: "https://en.aegeanair.com/milesandbonus/partners-v1/airlines/aegean/" }
+  },
   // From Aegean's domestic earning table.
   examples: [
-    { name: "Aegean domestic Business", input: { fare: "business", zone: "domestic" }, expect: 1200 },
-    { name: "Aegean domestic Comfort Flex (Y), Gold", input: { fare: "comfort-dh", status: "gold", zone: "domestic" }, expect: 1200 },
-    { name: "Aegean domestic Light (U, P, T)", input: { fare: "light-dl", zone: "domestic" }, expect: 100 },
+    { name: "Aegean domestic Business", airline: "a3", input: { fare: "business", zone: "domestic" }, expect: 1200 },
+    { name: "Aegean domestic Comfort Flex (Y), Gold", airline: "a3", input: { fare: "comfort-dh", status: "gold", zone: "domestic" }, expect: 1200 },
+    { name: "Aegean domestic Light (U, P, T)", airline: "a3", input: { fare: "light-dl", zone: "domestic" }, expect: 100 },
     // International, from Aegean's calculator data (Athens-London 1,495 miles).
-    { name: "Aegean international Business, Athens-London", input: { fare: "business", zone: "international", fields: { distance: 1495 } }, expect: 3738 },
-    { name: "Aegean international Light (U, T, P, E), Athens-Larnaca minimum", input: { fare: "light-il", zone: "international", fields: { distance: 579 } }, expect: 200 }
+    { name: "Aegean international Business, Athens-London", airline: "a3", input: { fare: "business", zone: "international", fields: { distance: 1495 } }, expect: 3738 },
+    { name: "Aegean international Light (U, T, P, E), Athens-Larnaca minimum", airline: "a3", input: { fare: "light-il", zone: "international", fields: { distance: 579 } }, expect: 200 }
   ],
   rules
 };

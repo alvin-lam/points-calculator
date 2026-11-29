@@ -17,7 +17,7 @@ module.exports = {
   // Europe
   ram: "CMN", omanair: "MCT", rj: "AMM",
   "condor:trueblue": "FRA", "condor:atmos": "FRA",
-  aegean: "ATH", airbaltic: "RIX", aireuropa: "PMI", finnair: "HEL", icelandair: "KEF",
+  "aegean:a3": "ATH", "aegean:oa": "ATH", airbaltic: "RIX", aireuropa: "PMI", finnair: "HEL", icelandair: "KEF",
   "norwegian:dy": "OSL", "norwegian:wf": "BOO", sas: "ARN", tap: "LIS", turkish: "IST", pegasus: "SAW", sunexpress: "AYT", egyptair: "CAI", ethiopian: "ADD", kenya: "NBO", saudia: "JED", mea: "BEY", loganair: "GLA", kmmalta: "MLA", virgin: "LHR",
   "flyingblue:af": "CDG", "flyingblue:kl": "AMS", "flyingblue:transavia": "AMS",
   "iag:ba": "LHR", "iag:ei": "DUB", "iag:ib": "MAD", "iag:level": "BCN", "iag:vy": "BCN",

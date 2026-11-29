@@ -33,6 +33,10 @@ module.exports = {
   // Month the earning rules were last checked against the source.
   reviewed: "2026-11",
   code: "HA",
+  // Hawaiian flights are moving to Alaska's AS flight numbers after the
+  // two airlines merged their operating certificates (October 2025), so
+  // both codes are listed.
+  codes: ["HA", "AS"],
   color: "#413691",
   source: "https://www.alaskaair.com/atmosrewards/content/earn-points/flights",
   rules

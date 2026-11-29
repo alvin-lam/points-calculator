@@ -241,7 +241,7 @@
     "circle": "icons/airlines/circle/virgin-atlantic-logo.png",
     "iconSource": "App Store icon of \"Virgin Atlantic\" by Virgin Atlantic Airways Limited; background flattened to a solid color"
   },
-  "aegean": {
+  "aegean:a3": {
     "file": "icons/airlines/aegean-airlines.svg",
     "title": "Aegean Airlines",
     "source": "Official file supplied by the site owner (airline or program media kit)",

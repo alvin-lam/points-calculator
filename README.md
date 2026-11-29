@@ -1,6 +1,6 @@
 # Airline Points Calculator
 
-A static web app that estimates the points or miles you earn on a flight. It covers 120 airlines in 94 loyalty programs, with status levels, alliance tiers and co-branded credit cards.
+A static web app that estimates the points or miles you earn on a flight. It covers 121 airlines in 94 loyalty programs, with status levels, alliance tiers and co-branded credit cards.
 
 Live site: https://points.alltripsconsidered.com/
 
@@ -8,9 +8,9 @@ Live site: https://points.alltripsconsidered.com/
 
 ## Airlines covered
 
-120 airlines in 94 programs, grouped by country as in the program menu. Each entry shows the airline, its code and the program its flights earn in. Airlines that fly from several countries (JetSMART, LATAM, Transavia) appear under each.
+121 airlines in 94 programs, grouped by country as in the program menu. Each entry shows the airline, its code and the program its flights earn in. Airlines that fly from several countries (JetSMART, LATAM, Transavia) appear under each.
 
-- **United States:** Alaska Airlines (AS): Atmos Rewards; Allegiant Air (G4): Allways Rewards; American Airlines (AA): AAdvantage; Breeze Airways (MX): Breezy Rewards; Delta Air Lines (DL): SkyMiles; Frontier Airlines (F9): Frontier Miles; Hawaiian Airlines (HA): Atmos Rewards; JetBlue Airways (B6): TrueBlue; Southwest Airlines (WN): Rapid Rewards; United Airlines (UA): MileagePlus
+- **United States:** Alaska Airlines (AS): Atmos Rewards; Allegiant Air (G4): Allways Rewards; American Airlines (AA): AAdvantage; Breeze Airways (MX): Breezy Rewards; Delta Air Lines (DL): SkyMiles; Frontier Airlines (F9): Frontier Miles; Hawaiian Airlines (HA/AS): Atmos Rewards; JetBlue Airways (B6): TrueBlue; Southwest Airlines (WN): Rapid Rewards; United Airlines (UA): MileagePlus
 - **Canada:** Air Canada (AC): Aeroplan; Air Transat (TS): Staria; Porter Airlines (PD): VIPorter; WestJet (WS): WestJet Rewards
 - **Mexico:** Aeroméxico (AM): Aeroméxico Rewards; Viva Aerobus (VB): Doters; Volaris (Y4): Altitude
 - **Argentina:** Aerolíneas Argentinas (AR): Aerolíneas Plus; JetSMART (JA/JZ/WJ/J6): AAdvantage
@@ -32,7 +32,7 @@ Live site: https://points.alltripsconsidered.com/
 - **France:** Air France (AF): Flying Blue; Transavia (HV/TO): Flying Blue
 - **French Polynesia:** Air Tahiti Nui (TN): Club Tiare
 - **Germany:** Condor (DE): TrueBlue or Atmos Rewards; Discover Airlines (4Y): Miles & More; Eurowings (EW): Miles & More; Lufthansa (LH): Miles & More
-- **Greece:** Aegean Airlines (A3): Miles+Bonus
+- **Greece:** Aegean Airlines (A3): Miles+Bonus; Olympic Air (OA): Miles+Bonus
 - **Guatemala:** Avianca (AV/2K/LR/GU): LifeMiles
 - **Hong Kong:** Cathay Pacific (CX): Asia Miles; HK Express (UO): Asia Miles; Hong Kong Airlines (HX): Fortune Wings Club
 - **Iceland:** Icelandair (FI): Saga Club
@@ -415,7 +415,7 @@ The two South African Airways Voyager "$" Mastercards are Ecobank Ghana cards th
 
 ### Site improvements
 
-- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines" and "90+ loyalty programs" (120 airlines in 94 programs today). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines or 100 programs.
+- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines" and "90+ loyalty programs" (121 airlines in 94 programs today). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines or 100 programs.
 
 ### Watch list
 
