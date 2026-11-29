@@ -1237,5 +1237,23 @@
     "square": "icons/airlines/square/shanghai.png",
     "circle": "icons/airlines/circle/shanghai.png",
     "iconSource": "Tail from the official Shanghai Airlines logo, centered on white"
+  },
+  "milesandmore:lg": {
+    "file": "icons/airlines/luxair.png",
+    "title": "Luxair logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Luxair S.A.; logo file supplied by the site owner",
+    "square": "icons/airlines/square/luxair.png",
+    "circle": "icons/airlines/circle/luxair.png",
+    "iconSource": "Ring and arrow from the official Luxair logo, centered on white"
+  },
+  "juneyao": {
+    "file": "icons/airlines/juneyao.png",
+    "title": "Juneyao Air logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Juneyao Airlines Co., Ltd.; logo file supplied by the site owner",
+    "square": "icons/airlines/square/juneyao.png",
+    "circle": "icons/airlines/circle/juneyao.png",
+    "iconSource": "Emblem from the official Juneyao Air logo, centered on white"
   }
 }
