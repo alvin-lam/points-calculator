@@ -425,6 +425,13 @@
         });
         return { label: g.label, items: rest };
       }).filter(function (g) { return g.items.length; });
+      // An exact name ("Air Do") ranks ahead of a name it starts ("Air
+      // Dolomiti").
+      var bare = function (t) { return t.toLowerCase().replace(/\s+/g, ""); };
+      var exact = function (ch) { return bare(ch[1].split(" | ")[0]) === bare(q) ? 0 : 1; };
+      best = best.map(function (ch, i) { return [ch, i]; })
+        .sort(function (a, b) { return exact(a[0]) - exact(b[0]) || a[1] - b[1]; })
+        .map(function (x) { return x[0]; });
       if (best.length) groups.unshift({ label: "Best match", items: best });
     }
     // A search that is exactly an airline's IATA code ("EW", "LL", "4Y")
@@ -1015,7 +1022,11 @@
       var fi = p.fareTypes.indexOf(fareType);
       var base = zone.points[fi];
       if (base == null) return { error: fareType.name + (p.unavailableText || " is not sold on this route.") };
-      var bonusBase = fareType.premium && p.bonusBaseFare
+      // The status bonus can be figured on one fare's miles for every fare:
+      // a premium fare's base (bonusBaseFare), or the route's base miles
+      // whatever the fare (bonusBaseIndex; AIR DO: the 100% column).
+      var bonusBase = p.bonusBaseIndex != null ? zone.points[p.bonusBaseIndex]
+        : fareType.premium && p.bonusBaseFare
         ? zone.points[p.fareTypes.indexOf(find(p.fareTypes, p.bonusBaseFare))] : base;
       var bonus = Math.round(bonusBase * (status.bonus || 0));
       points = base + bonus;
