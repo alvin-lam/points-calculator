@@ -1183,5 +1183,14 @@
     "square": "icons/airlines/square/solaseed.png",
     "circle": "icons/airlines/circle/solaseed.png",
     "iconSource": "Smile mark from the official Solaseed Air logo, centered on white"
+  },
+  "royalbrunei": {
+    "file": "icons/airlines/royalbrunei.png",
+    "title": "Royal Brunei Airlines logo",
+    "source": "https://www.flyroyalbrunei.com/ (site header logo, rba-logo.svg)",
+    "license": "Trademark of Royal Brunei Airlines; official logo artwork",
+    "square": "icons/airlines/square/royalbrunei.png",
+    "circle": "icons/airlines/circle/royalbrunei.png",
+    "iconSource": "Crest from the official Royal Brunei Airlines logo, centered on white"
   }
 }

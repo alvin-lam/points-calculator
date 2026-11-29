@@ -44,7 +44,7 @@ module.exports = {
   cathay: "CPA", hkexpress: "HKE", hongkongairlines: "CRK",
   "chinaairlines:ci": "CAL", "chinaairlines:ae": "MDA", "eva:br": "EVA", "eva:b7": "UIA",
   starlux: "SJX", tigerairtw: "TTW",
-  krisflyer: "SIA", scoot: "TGW", enrich: "MAS", thai: "THA", bangkokair: "BKP",
+  royalbrunei: "RBA", krisflyer: "SIA", scoot: "TGW", enrich: "MAS", thai: "THA", bangkokair: "BKP",
   vietnam: "HVN", vietjet: "VJC", pal: "PAL",
   "cebupacific:ceb": "CEB", "cebupacific:cebgo": "SRQ", garuda: "GIA",
   airindia: "AIC", indigo: "IGO", spicejet: "SEJ", srilankan: "ALK",

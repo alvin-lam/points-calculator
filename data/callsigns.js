@@ -41,7 +41,7 @@ module.exports = {
   cathay: "CATHAY", hkexpress: "HONGKONG SHUTTLE", hongkongairlines: "BAUHINIA",
   "chinaairlines:ci": "DYNASTY", "chinaairlines:ae": "MANDARIN", "eva:br": "EVA", "eva:b7": "GLORY",
   starlux: "STARWALKER", tigerairtw: "SMART CAT",
-  krisflyer: "SINGAPORE", scoot: "SCOOTER", enrich: "MALAYSIAN", thai: "THAI", bangkokair: "BANGKOK AIR",
+  royalbrunei: "BRUNEI", krisflyer: "SINGAPORE", scoot: "SCOOTER", enrich: "MALAYSIAN", thai: "THAI", bangkokair: "BANGKOK AIR",
   vietnam: "VIET NAM AIRLINES", vietjet: "VIETJET", pal: "PHILIPPINE",
   "cebupacific:ceb": "CEBU", "cebupacific:cebgo": "BLUE JAY", garuda: "INDONESIA",
   airindia: "AIRINDIA", indigo: "IFLY", spicejet: "SPICEJET", srilankan: "SRILANKAN",
