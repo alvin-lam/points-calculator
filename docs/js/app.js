@@ -1575,6 +1575,8 @@
       holder.appendChild(input);
     }
     holder.classList.add("clearable");
+    // The mouse wheel scrolls the page instead of changing the number.
+    input.addEventListener("wheel", function () { if (document.activeElement === input) input.blur(); }, { passive: true });
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "combo-clear field-clear";

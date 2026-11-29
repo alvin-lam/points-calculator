@@ -454,6 +454,10 @@ footer .copyright { margin-top: 1.5em; letter-spacing: 0.01em; }
 .combo-clear[hidden] { display: none; }
 .combo-clear:hover { color: var(--text); background: var(--border); }
 .combo-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* Number boxes have no up and down arrows. */
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 /* The × in number boxes: shown only while the box has a value. */
 .clearable { position: relative; }
 .clearable input { padding-right: 36px; }
