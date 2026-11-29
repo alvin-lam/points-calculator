@@ -68,5 +68,8 @@ module.exports = [
   { id: "PY", label: "Paraguay \u{1F1F5}\u{1F1FE}", codes: ["PY", "PRY"] },
   { id: "LB", label: "Lebanon \u{1F1F1}\u{1F1E7}", codes: ["LB", "LBN"] },
   { id: "ID", label: "Indonesia \u{1F1EE}\u{1F1E9}", codes: ["ID", "IDN"] },
-  { id: "SA", label: "Saudi Arabia \u{1F1F8}\u{1F1E6}", codes: ["SA", "SAU"] }
+  { id: "SA", label: "Saudi Arabia \u{1F1F8}\u{1F1E6}", codes: ["SA", "SAU"] },
+  { id: "CR", label: "Costa Rica \u{1F1E8}\u{1F1F7}", codes: ["CR", "CRI"] },
+  { id: "SV", label: "El Salvador \u{1F1F8}\u{1F1FB}", codes: ["SV", "SLV"] },
+  { id: "GT", label: "Guatemala \u{1F1EC}\u{1F1F9}", codes: ["GT", "GTM"] }
 ];

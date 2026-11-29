@@ -1,6 +1,12 @@
 const rules = {
   name: "Avianca | LifeMiles",
   country: "CO",
+  // One entry, listed under each country where an Avianca company operates:
+  // Avianca (AV, Colombia), Avianca Ecuador (2K), Avianca Costa Rica (LR),
+  // Avianca El Salvador (flies as AV) and Avianca Guatemala (GU), from each
+  // airline's Wikipedia infobox (November 2026). All earn on the same
+  // LifeMiles table.
+  countries: ["CO", "EC", "CR", "SV", "GT"],
   unit: "LifeMiles",
   method: "spend",
   // "The fare amount used to calculate miles does not include taxes, fees,
@@ -42,6 +48,7 @@ module.exports = {
   // Month the earning rules were last checked against the source.
   reviewed: "2026-11",
   code: "AV",
+  codes: ["AV", "2K", "LR", "GU"],
   color: "#E30617",
   source: "https://helpcenter.lifemiles.com/hc/en-us/articles/15775435987227-Miles-accrual-with-avianca",
   rules

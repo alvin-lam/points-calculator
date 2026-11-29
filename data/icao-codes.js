@@ -16,7 +16,7 @@ module.exports = {
   aeromexico: "AMX", viva: "VIV", volaris: "VOI",
   // Latin America
   aerolineas: "ARG", azul: "AZU", copa: "CMP", gol: "GLO",
-  "american:ja": "JAT", lifemiles: "AVA", skyairline: "SKU",
+  "american:ja": "JAT", lifemiles: "AVA/GLG/LRC/TAI/GUG", skyairline: "SKU",
   latam: "LAN/TAM/LPE/ARE/LNE/LAP",
   // Europe
   aegean: "AEE", airbaltic: "BTI", aireuropa: "AEA", finnair: "FIN",

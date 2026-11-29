@@ -20,10 +20,12 @@ Live site: https://points.alltripsconsidered.com/
 - **Brazil:** Azul (AD): Azul Fidelidade; GOL (G3): Smiles; LATAM Airlines (LA/JJ/LP/4C/XL/PZ): LATAM Pass
 - **Chile:** JetSMART (JA/JZ/WJ/J6): AAdvantage; LATAM Airlines (LA/JJ/LP/4C/XL/PZ): LATAM Pass; SKY Airline (H2): SKY Plus
 - **China:** Air China (CA): PhoenixMiles; China Eastern (MU): Eastern Miles; China Southern (CZ): Sky Pearl Club; Hainan Airlines (HU): Fortune Wings Club; Shenzhen Airlines (ZH): PhoenixMiles; Xiamen Airlines (MF): Egret Miles
-- **Colombia:** Avianca (AV): LifeMiles; JetSMART (JA/JZ/WJ/J6): AAdvantage; LATAM Airlines (LA/JJ/LP/4C/XL/PZ): LATAM Pass
+- **Colombia:** Avianca (AV/2K/LR/GU): LifeMiles; JetSMART (JA/JZ/WJ/J6): AAdvantage; LATAM Airlines (LA/JJ/LP/4C/XL/PZ): LATAM Pass
+- **Costa Rica:** Avianca (AV/2K/LR/GU): LifeMiles
 - **Croatia:** Croatia Airlines (OU): Miles & More
-- **Ecuador:** LATAM Airlines (LA/JJ/LP/4C/XL/PZ): LATAM Pass
+- **Ecuador:** Avianca (AV/2K/LR/GU): LifeMiles; LATAM Airlines (LA/JJ/LP/4C/XL/PZ): LATAM Pass
 - **Egypt:** EgyptAir (MS): EgyptAir Plus
+- **El Salvador:** Avianca (AV/2K/LR/GU): LifeMiles
 - **Ethiopia:** Ethiopian Airlines (ET): ShebaMiles
 - **Fiji:** Fiji Airways (FJ): AAdvantage
 - **Finland:** Finnair (AY): Finnair Plus
@@ -31,6 +33,7 @@ Live site: https://points.alltripsconsidered.com/
 - **French Polynesia:** Air Tahiti Nui (TN): Club Tiare
 - **Germany:** Condor (DE): TrueBlue or Atmos Rewards; Discover Airlines (4Y): Miles & More; Eurowings (EW): Miles & More; Lufthansa (LH): Miles & More
 - **Greece:** Aegean Airlines (A3): Miles+Bonus
+- **Guatemala:** Avianca (AV/2K/LR/GU): LifeMiles
 - **Hong Kong:** Cathay Pacific (CX): Asia Miles; HK Express (UO): Asia Miles; Hong Kong Airlines (HX): Fortune Wings Club
 - **Iceland:** Icelandair (FI): Saga Club
 - **India:** Air India (AI): Maharaja Club; IndiGo (6E): BluChip; SpiceJet (SG): SpiceClub
@@ -100,6 +103,7 @@ Every page, including each airline's page, uses the browser title "Points Calcul
 - Typing a country's two- or three-letter ISO code (such as JP or JPN, CA or CAN, GB, GBR or UK) lists every program in that country. A two-letter code that is also an airline's code shows that airline too (CA: Canada and Air China). The codes are in `data/countries.js`.
 - For programs that earn by distance, the airport boxes are searchable dropdowns. Their examples use the airport nearest the airline's headquarters to PHL (such as "From (ORD or city)" for United), from `data/hq-airports.js`. Typing a three-letter code (such as NRT), a metro area code (such as NYC, TYO or LON), a city name (such as Tokyo) or an airport name (such as Haneda) lists the matching airports, best match first. Major cities whose airports carry other town names (Tokyo with Narita, New York with Newark) are listed in `docs/js/distance.js`.
 - LATAM is one entry listed under Chile, Brazil, Peru, Colombia, Ecuador and Paraguay (`countries` on a single program), with the codes LA, JJ, LP, 4C, XL and PZ. LATAM Brasil (JJ) is assumed to earn the same LATAM Pass rates, as the site owner decided, because LATAM Pass Brasil's own earning page blocks automated access.
+- Avianca is one entry listed under Colombia, Ecuador, Costa Rica, El Salvador and Guatemala, where Avianca Group has an operating airline: Avianca (AV), Avianca Ecuador (2K), Avianca Costa Rica (LR), Avianca El Salvador (which flies as AV) and Avianca Guatemala (GU). All earn on the same LifeMiles table, so they share one entry, as the site owner decided. The co-brand cards stay those issued in Colombia and the US.
 - Miles & More (Lufthansa Group), Flying Blue (Air France, KLM, and Transavia), and IAG are single programs. Each of their airlines is listed under its own country as "Airline | Program", such as "Lufthansa | Miles & More" under Germany. For Miles & More, the airline sets the status earning rate. For IAG, the airline picks the loyalty program: AerClub in euros, British Airways Club in pounds, Iberia Club in euros (Iberia and LEVEL), or Vueling Club in euros, each with its own status levels and cards.
 - After a program is chosen, an Alliance line shows the oneworld, Star Alliance or SkyTeam logo for an alliance member. Beside the level, an "[Alliance] Status" field shows the tier's circular badge (for example Star Alliance Gold). It is hidden for a level with no alliance tier, such as a basic member. Both logos are centered in their fields. An airline that shares an alliance airline's program without being a member (Eurowings, Air Dolomiti, Edelweiss, Discover, Transavia, LEVEL, Jetstar, HK Express) shows "Not part of [alliance]." with a line that its status is recognized on member airlines but not on its own flights. For any other airline the Alliance line is hidden.
 - The level menu is named after the program ("AAdvantage Level", "MileagePlus Level") and lists the airline's own status levels without repeating the program name ("Member", not "MileagePlus Member"; "Gold", not "Egret Gold"). Tier names that need the word stay whole, such as "Breezy 1", and base tiers named after the program ("Matmid", "Suma") are kept. China Southern, China Eastern, EVA Air, Hainan and Hong Kong Airlines drop "Card" from their levels ("Silver", not "Silver Card"), and the base Fortune Wings Club level is "Member".
