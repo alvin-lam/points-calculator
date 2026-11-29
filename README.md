@@ -1,6 +1,6 @@
 # Airline Points Calculator
 
-A static web app that estimates the points or miles you earn on a flight. It covers 126 airlines in 97 loyalty programs, with status levels, alliance tiers and co-branded credit cards.
+A static web app that estimates the points or miles you earn on a flight. It covers 127 airlines in 98 loyalty programs, with status levels, alliance tiers and co-branded credit cards.
 
 Live site: https://points.alltripsconsidered.com/
 
@@ -8,7 +8,7 @@ Live site: https://points.alltripsconsidered.com/
 
 ## Airlines covered
 
-126 airlines in 97 programs, grouped by country as in the program menu. Each entry shows the airline, its code and the program its flights earn in. Airlines that fly from several countries (JetSMART, LATAM, Transavia) appear under each.
+127 airlines in 98 programs, grouped by country as in the program menu. Each entry shows the airline, its code and the program its flights earn in. Airlines that fly from several countries (JetSMART, LATAM, Transavia) appear under each.
 
 - **United States:** Alaska Airlines (AS): Atmos Rewards; Allegiant Air (G4): Allways Rewards; American Airlines (AA): AAdvantage; Breeze Airways (MX): Breezy Rewards; Delta Air Lines (DL): SkyMiles; Frontier Airlines (F9): Frontier Miles; Hawaiian Airlines (HA/AS): Atmos Rewards; JetBlue Airways (B6): TrueBlue; Southwest Airlines (WN): Rapid Rewards; United Airlines (UA): MileagePlus
 - **Canada:** Air Canada (AC): Aeroplan; Air Transat (TS): Staria; Porter Airlines (PD): VIPorter; WestJet (WS): WestJet Rewards
@@ -16,6 +16,7 @@ Live site: https://points.alltripsconsidered.com/
 - **Argentina:** Aerolíneas Argentinas (AR): Aerolíneas Plus; JetSMART (JA/JZ/WJ/J6): AAdvantage
 - **Australia:** Jetstar Airways (JQ): Qantas Frequent Flyer; Qantas (QF): Qantas Frequent Flyer; Virgin Australia (VA): Velocity
 - **Austria:** Austrian Airlines (OS): Miles & More
+- **Bahrain:** Gulf Air (GF): Falconflyer
 - **Belgium:** Brussels Airlines (SN): Miles & More
 - **Brazil:** Azul (AD): Azul Fidelidade; GOL (G3): Smiles; LATAM Airlines (LA/JJ/LP/4C/XL/PZ): LATAM Pass
 - **Brunei:** Royal Brunei Airlines (BI): Royal Skies
@@ -111,6 +112,7 @@ Every page, including each airline's page, uses the browser title "Points Calcul
 - Solaseed Air (6J) Solaseed Smile Club awards a fixed number of miles per one-way flight on each of its 14 routes, at 150%, 100%, 75% or 50% of the route's base miles by fare, from the official route and fare tables on solaseedair.jp (fares from 19 May 2026). The program has no status tiers that add miles. Flights sold under an ANA codeshare number earn ANA miles instead.
 - AIR DO (HD) My AIRDO, from AIR DO's official press release on its mileage program (from 29 September 2026): a fixed number of miles per one-way flight on each of its 11 routes, at 100%, 75%, 50% or 30% of the route's base miles by fare. Status 2 and Status 3 add 80% and 120% of the base miles, whatever the fare (`bonusBaseIndex`). The age (12 to 25) and AIRDO card bonuses are not modeled. AIR DO's English "Earn Points" page still describes the old points program.
 - Royal Brunei Airlines (BI) Royal Skies earns the distance flown times the fare's share: RB Business 175%, Business Saver 150%, Flexi 120%, Value 90%, Saver 60% and Super Saver 30%, from the official "In The Air" accrual table (screenshot supplied by the site owner). Silver adds 50% and Elite Gold 100%, from the Membership Tier page. The examples match Royal Brunei's official mileage calculator, which rounds to the nearest mile. Its route distances are within about 1% of the airport-to-airport distance, except Melbourne, which it counts as about 3,047 miles instead of 3,516.
+- Gulf Air (GF) Falconflyer earns the distance flown times the fare's share: Economy Basic 25%, Light 50%, Smart 75% and Flex 125%; Falcon Gold Light 150%, Smart 200% and Flex 250%. Silver, Gold and Black add 25%, 50% and 75% of the distance to every fare. The shares come from Gulf Air's "Earn miles and points" page (screenshot supplied by the site owner); Basic, Business Light and the tier bonuses come from the official Falconflyer mileage calculator, which the examples match. Gulf Air keeps fractions of a mile (`decimals`) and applies no minimum.
 - Shanghai Airlines (FM) is listed under China Eastern's Eastern Miles, which earns on China Eastern, Shanghai Airlines and China United tickets at the same rate per yuan. It is a SkyTeam member through China Eastern, so it shows the SkyTeam tiers.
 - Miles & More (Lufthansa Group), Flying Blue (Air France, KLM, and Transavia), and IAG are single programs. Each of their airlines is listed under its own country as "Airline | Program", such as "Lufthansa | Miles & More" under Germany. For Miles & More, the airline sets the status earning rate. For IAG, the airline picks the loyalty program: AerClub in euros, British Airways Club in pounds, Iberia Club in euros (Iberia and LEVEL), or Vueling Club in euros, each with its own status levels and cards.
 - After a program is chosen, an Alliance line shows the oneworld, Star Alliance or SkyTeam logo for an alliance member. Beside the Alliance field, on the same row above the level menu, an "[Alliance] Status" field shows the tier's circular badge (for example Star Alliance Gold). It is hidden for a level with no alliance tier, such as a basic member. Both logos are centered in their fields. An airline that shares an alliance airline's program without being a member (Eurowings, Air Dolomiti, Edelweiss, Discover, Transavia, LEVEL, Jetstar, HK Express) shows "Not part of [alliance]." with a line that its status is recognized on member airlines but not on its own flights. For any other airline the Alliance line is hidden.
@@ -399,7 +401,6 @@ Each new program needs an official, complete earning table before it is built. M
 
 Researched in November 2026. Each one needs an official earning table, so a screenshot or PDF of the page is the quickest way to add it.
 
-- [ ] **Gulf Air (GF)** Falconflyer: distance times a class share, with tier bonuses. gulfair.com publishes no class table; it says only "up to 250%" for Falcon Gold.
 - [ ] **StarFlyer (7G)** STAR LINK: route miles times a fare rate, printed on each fare page. Only normal 100%, STAR1 75% and Sora-tabi 50% are confirmed.
 - [ ] **Sun PhuQuoc Airways (9G)** Sun Signature: distance times a class and route-group rate. Only fragments of the table were found, none for flights from 13 June 2026.
 
@@ -426,7 +427,7 @@ The two South African Airways Voyager "$" Mastercards are Ecobank Ghana cards th
 
 ### Site improvements
 
-- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines" and "90+ loyalty programs" (126 airlines in 97 programs today). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines or 100 programs.
+- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines" and "90+ loyalty programs" (127 airlines in 98 programs today). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines or 100 programs.
 
 ### Watch list
 

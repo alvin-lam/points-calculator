@@ -73,5 +73,6 @@ module.exports = [
   { id: "SV", label: "El Salvador \u{1F1F8}\u{1F1FB}", codes: ["SV", "SLV"] },
   { id: "GT", label: "Guatemala \u{1F1EC}\u{1F1F9}", codes: ["GT", "GTM"] },
   { id: "LU", label: "Luxembourg \u{1F1F1}\u{1F1FA}", codes: ["LU", "LUX"] },
-  { id: "BN", label: "Brunei \u{1F1E7}\u{1F1F3}", codes: ["BN", "BRN"] }
+  { id: "BN", label: "Brunei \u{1F1E7}\u{1F1F3}", codes: ["BN", "BRN"] },
+  { id: "BH", label: "Bahrain \u{1F1E7}\u{1F1ED}", codes: ["BH", "BHR"] }
 ];

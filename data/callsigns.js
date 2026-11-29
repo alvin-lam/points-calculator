@@ -30,7 +30,7 @@ module.exports = {
   "milesandmore:lg": "LUXAIR", "milesandmore:lo": "LOT", "milesandmore:ou": "CROATIA",
   "norwegian:dy": "NORDIC", "norwegian:wf": "WIDEROE",
   // Middle East and Africa
-  elal: "ELAL", emirates: "EMIRATES", etihad: "ETIHAD", qatar: "QATARI", omanair: "OMAN AIR",
+  gulfair: "GULF AIR", elal: "ELAL", emirates: "EMIRATES", etihad: "ETIHAD", qatar: "QATARI", omanair: "OMAN AIR",
   rj: "JORDANIAN", mea: "CEDAR JET", saudia: "SAUDIA", egyptair: "EGYPTAIR", ethiopian: "ETHIOPIAN",
   kenya: "KENYA", ram: "ROYAL AIR MAROC", saa: "SPRINGBOK",
   // Asia and the Pacific
