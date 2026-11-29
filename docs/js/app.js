@@ -327,6 +327,17 @@
   var countryOrder = pinned.concat(others);
   var CODES = window.AIRLINE_CODES || {};
   var ICAO = window.AIRLINE_ICAO || {};
+  var CALLSIGNS = window.CALLSIGNS || {};
+  // The airline's radio callsigns, lowercase ("speedbird", "cedar jet").
+  function callsigns(value) {
+    return CALLSIGNS[value] ? CALLSIGNS[value].toLowerCase().split("/") : [];
+  }
+  // Whether a search is one of the airline's callsigns, ignoring spaces and
+  // hyphens ("cedarjet", "bee line").
+  function callsignMatch(value, q) {
+    var bare = function (t) { return t.replace(/[\s-]+/g, ""); };
+    return q.length >= 3 && callsigns(value).some(function (c) { return bare(c) === bare(q); });
+  }
   // Whether a typed word is one of the airline's ICAO codes ("UAL").
   function icaoMatch(value, w) {
     return w.length === 3 && !!ICAO[value] && ICAO[value].toLowerCase().split("/").indexOf(w) !== -1;
@@ -347,7 +358,7 @@
     var group = value.indexOf(":") === -1 ? (p.name || "") : "";
     // The airline name without spaces too, so "elal" finds "El Al".
     var compact = label.split(" | ")[0].replace(/\s+/g, "");
-    return [label, compact, country.label, CODES[value] || "", p.programName || "", group].concat(shortNames(label, al, p)).join(" ").toLowerCase();
+    return [label, compact, country.label, CODES[value] || "", p.programName || "", group].concat(shortNames(label, al, p), callsigns(value), callsigns(value).map(function (c) { return c.replace(/[\s-]+/g, ""); })).join(" ").toLowerCase();
   }
   // Whether a typed word is one of the country's two- or three-letter
   // ISO codes (or "UK"), compared without regard to case.
@@ -408,7 +419,7 @@
         var rest = g.items.filter(function (ch) {
           var name = ch[1].split(" | ")[0].toLowerCase();
           var hit = name.indexOf(q) === 0 || name.replace(/\s+/g, "").indexOf(q.replace(/\s+/g, "")) === 0 ||
-            shortNames(ch[1], ch[2], PROGRAMS[ch[0].split(":")[0]]).indexOf(q) !== -1 || icaoMatch(ch[0], q);
+            shortNames(ch[1], ch[2], PROGRAMS[ch[0].split(":")[0]]).indexOf(q) !== -1 || icaoMatch(ch[0], q) || callsignMatch(ch[0], q);
           if (hit && !best.some(function (t) { return t[0] === ch[0]; })) best.push(ch);
           return !hit;
         });

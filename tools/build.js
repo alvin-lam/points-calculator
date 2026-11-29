@@ -89,6 +89,14 @@ function compile() {
     if (!AIRLINE_CODES[key]) throw new Error("icao-codes.js: " + key + " is not an airline");
     codes.split("/").forEach((c) => { if (!/^[A-Z]{3}$/.test(c)) throw new Error("icao-codes.js: " + c + " (" + key + ") is not three letters"); });
   });
+  // Radio callsigns: one or more for every airline, keyed like the ICAO codes.
+  const CALLSIGNS = require(path.join(DATA, "callsigns.js"));
+  Object.keys(AIRLINE_ICAO).forEach((key) => {
+    if (!CALLSIGNS[key]) throw new Error("callsigns.js has no callsign for " + key);
+  });
+  Object.keys(CALLSIGNS).forEach((key) => {
+    if (!AIRLINE_ICAO[key]) throw new Error("callsigns.js: " + key + " is not an airline");
+  });
   Object.entries(HQ_AIRPORTS).forEach(([key, code]) => {
     if (!AIRPORTS[code]) throw new Error("hq-airports.js: " + code + " (" + key + ") is not in airports.json");
   });
@@ -118,7 +126,7 @@ function compile() {
       checkCards(p.id, r.country, r.cards);
     }
   });
-  return { programs, PROGRAMS, COUNTRIES, BRAND_COLORS, AIRLINE_CODES, AIRLINE_ICAO, SOURCES, REVIEWED, HQ_AIRPORTS };
+  return { programs, PROGRAMS, COUNTRIES, BRAND_COLORS, AIRLINE_CODES, AIRLINE_ICAO, CALLSIGNS, SOURCES, REVIEWED, HQ_AIRPORTS };
 }
 
 // JSON, except that Infinity (an open-ended tier) is kept as Infinity.
@@ -138,6 +146,7 @@ function render(d) {
     "window.BRAND_COLORS = " + obj(d.BRAND_COLORS) + ";",
     "window.AIRLINE_CODES = " + obj(d.AIRLINE_CODES) + ";",
     "window.AIRLINE_ICAO = " + obj(d.AIRLINE_ICAO) + ";",
+    "window.CALLSIGNS = " + obj(d.CALLSIGNS) + ";",
     "window.HQ_AIRPORTS = " + obj(d.HQ_AIRPORTS) + ";",
     "window.SOURCES = " + obj(d.SOURCES) + ";",
     "window.REVIEWED = " + obj(d.REVIEWED) + ";",
