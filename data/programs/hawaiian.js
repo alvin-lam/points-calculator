@@ -1,5 +1,7 @@
 const rules = {
   name: "Hawaiian Airlines | Atmos Rewards",
+  // Its retired ICAO code, which people may still search for.
+  aliases: ["HAL"],
   unit: "points",
   method: "distance",
   // Members choose one way to earn for flights from 1 January 2027.

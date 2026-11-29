@@ -2,13 +2,15 @@
    finds it by "UAL" or "DLH" as well as by its IATA code. Keys match
    AIRLINE_CODES: a program id, or "program:airline" for group programs.
    An airline with several operating companies lists each, separated by
-   "/" (LATAM: LAN for LA, TAM for JJ, and so on). Filled in November 2026
-   from the standard ICAO designators, to be checked by the QC agent
-   against a public list. */
+   "/" (LATAM: LAN for LA, TAM for JJ, and so on). Checked in November
+   2026 against each airline's Wikipedia infobox and Wikidata (P230).
+   Hawaiian flies under Alaska's ASA since its HAL code was retired in
+   October 2025 ("HAL" stays a search alias in hawaiian.js); Norwegian
+   retired NAX in 2021 for NOZ. */
 module.exports = {
   // North America
   alaska: "ASA", allegiant: "AAY", "american:aa": "AAL", breeze: "MXY",
-  delta: "DAL", frontier: "FFT", hawaiian: "HAL", jetblue: "JBU",
+  delta: "DAL", frontier: "FFT", hawaiian: "ASA", jetblue: "JBU",
   southwest: "SWA", united: "UAL",
   aircanada: "ACA", porter: "POE", transat: "TSC", westjet: "WJA",
   aeromexico: "AMX", viva: "VIV", volaris: "VOI",
@@ -29,7 +31,7 @@ module.exports = {
   "milesandmore:os": "AUA", "milesandmore:lx": "SWR", "milesandmore:sn": "BEL",
   "milesandmore:wk": "EDW", "milesandmore:en": "DLA", "milesandmore:az": "ITY",
   "milesandmore:lo": "LOT", "milesandmore:ou": "CTN",
-  "norwegian:dy": "NOZ/NAX", "norwegian:wf": "WIF",
+  "norwegian:dy": "NOZ", "norwegian:wf": "WIF",
   // Middle East and Africa
   elal: "ELY", emirates: "UAE", etihad: "ETD", qatar: "QTR", omanair: "OMA",
   rj: "RJA", mea: "MEA", saudia: "SVA", egyptair: "MSR", ethiopian: "ETH",
