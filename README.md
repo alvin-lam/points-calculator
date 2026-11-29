@@ -1,6 +1,6 @@
 # Airline Points Calculator
 
-A static web app that estimates the points or miles you earn on a flight. It covers 128 airlines in 99 loyalty programs, with status levels, alliance tiers and co-branded credit cards.
+A static web app that estimates the points or miles you earn on a flight. It covers 129 airlines in 100 loyalty programs, with status levels, alliance tiers and co-branded credit cards.
 
 Live site: https://points.alltripsconsidered.com/
 
@@ -8,7 +8,7 @@ Live site: https://points.alltripsconsidered.com/
 
 ## Airlines covered
 
-128 airlines in 99 programs, grouped by country as in the program menu. Each entry shows the airline, its code and the program its flights earn in. Airlines that fly from several countries (JetSMART, LATAM, Transavia) appear under each.
+129 airlines in 100 programs, grouped by country as in the program menu. Each entry shows the airline, its code and the program its flights earn in. Airlines that fly from several countries (JetSMART, LATAM, Transavia) appear under each.
 
 - **United States:** Alaska Airlines (AS): Atmos Rewards; Allegiant Air (G4): Allways Rewards; American Airlines (AA): AAdvantage; Breeze Airways (MX): Breezy Rewards; Delta Air Lines (DL): SkyMiles; Frontier Airlines (F9): Frontier Miles; Hawaiian Airlines (HA/AS): Atmos Rewards; JetBlue Airways (B6): TrueBlue; Southwest Airlines (WN): Rapid Rewards; United Airlines (UA): MileagePlus
 - **Canada:** Air Canada (AC): Aeroplan; Air Transat (TS): Staria; Porter Airlines (PD): VIPorter; WestJet (WS): WestJet Rewards
@@ -21,7 +21,7 @@ Live site: https://points.alltripsconsidered.com/
 - **Brazil:** Azul (AD): Azul Fidelidade; GOL (G3): Smiles; LATAM Airlines (LA/JJ/LP/4C/XL/PZ): LATAM Pass
 - **Brunei:** Royal Brunei Airlines (BI): Royal Skies
 - **Chile:** JetSMART (JA/JZ/WJ/J6): AAdvantage; LATAM Airlines (LA/JJ/LP/4C/XL/PZ): LATAM Pass; SKY Airline (H2): SKY Plus
-- **China:** Air China (CA): PhoenixMiles; China Eastern (MU): Eastern Miles; China Southern (CZ): Sky Pearl Club; Hainan Airlines (HU): Fortune Wings Club; Shanghai Airlines (FM): Eastern Miles; Shenzhen Airlines (ZH): PhoenixMiles; Xiamen Airlines (MF): Egret Miles
+- **China:** Air China (CA): PhoenixMiles; China Eastern (MU): Eastern Miles; China Southern (CZ): Sky Pearl Club; Hainan Airlines (HU): Fortune Wings Club; Juneyao Air (HO): Juneyao Air Club; Shanghai Airlines (FM): Eastern Miles; Shenzhen Airlines (ZH): PhoenixMiles; Xiamen Airlines (MF): Egret Miles
 - **Colombia:** Avianca (AV/2K/LR/GU): LifeMiles; JetSMART (JA/JZ/WJ/J6): AAdvantage; LATAM Airlines (LA/JJ/LP/4C/XL/PZ): LATAM Pass
 - **Costa Rica:** Avianca (AV/2K/LR/GU): LifeMiles
 - **Croatia:** Croatia Airlines (OU): Miles & More
@@ -114,6 +114,7 @@ Every page, including each airline's page, uses the browser title "Points Calcul
 - Royal Brunei Airlines (BI) Royal Skies earns the distance flown times the fare's share: RB Business 175%, Business Saver 150%, Flexi 120%, Value 90%, Saver 60% and Super Saver 30%, from the official "In The Air" accrual table (screenshot supplied by the site owner). Silver adds 50% and Elite Gold 100%, from the Membership Tier page. The examples match Royal Brunei's official mileage calculator, which rounds to the nearest mile. Its route distances are within about 1% of the airport-to-airport distance, except Melbourne, which it counts as about 3,047 miles instead of 3,516.
 - Gulf Air (GF) Falconflyer earns the distance flown times the fare's share: Economy Basic 25%, Light 50%, Smart 75% and Flex 125%; Falcon Gold Light 150%, Smart 200% and Flex 250%. Silver, Gold and Black add 25%, 50% and 75% of the distance to every fare. The shares come from Gulf Air's "Earn miles and points" page (screenshot supplied by the site owner); Basic, Business Light and the tier bonuses come from the official Falconflyer mileage calculator, which the examples match. Gulf Air keeps fractions of a mile (`decimals`) and applies no minimum.
 - StarFlyer (7G) STAR LINK awards a fixed number of miles per one-way flight on each route, from the official route table on starflyer.jp: domestic fares earn 100%, 75% or 50%, and Kitakyushu - Taipei earns 100%, 70% or 50% (STAR UNIVERSE, PLANET, COMET). Each route shows only its own fares. ALTAIR adds 20% and VEGA 50%; the examples include StarFlyer's own VEGA example (267 + 134 = 401). The site owner's screenshot was too small to read, so the official pages were used.
+- Juneyao Air (HO) Juneyao Air Club, from the official Juneyao Air Members' Guide (English PDF, April 2025; standards from 15 August 2024), which the site owner linked. Within mainland China it earns a share of the actual air fare (J, C, D, A, R and Y 10%, B 8%, M and U 6%, H, Q and V 3%, W, S and T 2%); international and regional routes earn fixed points per flight by route and booking class, for 57 routes (European and Oceania routes also by fare family). The form asks where you are flying and shows the fare or the route menu to match (`earnMethods`). Silver, Gold and Platinum add 10%, 15% and 20%. Juneyao Air is a Star Alliance Connecting Partner, not a member, so no alliance tier is shown.
 - Shanghai Airlines (FM) is listed under China Eastern's Eastern Miles, which earns on China Eastern, Shanghai Airlines and China United tickets at the same rate per yuan. It is a SkyTeam member through China Eastern, so it shows the SkyTeam tiers.
 - Miles & More (Lufthansa Group), Flying Blue (Air France, KLM, and Transavia), and IAG are single programs. Each of their airlines is listed under its own country as "Airline | Program", such as "Lufthansa | Miles & More" under Germany. For Miles & More, the airline sets the status earning rate. For IAG, the airline picks the loyalty program: AerClub in euros, British Airways Club in pounds, Iberia Club in euros (Iberia and LEVEL), or Vueling Club in euros, each with its own status levels and cards.
 - After a program is chosen, an Alliance line shows the oneworld, Star Alliance or SkyTeam logo for an alliance member. Beside the Alliance field, on the same row above the level menu, an "[Alliance] Status" field shows the tier's circular badge (for example Star Alliance Gold). It is hidden for a level with no alliance tier, such as a basic member. Both logos are centered in their fields. An airline that shares an alliance airline's program without being a member (Eurowings, Air Dolomiti, Edelweiss, Discover, Transavia, LEVEL, Jetstar, HK Express) shows "Not part of [alliance]." with a line that its status is recognized on member airlines but not on its own flights. For any other airline the Alliance line is hidden.
@@ -402,7 +403,7 @@ Each new program needs an official, complete earning table before it is built. M
 
 Researched in November 2026. Each one needs an official earning table, so a screenshot or PDF of the page is the quickest way to add it.
 
-- [ ] **Juneyao Air (HO)** Juneyao Air Club (如意俱乐部), a Star Alliance Connecting Partner: juneyaoair.com links a points earning guide (积分获取指南) and a notice on 2027 tier changes, but both load only in a browser, so the rates are not known yet.
+None at the moment. Juneyao Air, Royal Brunei Airlines, Gulf Air, StarFlyer and AIR DO were added in November 2026 from official pages or screenshots the site owner supplied.
 
 ### No earning program (checked November 2026)
 
@@ -427,7 +428,7 @@ The two South African Airways Voyager "$" Mastercards are Ecobank Ghana cards th
 
 ### Site improvements
 
-- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines" and "90+ loyalty programs" (128 airlines in 99 programs today). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines or 100 programs.
+- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines" and "90+ loyalty programs" (129 airlines in 100 programs today). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines or 100 programs.
 
 ### Watch list
 
