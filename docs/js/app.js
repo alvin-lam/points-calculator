@@ -851,7 +851,18 @@
     syncCardSelect();
 
     zoneEl.replaceChildren();
-    if (p.zones) p.zones.forEach(function (z) { zoneEl.appendChild(option(z.id, z.name)); });
+    // Routes can carry a group, shown as a heading in the menu (Juneyao Air:
+    // Regional, Southeast Asia, Northeast Asia, Europe, Oceania).
+    var zoneGroups = {};
+    if (p.zones) p.zones.forEach(function (z) {
+      if (!z.group) { zoneEl.appendChild(option(z.id, z.name)); return; }
+      if (!zoneGroups[z.group]) {
+        zoneGroups[z.group] = document.createElement("optgroup");
+        zoneGroups[z.group].label = z.group;
+        zoneEl.appendChild(zoneGroups[z.group]);
+      }
+      zoneGroups[z.group].appendChild(option(z.id, z.name));
+    });
     // A program can preselect a route (Turkish: within Türkiye).
     if (p.defaultZone) zoneEl.value = p.defaultZone;
     setupRoutePicker(p);

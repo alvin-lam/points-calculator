@@ -75,6 +75,8 @@ Distance options (method "distance"):
   miles, earns 500 x the class share plus the bonus on 351).
 - roundParts (optional): the base and the bonus are rounded separately
   (ShebaMiles).
+- zone.group (optional): a heading the route menu groups the route under
+  (Juneyao Air). Routes show in the order listed.
 - bonusBaseIndex (optional, method "zone"): the status bonus is figured
   on this fare's miles for the route, whatever the fare chosen (AIR DO:
   0, the 100% column).
