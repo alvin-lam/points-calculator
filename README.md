@@ -402,6 +402,7 @@ Each new program needs an official, complete earning table before it is built. M
 
 Researched in November 2026. Each one needs an official earning table, so a screenshot or PDF of the page is the quickest way to add it.
 
+- [ ] **Juneyao Air (HO)** Juneyao Air Club (如意俱乐部), a Star Alliance Connecting Partner: juneyaoair.com links a points earning guide (积分获取指南) and a notice on 2027 tier changes, but both load only in a browser, so the rates are not known yet.
 
 ### No earning program (checked November 2026)
 
