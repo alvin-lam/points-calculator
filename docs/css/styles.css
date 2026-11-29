@@ -94,6 +94,8 @@ h1 { font-size: 24px; margin: 0 0 4px; }
    on the right, even when there is no status. A non-member's note (text)
    takes the full row. */
 .alliance-pair:has(#allianceValue.logo-value) > .field { flex: 0 0 calc(50% - 6px); }
+/* Both logos sit centered in a box of the same height, so they line up. */
+.alliance-pair .static-value.logo-value { height: 52px; justify-content: center; align-items: center; }
 label { font-weight: 600; margin-bottom: 6px; }
 .field-label { font-weight: 600; margin-bottom: 6px; }
 .static-value {
