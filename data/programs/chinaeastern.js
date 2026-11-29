@@ -1,5 +1,13 @@
 const rules = {
   name: "China Eastern | Eastern Miles",
+  programName: "Eastern Miles",
+  // Shanghai Airlines, a China Eastern subsidiary and SkyTeam member through
+  // it, earns on the same table (the note covers China Eastern, Shanghai
+  // Airlines and China United tickets).
+  airlines: [
+    { id: "mu", name: "China Eastern", country: "CN" },
+    { id: "fm", name: "Shanghai Airlines", country: "CN" }
+  ],
   country: "CN",
   currency: "CNY",
   unit: "miles",
@@ -33,8 +41,10 @@ module.exports = {
   id: "chinaeastern",
   // Month the earning rules were last checked against the source.
   reviewed: "2026-11",
-  code: "MU",
-  color: "#1C3F94",
-  source: "https://easternmiles.ceair.com/member/huiyuanshouce/app/US-jflj/lineJF/integralAccumula.html",
+  // Two-letter code, brand color, and source page for each airline.
+  airlines: {
+    mu: { code: "MU", color: "#1C3F94", source: "https://easternmiles.ceair.com/member/huiyuanshouce/app/US-jflj/lineJF/integralAccumula.html" },
+    fm: { code: "FM", color: "#C8102E", source: "https://easternmiles.ceair.com/member/huiyuanshouce/app/US-jflj/lineJF/integralAccumula.html" }
+  },
   rules
 };

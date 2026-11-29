@@ -40,7 +40,7 @@ module.exports = {
   solaseed: "SNJ", ana: "ANA", jal: "JAL", jetstarjapan: "JJP", korean: "KAL", airbusan: "ABL",
   jinair: "JNA", jejuair: "JJA", airpremia: "APZ",
   "phoenix:ca": "CCA", "phoenix:zh": "CSZ", "phoenix:nx": "AMU",
-  chinaeastern: "CES", chinasouthern: "CSN", hainan: "CHH", xiamen: "CXA",
+  "chinaeastern:mu": "CES", "chinaeastern:fm": "CSH", chinasouthern: "CSN", hainan: "CHH", xiamen: "CXA",
   cathay: "CPA", hkexpress: "HKE", hongkongairlines: "CRK",
   "chinaairlines:ci": "CAL", "chinaairlines:ae": "MDA", "eva:br": "EVA", "eva:b7": "UIA",
   starlux: "SJX", tigerairtw: "TTW",

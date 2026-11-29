@@ -82,7 +82,7 @@ module.exports = function applyAlliances(P) {
       "krisflyer", "eva:br", "lifemiles", "airnz", "turkish", "phoenix:ca",
       "milesandmore:lo", "milesandmore:ou", "copa", "aegean:a3", "thai", "airindia", "saa", "phoenix:zh", "egyptair", "ethiopian"],
     SkyTeam: ["delta", "aeromexico", "flyingblue:af", "flyingblue:kl", "virgin", "chinaairlines:ci",
-      "korean", "aireuropa", "chinaeastern", "xiamen", "sas", "vietnam", "aerolineas", "kenya", "flyingblue:tarom", "mea", "garuda", "saudia"]
+      "korean", "aireuropa", "chinaeastern:mu", "chinaeastern:fm", "xiamen", "sas", "vietnam", "aerolineas", "kenya", "flyingblue:tarom", "mea", "garuda", "saudia"]
   };
   Object.keys(ALLIANCES).forEach(function (name) {
     ALLIANCES[name].forEach(function (key) {

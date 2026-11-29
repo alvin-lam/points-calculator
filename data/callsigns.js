@@ -37,7 +37,7 @@ module.exports = {
   solaseed: "NEWSKY", ana: "ALL NIPPON", jal: "JAPAN AIR", jetstarjapan: "ORANGE LINER", korean: "KOREAN AIR", airbusan: "AIR BUSAN",
   jinair: "JIN AIR", jejuair: "JEJU AIR", airpremia: "AIR PREMIA",
   "phoenix:ca": "AIR CHINA", "phoenix:zh": "SHENZHEN AIR", "phoenix:nx": "AIR MACAU",
-  chinaeastern: "CHINA EASTERN", chinasouthern: "CHINA SOUTHERN", hainan: "HAINAN", xiamen: "XIAMEN AIR",
+  "chinaeastern:mu": "CHINA EASTERN", "chinaeastern:fm": "SHANGHAI AIR", chinasouthern: "CHINA SOUTHERN", hainan: "HAINAN", xiamen: "XIAMEN AIR",
   cathay: "CATHAY", hkexpress: "HONGKONG SHUTTLE", hongkongairlines: "BAUHINIA",
   "chinaairlines:ci": "DYNASTY", "chinaairlines:ae": "MANDARIN", "eva:br": "EVA", "eva:b7": "GLORY",
   starlux: "STARWALKER", tigerairtw: "SMART CAT",

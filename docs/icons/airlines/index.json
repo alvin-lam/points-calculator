@@ -80,7 +80,7 @@
     "circle": "icons/airlines/circle/british-airways.png",
     "iconSource": "Speedmarque from the official British Airways logo, centered on white"
   },
-  "chinaeastern": {
+  "chinaeastern:mu": {
     "file": "icons/airlines/china-eastern-airlines.png",
     "title": "China Eastern Airlines",
     "source": "Official file supplied by the site owner (airline or program media kit)",
