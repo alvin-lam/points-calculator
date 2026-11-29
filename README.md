@@ -402,7 +402,6 @@ Each new program needs an official, complete earning table before it is built. M
 
 Researched in November 2026. Each one needs an official earning table, so a screenshot or PDF of the page is the quickest way to add it.
 
-- [ ] **Sun PhuQuoc Airways (9G)** Sun Signature: distance times a class and route-group rate. Only fragments of the table were found, none for flights from 13 June 2026.
 
 ### No earning program (checked November 2026)
 
