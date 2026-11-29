@@ -31,7 +31,7 @@ module.exports = {
   airindia: "DEL", indigo: "DEL", ana: "HND", cathay: "HKG", "chinaairlines:ci": "TPE", "chinaairlines:ae": "RMQ",
   "chinaeastern:mu": "SHA", "chinaeastern:fm": "SHA", chinasouthern: "CAN", enrich: "KUL", "eva:br": "TPE", "eva:b7": "TSA",
   hainan: "HAK", hkexpress: "HKG", hongkongairlines: "HKG", jal: "HND",
-  jetstarjapan: "NRT", solaseed: "KMI", airdo: "CTS", korean: "ICN", krisflyer: "SIN", royalbrunei: "BWN", "phoenix:ca": "PEK", "phoenix:zh": "SZX", vietnam: "HAN", vietjet: "HAN", jejuair: "ICN", airpremia: "ICN", airbusan: "PUS", jinair: "ICN", garuda: "CGK", bangkokair: "BKK", "flyingblue:sb": "NOU", "flyingblue:tarom": "OTP", spicejet: "DEL", tigerairtw: "TPE", "phoenix:nx": "MFM", pal: "MNL", "cebupacific:ceb": "MNL", "cebupacific:cebgo": "MNL", srilankan: "CMB", airtahitinui: "PPT",
+  jetstarjapan: "NRT", solaseed: "KMI", starflyer: "KKJ", airdo: "CTS", korean: "ICN", krisflyer: "SIN", royalbrunei: "BWN", "phoenix:ca": "PEK", "phoenix:zh": "SZX", vietnam: "HAN", vietjet: "HAN", jejuair: "ICN", airpremia: "ICN", airbusan: "PUS", jinair: "ICN", garuda: "CGK", bangkokair: "BKK", "flyingblue:sb": "NOU", "flyingblue:tarom": "OTP", spicejet: "DEL", tigerairtw: "TPE", "phoenix:nx": "MFM", pal: "MNL", "cebupacific:ceb": "MNL", "cebupacific:cebgo": "MNL", srilankan: "CMB", airtahitinui: "PPT",
   scoot: "SIN", starlux: "TPE", thai: "BKK", xiamen: "XMN",
   // Oceania
   airnz: "AKL", "american:fj": "NAN", jetstar: "MEL", qantas: "SYD", virginaustralia: "BNE"

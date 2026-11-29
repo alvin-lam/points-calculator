@@ -34,7 +34,7 @@ module.exports = {
   rj: "JORDANIAN", mea: "CEDAR JET", saudia: "SAUDIA", egyptair: "EGYPTAIR", ethiopian: "ETHIOPIAN",
   kenya: "KENYA", ram: "ROYAL AIR MAROC", saa: "SPRINGBOK",
   // Asia and the Pacific
-  solaseed: "NEWSKY", airdo: "AIR DO", ana: "ALL NIPPON", jal: "JAPAN AIR", jetstarjapan: "ORANGE LINER", korean: "KOREAN AIR", airbusan: "AIR BUSAN",
+  solaseed: "NEWSKY", starflyer: "STARFLYER", airdo: "AIR DO", ana: "ALL NIPPON", jal: "JAPAN AIR", jetstarjapan: "ORANGE LINER", korean: "KOREAN AIR", airbusan: "AIR BUSAN",
   jinair: "JIN AIR", jejuair: "JEJU AIR", airpremia: "AIR PREMIA",
   "phoenix:ca": "AIR CHINA", "phoenix:zh": "SHENZHEN AIR", "phoenix:nx": "AIR MACAU",
   "chinaeastern:mu": "CHINA EASTERN", "chinaeastern:fm": "SHANGHAI AIR", chinasouthern: "CHINA SOUTHERN", hainan: "HAINAN", xiamen: "XIAMEN AIR",

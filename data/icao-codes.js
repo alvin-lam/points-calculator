@@ -37,7 +37,7 @@ module.exports = {
   rj: "RJA", mea: "MEA", saudia: "SVA", egyptair: "MSR", ethiopian: "ETH",
   kenya: "KQA", ram: "RAM", saa: "SAA",
   // Asia and the Pacific
-  solaseed: "SNJ", airdo: "ADO", ana: "ANA", jal: "JAL", jetstarjapan: "JJP", korean: "KAL", airbusan: "ABL",
+  solaseed: "SNJ", starflyer: "SFJ", airdo: "ADO", ana: "ANA", jal: "JAL", jetstarjapan: "JJP", korean: "KAL", airbusan: "ABL",
   jinair: "JNA", jejuair: "JJA", airpremia: "APZ",
   "phoenix:ca": "CCA", "phoenix:zh": "CSZ", "phoenix:nx": "AMU",
   "chinaeastern:mu": "CES", "chinaeastern:fm": "CSH", chinasouthern: "CSN", hainan: "CHH", xiamen: "CXA",

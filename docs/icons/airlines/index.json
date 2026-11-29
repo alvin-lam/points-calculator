@@ -1192,5 +1192,14 @@
     "square": "icons/airlines/square/royalbrunei.png",
     "circle": "icons/airlines/circle/royalbrunei.png",
     "iconSource": "Crest from the official Royal Brunei Airlines logo, centered on white"
+  },
+  "starflyer": {
+    "file": "icons/airlines/starflyer.png",
+    "title": "StarFlyer logo",
+    "source": "https://www.starflyer.jp/ (site header logo, logo_site_l.svg; white logo shown in black)",
+    "license": "Trademark of StarFlyer Inc.; official logo artwork",
+    "square": "icons/airlines/square/starflyer.png",
+    "circle": "icons/airlines/circle/starflyer.png",
+    "iconSource": "SF monogram from the official StarFlyer logo, centered on white"
   }
 }
