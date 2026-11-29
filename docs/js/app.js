@@ -1562,6 +1562,44 @@
     active = -1;
   }
   // The clear button shows whenever the box has text.
+  // An × in each number box clears it. It shows only while the box has a
+  // value (CSS: hidden while the placeholder shows), so it also covers
+  // values the page fills in itself, such as the distance from airports.
+  ["airfare", "gowildFee", "addons", "carrierFees", "taxes", "distance", "segments", "cardCharge"].forEach(function (id) {
+    var input = $(id);
+    if (!input) return;
+    var holder = input.parentNode.classList.contains("money") ? input.parentNode : null;
+    if (!holder) {
+      holder = document.createElement("div");
+      input.parentNode.insertBefore(holder, input);
+      holder.appendChild(input);
+    }
+    holder.classList.add("clearable");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "combo-clear field-clear";
+    btn.tabIndex = -1;
+    btn.setAttribute("aria-label", "Clear");
+    btn.title = "Clear";
+    // Built with DOM calls: the page's security policy blocks innerHTML.
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 16 16"); svg.setAttribute("width", "14"); svg.setAttribute("height", "14");
+    svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS(NS, "path");
+    path.setAttribute("d", "M4 4l8 8M12 4l-8 8"); path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor"); path.setAttribute("stroke-width", "1.8");
+    svg.appendChild(path);
+    btn.appendChild(svg);
+    btn.addEventListener("click", function () {
+      input.value = "";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      input.focus();
+    });
+    holder.appendChild(btn);
+  });
+
   var clearEl = $("programClear");
   function syncClear() {
     var show = !!searchEl.value;
