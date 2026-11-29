@@ -79,6 +79,16 @@ function compile() {
     if (key.indexOf(":") === -1 && PROGRAMS[key] && PROGRAMS[key].airlines) return;
     if (!HQ_AIRPORTS[key]) throw new Error("hq-airports.js has no airport for " + key);
   });
+  // ICAO designators: one for every airline, each three letters.
+  const AIRLINE_ICAO = require(path.join(DATA, "icao-codes.js"));
+  Object.keys(AIRLINE_CODES).forEach((key) => {
+    if (key.indexOf(":") === -1 && PROGRAMS[key] && PROGRAMS[key].airlines) return;
+    if (!AIRLINE_ICAO[key]) throw new Error("icao-codes.js has no code for " + key);
+  });
+  Object.entries(AIRLINE_ICAO).forEach(([key, codes]) => {
+    if (!AIRLINE_CODES[key]) throw new Error("icao-codes.js: " + key + " is not an airline");
+    codes.split("/").forEach((c) => { if (!/^[A-Z]{3}$/.test(c)) throw new Error("icao-codes.js: " + c + " (" + key + ") is not three letters"); });
+  });
   Object.entries(HQ_AIRPORTS).forEach(([key, code]) => {
     if (!AIRPORTS[code]) throw new Error("hq-airports.js: " + code + " (" + key + ") is not in airports.json");
   });
@@ -108,7 +118,7 @@ function compile() {
       checkCards(p.id, r.country, r.cards);
     }
   });
-  return { programs, PROGRAMS, COUNTRIES, BRAND_COLORS, AIRLINE_CODES, SOURCES, REVIEWED, HQ_AIRPORTS };
+  return { programs, PROGRAMS, COUNTRIES, BRAND_COLORS, AIRLINE_CODES, AIRLINE_ICAO, SOURCES, REVIEWED, HQ_AIRPORTS };
 }
 
 // JSON, except that Infinity (an open-ended tier) is kept as Infinity.
@@ -127,6 +137,7 @@ function render(d) {
     "window.COUNTRIES = " + arr(d.COUNTRIES) + ";",
     "window.BRAND_COLORS = " + obj(d.BRAND_COLORS) + ";",
     "window.AIRLINE_CODES = " + obj(d.AIRLINE_CODES) + ";",
+    "window.AIRLINE_ICAO = " + obj(d.AIRLINE_ICAO) + ";",
     "window.HQ_AIRPORTS = " + obj(d.HQ_AIRPORTS) + ";",
     "window.SOURCES = " + obj(d.SOURCES) + ";",
     "window.REVIEWED = " + obj(d.REVIEWED) + ";",

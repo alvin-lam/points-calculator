@@ -1,0 +1,51 @@
+/* Each airline's three-letter ICAO designator, so the airline menu search
+   finds it by "UAL" or "DLH" as well as by its IATA code. Keys match
+   AIRLINE_CODES: a program id, or "program:airline" for group programs.
+   An airline with several operating companies lists each, separated by
+   "/" (LATAM: LAN for LA, TAM for JJ, and so on). Filled in November 2026
+   from the standard ICAO designators, to be checked by the QC agent
+   against a public list. */
+module.exports = {
+  // North America
+  alaska: "ASA", allegiant: "AAY", "american:aa": "AAL", breeze: "MXY",
+  delta: "DAL", frontier: "FFT", hawaiian: "HAL", jetblue: "JBU",
+  southwest: "SWA", united: "UAL",
+  aircanada: "ACA", porter: "POE", transat: "TSC", westjet: "WJA",
+  aeromexico: "AMX", viva: "VIV", volaris: "VOI",
+  // Latin America
+  aerolineas: "ARG", azul: "AZU", copa: "CMP", gol: "GLO",
+  "american:ja": "JAT", lifemiles: "AVA", skyairline: "SKU",
+  latam: "LAN/TAM/LPE/ARE/LNE/LAP",
+  // Europe
+  aegean: "AEE", airbaltic: "BTI", aireuropa: "AEA", finnair: "FIN",
+  icelandair: "ICE", kmmalta: "KMM", loganair: "LOG", sas: "SAS",
+  tap: "TAP", virgin: "VIR", pegasus: "PGT", sunexpress: "SXS",
+  turkish: "THY",
+  "condor:trueblue": "CFG", "condor:atmos": "CFG",
+  "flyingblue:af": "AFR", "flyingblue:kl": "KLM", "flyingblue:transavia": "TRA/TVF",
+  "flyingblue:tarom": "ROT", "flyingblue:sb": "ACI",
+  "iag:ba": "BAW", "iag:ib": "IBE", "iag:ei": "EIN", "iag:vy": "VLG", "iag:level": "LVL",
+  "milesandmore:lh": "DLH", "milesandmore:ew": "EWG", "milesandmore:de": "OCN",
+  "milesandmore:os": "AUA", "milesandmore:lx": "SWR", "milesandmore:sn": "BEL",
+  "milesandmore:wk": "EDW", "milesandmore:en": "DLA", "milesandmore:az": "ITY",
+  "milesandmore:lo": "LOT", "milesandmore:ou": "CTN",
+  "norwegian:dy": "NOZ/NAX", "norwegian:wf": "WIF",
+  // Middle East and Africa
+  elal: "ELY", emirates: "UAE", etihad: "ETD", qatar: "QTR", omanair: "OMA",
+  rj: "RJA", mea: "MEA", saudia: "SVA", egyptair: "MSR", ethiopian: "ETH",
+  kenya: "KQA", ram: "RAM", saa: "SAA",
+  // Asia and the Pacific
+  ana: "ANA", jal: "JAL", jetstarjapan: "JJP", korean: "KAL", airbusan: "ABL",
+  jinair: "JNA", jejuair: "JJA", airpremia: "APZ",
+  "phoenix:ca": "CCA", "phoenix:zh": "CSZ", "phoenix:nx": "AMU",
+  chinaeastern: "CES", chinasouthern: "CSN", hainan: "CHH", xiamen: "CXA",
+  cathay: "CPA", hkexpress: "HKE", hongkongairlines: "CRK",
+  "chinaairlines:ci": "CAL", "chinaairlines:ae": "MDA", "eva:br": "EVA", "eva:b7": "UIA",
+  starlux: "SJX", tigerairtw: "TTW",
+  krisflyer: "SIA", scoot: "TGW", enrich: "MAS", thai: "THA", bangkokair: "BKP",
+  vietnam: "HVN", vietjet: "VJC", pal: "PAL",
+  "cebupacific:ceb": "CEB", "cebupacific:cebgo": "SRQ", garuda: "GIA",
+  airindia: "AIC", indigo: "IGO", spicejet: "SEJ", srilankan: "ALK",
+  qantas: "QFA", jetstar: "JST", virginaustralia: "VOZ", airnz: "ANZ",
+  airtahitinui: "THT", "american:fj": "FJI"
+};

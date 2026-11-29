@@ -326,6 +326,11 @@
     .sort(function (a, b) { return a.label.localeCompare(b.label); });
   var countryOrder = pinned.concat(others);
   var CODES = window.AIRLINE_CODES || {};
+  var ICAO = window.AIRLINE_ICAO || {};
+  // Whether a typed word is one of the airline's ICAO codes ("UAL").
+  function icaoMatch(value, w) {
+    return w.length === 3 && !!ICAO[value] && ICAO[value].toLowerCase().split("/").indexOf(w) !== -1;
+  }
   // Short names an airline is searched by: its aliases ("SIA"), and the
   // initials of a name of three or more words ("Middle East Airlines":
   // "MEA", "South African Airways": "SAA").
@@ -366,6 +371,8 @@
           // match every name with a double a).
           var ok = words.every(function (w) {
             if (w.length === 2 && CODES[value] && CODES[value].toLowerCase().split("/").indexOf(w) !== -1) return true;
+            // A three-letter ICAO code matches as a whole code too.
+            if (icaoMatch(value, w)) return true;
             // A country's ISO code ("JP", "JPN") lists every program there,
             // and only those (plus an airline with that two-letter code).
             if (countryCode(c, w)) return true;
@@ -401,7 +408,7 @@
         var rest = g.items.filter(function (ch) {
           var name = ch[1].split(" | ")[0].toLowerCase();
           var hit = name.indexOf(q) === 0 || name.replace(/\s+/g, "").indexOf(q.replace(/\s+/g, "")) === 0 ||
-            shortNames(ch[1], ch[2], PROGRAMS[ch[0].split(":")[0]]).indexOf(q) !== -1;
+            shortNames(ch[1], ch[2], PROGRAMS[ch[0].split(":")[0]]).indexOf(q) !== -1 || icaoMatch(ch[0], q);
           if (hit && !best.some(function (t) { return t[0] === ch[0]; })) best.push(ch);
           return !hit;
         });

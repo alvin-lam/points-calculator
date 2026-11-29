@@ -25,6 +25,7 @@ Other files:
 - `alliances.js`: the alliance of each program or airline, and the alliance tier for each status.
 - `countries.js`: the country groups in the airline menu.
 - `hq-airports.js`: each airline's home airport. The build checks that each one is in the airport list.
+- `icao-codes.js`: each airline's three-letter ICAO code, which the airline search matches. The build checks that every airline has one.
 
 ## Rule fields
 
