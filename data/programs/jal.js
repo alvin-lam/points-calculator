@@ -17,10 +17,12 @@ const rules = {
     { id: "y-low", name: "Economy (L, V, S)", rate: 0.5 },
     { id: "y-lowest", name: "Economy (O, G, Q, N)", rate: 0.3 }
   ],
+  // Listed by status, lowest to highest. JAL Global Club (oneworld
+  // Sapphire) ranks above Crystal (Ruby), though its mile bonus is smaller.
   statuses: [
     { id: "member", name: "JMB Member", multiplier: 1 },
-    { id: "jgc", name: "JAL Global Club", multiplier: 1.35 },
     { id: "crystal", name: "JMB Crystal", multiplier: 1.55 },
+    { id: "jgc", name: "JAL Global Club", multiplier: 1.35 },
     { id: "sapphire", name: "JMB Sapphire", multiplier: 2.05 },
     { id: "jgc-premier", name: "JGC Premier", multiplier: 2.05 },
     { id: "diamond", name: "JMB Diamond", multiplier: 2.3 }
