@@ -84,11 +84,12 @@ const rules = {
       note: "Air Dolomiti tickets (ticket number 101) and Lufthansa tickets earn at least 125 miles per flight. Air Dolomiti's own status rate has not been published, so it uses the Lufthansa rate." },
     // Luxair: a Miles & More partner. 4 miles per euro of the ticket price,
     // at least 125 per flight (Miles & More, as reported by aeroTELEGRAPH).
-    // Its status rate is not published, so it uses the Lufthansa rate, as
-    // the site owner decided (November 2026).
-    { id: "lg", name: "Luxair", country: "LU", eliteRate: 6, noAlliance: true,
+    // Status members get a 25% executive bonus on Luxair, against 50% on
+    // core Lufthansa Group airlines (search summary of Miles & More's status
+    // pages, supplied by the site owner, November 2026): 5 miles per euro.
+    { id: "lg", name: "Luxair", country: "LU", eliteRate: 5, noAlliance: true,
       program: { minPoints: 125, cards: usCards },
-      note: "Luxair flights earn 4 miles per euro of the ticket price, and at least 125 miles per flight. Luxair's own status rate has not been published, so it uses the Lufthansa rate." },
+      note: "Luxair flights earn 4 miles per euro of the ticket price, and at least 125 miles per flight. Status members get a 25% bonus on Luxair, for 5 miles per euro." },
     { id: "az", name: "ITA Airways", country: "IT", program: {
       method: "distance",
       defaultFareType: "m",
