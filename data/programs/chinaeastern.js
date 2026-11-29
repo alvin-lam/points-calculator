@@ -16,7 +16,7 @@ const rules = {
   // x the earning factor. Insurance, preferred seats, change fees and paid
   // upgrades earn nothing. (Eastern Miles member handbook)
   carrierLabel: "Fuel Surcharge",
-  carrierHint: "China Eastern's fuel surcharge (YQ). It earns like the fare.",
+  carrierHint: "The fuel surcharge (YQ). It earns like the fare.",
   defaultFareType: "direct",
   // Miles per yuan of fare plus fuel surcharge, by level and sales channel.
   fareTypes: [
@@ -46,5 +46,13 @@ module.exports = {
     mu: { code: "MU", color: "#1C3F94", source: "https://easternmiles.ceair.com/member/huiyuanshouce/app/US-jflj/lineJF/integralAccumula.html" },
     fm: { code: "FM", color: "#C8102E", source: "https://easternmiles.ceair.com/member/huiyuanshouce/app/US-jflj/lineJF/integralAccumula.html" }
   },
+  // Miles = (fare + fuel surcharge) x the rate for the level and channel.
+  examples: [
+    // CN¥1,100 x 0.264 = 290.4.
+    { name: "Shanghai Airlines, 1-star, direct", airline: "fm", input: { status: "1-star", fare: "direct", fields: { airfare: 1000, carrierFees: 100 } }, expect: 290 },
+    // CN¥5,500 x 1.144 = 6,292.
+    { name: "Shanghai Airlines, Gold, direct", airline: "fm", input: { status: "gold", fare: "direct", fields: { airfare: 5000, carrierFees: 500 } }, expect: 6292 },
+    { name: "China Eastern, Platinum, other channel", airline: "mu", input: { status: "platinum", fare: "other", fields: { airfare: 2000 } }, expect: 2240 }
+  ],
   rules
 };

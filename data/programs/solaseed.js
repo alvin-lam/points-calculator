@@ -8,8 +8,9 @@
    - The rate depends on the fare (from 19 May 2026): Standard and
      Solaseed biz-wari 150%; Sora Value, caregiver discount, Sora-jima-wari
      and shareholder discount 100%; Early Sora Value and the bookable Young
-     and Senior fares 75%; Solaseed Special 50%. Package tour and group
-     fares, and fares not listed, earn nothing.
+     and Senior fares 75%; Solaseed Special and the package tour and group
+     fares (個人包括旅行運賃, 包括団体旅行運賃, 包括旅行割引運賃) 50%. Fares
+     not listed earn nothing.
    - The program has no status tiers that add miles.
    Flights sold under an ANA codeshare number earn ANA miles instead. */
 const rules = {
@@ -29,7 +30,7 @@ const rules = {
     { id: "r150", name: "Standard or Solaseed biz-wari (150%)" },
     { id: "r100", name: "Sora Value, caregiver, Sora-jima-wari or shareholder discount (100%)" },
     { id: "r75", name: "Early Sora Value, or bookable Young or Senior fare (75%)" },
-    { id: "r50", name: "Solaseed Special (50%)" }
+    { id: "r50", name: "Solaseed Special, package tour or group fare (50%)" }
   ],
   defaultZone: "hnd-oka",
   zones: [
@@ -52,7 +53,7 @@ const rules = {
     { id: "member", name: "Member", bonus: 0 }
   ],
   cards: null,
-  note: "Solaseed Smile Club awards a fixed number of miles per one-way flight on each route, at 150%, 100%, 75% or 50% of the route's base miles by fare: Standard and Solaseed biz-wari earn 150%; Sora Value, caregiver, Sora-jima-wari and shareholder discount fares 100%; Early Sora Value and the bookable Young and Senior fares 75%; and Solaseed Special 50%. Package tour and group fares earn nothing. Miles are valid for 36 months. Flights sold under an ANA codeshare number earn ANA miles instead."
+  note: "Solaseed Smile Club awards a fixed number of miles per one-way flight on each route, at 150%, 100%, 75% or 50% of the route's base miles by fare: Standard and Solaseed biz-wari earn 150%; Sora Value, caregiver, Sora-jima-wari and shareholder discount fares 100%; Early Sora Value and the bookable Young and Senior fares 75%; and Solaseed Special and package tour and group fares 50%. Miles are valid for 36 months. Flights sold under an ANA codeshare number earn ANA miles instead."
 };
 
 module.exports = {

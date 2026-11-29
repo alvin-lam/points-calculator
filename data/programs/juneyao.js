@@ -127,6 +127,8 @@ const rules = {
     { id: "platinum", name: "Platinum", multiplier: 1.2, bonus: 0.2 }
   ],
   cards: null,
+  // A "-" in the guide marks a class that is sold but earns nothing.
+  unavailableText: " does not earn points on this route.",
   note: "Within mainland China, Juneyao Air Club earns a share of the actual air fare as points, where 1 point is worth 1 yuan: 10% in Business (J, C, D, A, R) and Y, 8% in B, 6% in M and U, 3% in H, Q and V, and 2% in W, S and T. International and regional routes earn a fixed number of points per flight by route and booking class, and European and Oceania routes also by fare family. Silver, Gold and Platinum members earn 10%, 15% and 20% extra bonus points. Free, infant and award tickets do not earn."
 };
 

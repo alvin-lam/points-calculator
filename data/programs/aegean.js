@@ -88,7 +88,7 @@ module.exports = {
   // Two-letter code, brand color, and source page for each airline.
   airlines: {
     a3: { code: "A3", color: "#0B2E59", source: "https://en.aegeanair.com/milesandbonus/partners-v1/airlines/aegean/" },
-    oa: { code: "OA", color: "#0B2E59", source: "https://en.aegeanair.com/milesandbonus/partners-v1/airlines/aegean/" }
+    oa: { code: "OA", color: "#0B2E59", source: "https://en.aegeanair.com/milesandbonus/partners/airlines/olympic_air/" }
   },
   // From Aegean's domestic earning table.
   examples: [
@@ -97,7 +97,10 @@ module.exports = {
     { name: "Aegean domestic Light (U, P, T)", airline: "a3", input: { fare: "light-dl", zone: "domestic" }, expect: 100 },
     // International, from Aegean's calculator data (Athens-London 1,495 miles).
     { name: "Aegean international Business, Athens-London", airline: "a3", input: { fare: "business", zone: "international", fields: { distance: 1495 } }, expect: 3738 },
-    { name: "Aegean international Light (U, T, P, E), Athens-Larnaca minimum", airline: "a3", input: { fare: "light-il", zone: "international", fields: { distance: 579 } }, expect: 200 }
+    { name: "Aegean international Light (U, T, P, E), Athens-Larnaca minimum", airline: "a3", input: { fare: "light-il", zone: "international", fields: { distance: 579 } }, expect: 200 },
+    // Olympic Air earns on the same tables.
+    { name: "Olympic Air domestic Business", airline: "oa", input: { fare: "business", zone: "domestic" }, expect: 1200 },
+    { name: "Olympic Air domestic Light (U, P, T), Platinum", airline: "oa", input: { fare: "light-dl", status: "platinum", zone: "domestic" }, expect: 130 }
   ],
   rules
 };

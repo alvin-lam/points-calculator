@@ -378,9 +378,12 @@
         var p = PROGRAMS[key];
         var add = function (value, label, al) {
           var text = searchText(value, label, c, p, al);
+          // A search of several words that matches a name as a whole ("My
+          // AIRDO") is a match, even when one word is a country code ("my").
+          var ok = (words.length > 1 && text.indexOf(words.join(" ")) !== -1) ||
           // A two-letter code matches only as a whole code (so "AA" does not
           // match every name with a double a).
-          var ok = words.every(function (w) {
+            words.every(function (w) {
             if (w.length === 2 && CODES[value] && CODES[value].toLowerCase().split("/").indexOf(w) !== -1) return true;
             // A three-letter ICAO code matches as a whole code too.
             if (icaoMatch(value, w)) return true;
@@ -1215,6 +1218,10 @@
     // route lookup, otherwise the typed value (converted from km if needed).
     var distance = distanceEl.dataset.miles ? Number(distanceEl.dataset.miles)
       : parseFloat(distanceEl.value) / (useKm ? KM_PER_MILE : 1);
+    // A program that counts miles earns on the whole miles shown, so the
+    // "Distance flown" line and the miles agree. Programs that count
+    // kilometres keep the exact figure for the conversion.
+    if (distanceEl.dataset.miles && !p.distanceFactor) distance = Math.round(distance);
     var segments = parseInt(segmentsEl.value, 10);
     var method = earnMethod(p).id;
     var fareUsed = usesFare(method);
@@ -1721,17 +1728,22 @@
     var A = window.AIRPORTS;
     var published = routeMiles(current(), r.from, r.to);
     if (routeSelect) routeSelect.value = published != null ? (r.from === current().routes.from ? r.to : r.from) : "";
+    var label = r.from + " " + (A[r.from][2] || A[r.from][3]) + " \u2192 " + r.to + " " + (A[r.to][2] || A[r.to][3]) + ": ";
     if (published != null) {
-      setDistanceMiles(published);
-      airportResult.textContent = r.from + " " + (A[r.from][2] || A[r.from][3]) + " \u2192 " + r.to + " " + (A[r.to][2] || A[r.to][3]) +
-        ": " + distText(published) + " (the airline's published distance).";
-      resultEl.hidden = true;
+      showAirportDistance(published, null, label + distText(published) + " (the airline's published distance).");
       return;
     }
-    setDistanceMiles(r.miles, r.exact);
-    airportResult.textContent = r.from + " " + (A[r.from][2] || A[r.from][3]) + " \u2192 " + r.to + " " + (A[r.to][2] || A[r.to][3]) +
-      ": " + distText(r.miles) + " (great-circle distance; airlines may count slightly differently).";
-    resultEl.hidden = true;
+    showAirportDistance(r.miles, r.exact, label + distText(r.miles) + " (great-circle distance; airlines may count slightly differently).");
+  }
+  // Fills the distance and hides the old result only when the distance
+  // changed. Leaving an airport box runs the lookup again, and a result
+  // that was just calculated for the same airports must stay visible.
+  function showAirportDistance(miles, exact, text) {
+    var before = distanceEl.dataset.miles;
+    setDistanceMiles(miles, exact);
+    var changed = before !== distanceEl.dataset.miles || airportResult.textContent !== text;
+    airportResult.textContent = text;
+    if (changed) resultEl.hidden = true;
   }
   // Each airport box is a searchable dropdown: typing a code, city or
   // airport name lists the matches; a click or Enter picks one.
