@@ -1,3 +1,18 @@
+/* Status levels (JAL Mileage Bank FLY ON program): JAL's "Modifications to
+   FLY ON Status Requirements and Services" notice and its Q&A "What's the
+   difference between JGC Premier and JMB Premier?", supplied by the site
+   owner as PDFs in November 2026:
+   https://www.jal.co.jp/jp/en/info/2026/jmb/jgc-premiere-services/
+   https://faq-jp.jal.co.jp/en/s/article/jdsp26100915320789638031jmb
+   - From flights on 1 January 2027, JGC Premier is renamed JMB Premier and
+     no longer requires JAL Global Club membership (80,000 FLY ON Points,
+     or 80 flights and 25,000 points, in a calendar year). Members who
+     earned JGC Premier in 2026 keep it.
+   - From FY2028 status, Diamond Metal, JMB Diamond and JMB Premier get
+     30,000, 20,000 and 10,000 bonus miles a year. These are not per flight,
+     so they are not in the estimate.
+   - The notice does not change the per-flight mile-up bonus. Diamond Metal's
+     own bonus is not given, so it is not listed. */
 const rules = {
   name: "Japan Airlines | JAL Mileage Bank",
   country: "JP",
@@ -24,7 +39,7 @@ const rules = {
     { id: "crystal", name: "Crystal", multiplier: 1.55 },
     { id: "jgc", name: "JAL Global Club", multiplier: 1.35 },
     { id: "sapphire", name: "Sapphire", multiplier: 2.05 },
-    { id: "jgc-premier", name: "JGC Premier", multiplier: 2.05 },
+    { id: "jgc-premier", name: "JGC Premier / JMB Premier", multiplier: 2.05 },
     { id: "diamond", name: "Diamond", multiplier: 2.3 }
   ],
   // US co-branded card (First National Bank of Omaha): extra miles per US
@@ -33,7 +48,7 @@ const rules = {
     { id: "fnbo-basic", name: "JAL USA Card Basic Rewards", rate: 0.5, currency: "USD", bank: "First National Bank of Omaha (US)" },
     { id: "fnbo-premium", name: "JAL USA Card Premium Rewards", rate: 2, currency: "USD", bank: "First National Bank of Omaha (US)" }
   ],
-  note: "JAL earns a share of the flight distance set by booking class, and status adds a 35% to 130% mile-up bonus. Fare classes not listed do not earn miles. The US JAL USA Card earns 2 more miles per US dollar on JAL purchases with Premium Rewards, or 1 per 2 dollars with Basic Rewards. Only tickets bought directly from JAL count. Japanese JAL cards are not included."
+  note: "JAL earns a share of the flight distance set by booking class, and status adds a 35% to 130% mile-up bonus. From flights on 1 January 2027, JGC Premier is renamed JMB Premier and no longer requires JAL Global Club membership; its mile-up bonus is unchanged. Diamond Metal, JMB Diamond and JMB Premier also get 30,000, 20,000 and 10,000 bonus miles a year, which are not included. Fare classes not listed do not earn miles. The US JAL USA Card earns 2 more miles per US dollar on JAL purchases with Premium Rewards, or 1 per 2 dollars with Basic Rewards. Only tickets bought directly from JAL count. Japanese JAL cards are not included."
 };
 
 module.exports = {
