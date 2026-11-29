@@ -1024,7 +1024,7 @@
       if (base == null) return { error: fareType.name + (p.unavailableText || " is not sold on this route.") };
       // The status bonus can be figured on one fare's miles for every fare:
       // a premium fare's base (bonusBaseFare), or the route's base miles
-      // whatever the fare (bonusBaseIndex; AIR DO: the 100% column).
+      // whatever the fare (bonusBaseIndex, a column index).
       var bonusBase = p.bonusBaseIndex != null ? zone.points[p.bonusBaseIndex]
         : fareType.premium && p.bonusBaseFare
         ? zone.points[p.fareTypes.indexOf(find(p.fareTypes, p.bonusBaseFare))] : base;

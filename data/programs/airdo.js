@@ -7,9 +7,13 @@
      (shareholder discount, DO Value), 50% (DO Senior 65, DO Youth 25,
      job-hunting discount, dynamic package) and 30% (DO Sale). The release
      lists each route at each rate (Tokyo - Sapporo: 510, 383, 255, 153).
-   - Status bonus on the route's base miles (the 100% figure), whatever
-     the fare: Status 2 80% and Status 3 120%. Members aged 12 to 25 earn
-     30% and AIRDO card holders 30% or 50%; these are not modeled.
+   - Status levels GRADE 1, 2 and 3 start on 1 April 2027 ("2027年4月1日
+     より開始"). Until 31 March 2027 every member is on one level ("2026.9.29
+     〜 2027.3.31 までは一律"), so only one level is shown. From April 2027,
+     GRADE 2 adds 80% and GRADE 3 120% of the flight miles the fare earned
+     ("積算される搭乗マイルをもとに計算"), not of the route's base miles.
+   - Members aged 12 to 25 earn 30% and AIRDO card holders 30% or 50%;
+     these are not modeled.
    Flights sold under an ANA codeshare number earn ANA miles instead. */
 const rules = {
   name: "AIR DO | My AIRDO",
@@ -30,8 +34,6 @@ const rules = {
     { id: "r50", name: "DO Senior 65, DO Youth 25, job-hunting discount or dynamic package (50%)" },
     { id: "r30", name: "DO Sale (30%)" }
   ],
-  // The status bonus is a share of the route's base miles (the 100% fare).
-  bonusBaseIndex: 0,
   defaultZone: "hnd-cts",
   zones: [
     { id: "hnd-cts", name: "Tokyo - Sapporo", points: [510, 383, 255, 153] },
@@ -46,13 +48,12 @@ const rules = {
     { id: "cts-ngo", name: "Sapporo - Nagoya", points: [614, 461, 307, 184] },
     { id: "hkd-ngo", name: "Hakodate - Nagoya", points: [525, 394, 263, 158] }
   ],
+  // GRADE 2 (bonus 0.8) and GRADE 3 (1.2) start on 1 April 2027.
   statuses: [
-    { id: "status1", name: "Status 1", bonus: 0 },
-    { id: "status2", name: "Status 2", bonus: 0.8 },
-    { id: "status3", name: "Status 3", bonus: 1.2 }
+    { id: "member", name: "Member", bonus: 0 }
   ],
   cards: null,
-  note: "My AIRDO awards a fixed number of miles per one-way flight on each route, at 100%, 75%, 50% or 30% of the route's base miles by fare: Flex, Dōmin fares and DO Business earn 100%; shareholder discount and DO Value 75%; DO Senior 65, DO Youth 25, job-hunting discount and dynamic packages 50%; and DO Sale 30%. Status 2 members earn a bonus of 80% and Status 3 members 120% of the route's base miles, whatever the fare. Members aged 12 to 25 and AIRDO card holders earn other bonuses, which are not included. Flights sold under an ANA codeshare number earn ANA miles instead."
+  note: "My AIRDO awards a fixed number of miles per one-way flight on each route, at 100%, 75%, 50% or 30% of the route's base miles by fare: Flex, Dōmin fares and DO Business earn 100%; shareholder discount and DO Value 75%; DO Senior 65, DO Youth 25, job-hunting discount and dynamic packages 50%; and DO Sale 30%. All members are on one level until 31 March 2027. From 1 April 2027, GRADE 2 members will earn a bonus of 80% and GRADE 3 members 120% of the miles the fare earns. Members aged 12 to 25 and AIRDO card holders earn other bonuses, which are not included. Flights sold under an ANA codeshare number earn ANA miles instead."
 };
 
 module.exports = {
@@ -64,12 +65,10 @@ module.exports = {
   source: "https://www.airdo.jp/corporate/release/2026/release-10567.html",
   examples: [
     // From AIR DO's route table.
-    { name: "AIR DO Tokyo-Sapporo Flex, Status 1", input: { status: "status1", fare: "r100", zone: "hnd-cts" }, expect: 510 },
-    { name: "AIR DO Tokyo-Sapporo DO Sale, Status 1", input: { status: "status1", fare: "r30", zone: "hnd-cts" }, expect: 153 },
-    // Status 2 on DO Value: 383 + 80% of the base 510 (408) = 791.
-    { name: "AIR DO Tokyo-Sapporo DO Value, Status 2", input: { status: "status2", fare: "r75", zone: "hnd-cts" }, expect: 791 },
-    // Status 3 on DO Sale: 265 + 120% of 882 (1,058.4) = 1,323.
-    { name: "AIR DO Sapporo-Fukuoka DO Sale, Status 3", input: { status: "status3", fare: "r30", zone: "cts-fuk" }, expect: 1323 }
+    { name: "AIR DO Tokyo-Sapporo Flex", input: { status: "member", fare: "r100", zone: "hnd-cts" }, expect: 510 },
+    { name: "AIR DO Tokyo-Sapporo DO Value", input: { status: "member", fare: "r75", zone: "hnd-cts" }, expect: 383 },
+    { name: "AIR DO Tokyo-Sapporo DO Sale", input: { status: "member", fare: "r30", zone: "hnd-cts" }, expect: 153 },
+    { name: "AIR DO Sapporo-Fukuoka DO Sale", input: { status: "member", fare: "r30", zone: "cts-fuk" }, expect: 265 }
   ],
   rules
 };
