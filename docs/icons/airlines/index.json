@@ -1201,5 +1201,41 @@
     "square": "icons/airlines/square/starflyer.png",
     "circle": "icons/airlines/circle/starflyer.png",
     "iconSource": "SF monogram from the official StarFlyer logo, centered on white"
+  },
+  "aegean:oa": {
+    "file": "icons/airlines/olympic.png",
+    "title": "Olympic Air logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Olympic Air S.A.; logo file supplied by the site owner",
+    "square": "icons/airlines/square/olympic.png",
+    "circle": "icons/airlines/circle/olympic.png",
+    "iconSource": "Olympic rings from the official Olympic Air logo, centered on white"
+  },
+  "airdo": {
+    "file": "icons/airlines/airdo.png",
+    "title": "AIR DO logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of AIRDO Co., Ltd.; logo file supplied by the site owner",
+    "square": "icons/airlines/square/airdo.png",
+    "circle": "icons/airlines/circle/airdo.png",
+    "iconSource": "The AIR DO wordmark, centered on white"
+  },
+  "gulfair": {
+    "file": "icons/airlines/gulfair.png",
+    "title": "Gulf Air logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Gulf Air B.S.C.; logo file supplied by the site owner",
+    "square": "icons/airlines/square/gulfair.png",
+    "circle": "icons/airlines/circle/gulfair.png",
+    "iconSource": "Falcon from the official Gulf Air logo, centered on white"
+  },
+  "chinaeastern:fm": {
+    "file": "icons/airlines/shanghai.png",
+    "title": "Shanghai Airlines logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Shanghai Airlines; logo file supplied by the site owner",
+    "square": "icons/airlines/square/shanghai.png",
+    "circle": "icons/airlines/circle/shanghai.png",
+    "iconSource": "Tail from the official Shanghai Airlines logo, centered on white"
   }
 }
