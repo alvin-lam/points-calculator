@@ -50,9 +50,9 @@ module.exports = {
   source: "https://www.csair.com/mcms/mcmsNewSite/mowenglish/cn/#/skypearl/earning/hkgs/zgnfhkgs",
   // Published examples. The browser tests check each one.
   examples: [
-    // China Southern's worked examples.
+    // China Southern's worked examples. Distances are in kilometres.
     { name: "China Southern ticket 784, Silver", input: { earn: "price", status: "silver", fields: { airfare: 4870.87 } }, expect: 4677 },
-    { name: "China Southern other ticket, 500 km minimum", input: { earn: "distance", status: "silver", fare: "pbmh", fields: { distance: 216.86 } }, expect: 600 }
+    { name: "China Southern other ticket, 500 km minimum", input: { earn: "distance", status: "silver", fare: "pbmh", fields: { distance: 349 } }, expect: 600 }
   ],
   rules
 };
