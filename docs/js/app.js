@@ -56,43 +56,41 @@
   ["USD", "CAD", "MXN", "AUD", "NOK", "MYR", "SGD", "JPY", "HKD", "TWD", "INR", "THB", "CNY", "NZD", "GBP", "EUR", "BRL", "ILS", "ZAR"].forEach(function (c) {
     money[c] = new Intl.NumberFormat(LOCALE, { style: "currency", currency: c });
   });
-  // Distance unit: kilometres where the region uses them; miles in the
-  // US, the UK, Liberia and Myanmar. Airlines still count miles, so a
-  // distance entered in kilometres is converted before earning.
-  var KM_PER_MILE = 1.609344;
-  var useKm = (function () {
-    try {
-      var region = new Intl.Locale(LOCALE).maximize().region;
-      return ["US", "GB", "LR", "MM"].indexOf(region) === -1;
-    } catch (e) { return false; }
-  })();
+  // Distance unit: the airline's own, whatever the device's region. Most
+  // programs count miles; a few count kilometres (distanceFactor, km per
+  // mile). Distances are whole numbers in that unit. The airport data and
+  // published route distances are in miles, so a lookup keeps its exact
+  // miles in dataset.miles and the box shows the rounded figure.
+  function unitFactor(p) { return (p && p.distanceFactor) || 1; }
+  function unitIsKm(p) { return !!(p && p.distanceFactor); }
+  // A distance in miles, as a whole number in the program's unit.
+  function inUnit(p, miles) { return Math.round(miles * unitFactor(p)); }
+  function unitText(p, n) { return num.format(n) + (unitIsKm(p) ? " km" : " miles"); }
   distanceEl.addEventListener("input", function () { delete distanceEl.dataset.miles; });
-  if (useKm) {
-    document.querySelector('label[for="distance"]').textContent = "Kilometres flown";
-    distanceEl.placeholder = "e.g. " + num.format(2000);
-    var hint = $("distanceHint");
-    if (hint) hint.textContent = "This program awards points by distance, not by price. Enter airport codes or cities to fill this in, or type the kilometres yourself. Airlines count miles, so it is converted.";
+  // Labels the distance box in the program's unit. A looked-up distance is
+  // shown again in the new unit; a typed one is cleared when the unit
+  // changes, since it was typed in the other unit.
+  function syncDistanceUnit(p) {
+    var km = unitIsKm(p), unit = km ? "km" : "mi";
+    document.querySelector('label[for="distance"]').textContent = km ? "Kilometres flown" : "Miles flown";
+    distanceEl.placeholder = "e.g. " + num.format(km ? 2000 : 1200);
+    $("distanceHint").textContent = "This program awards points by distance, not by price. Enter airport codes or cities to fill this in, or type the " +
+      (km ? "kilometres" : "miles") + " yourself" + (km ? " (the airline counts kilometres)." : ".");
+    if (distanceEl.dataset.miles) {
+      distanceEl.value = inUnit(p, Number(distanceEl.dataset.miles));
+      // The airport line names the distance too; redo it in the new unit.
+      if (p && fromAirport && fromAirport.value && toAirport.value) updateAirportDistance();
+    } else if (distanceEl.dataset.unit && distanceEl.dataset.unit !== unit) distanceEl.value = "";
+    distanceEl.dataset.unit = unit;
   }
-  function distText(miles) {
-    return useKm
-      ? num.format(Math.round(miles * KM_PER_MILE)) + " km (" + num.format(miles) + " miles)"
-      : num.format(miles) + " miles";
-  }
-  // Fills the distance box from a known mileage, in the device's unit,
-  // and keeps the exact miles for the calculation.
+  function distText(miles) { return unitText(current(), inUnit(current(), miles)); }
+  // Fills the distance box from a known mileage and keeps the exact miles.
   function setDistanceMiles(miles, exact) {
-    distanceEl.value = useKm ? Math.round(miles * KM_PER_MILE) : miles;
     distanceEl.dataset.miles = exact != null ? exact : miles;
+    distanceEl.value = inUnit(current(), Number(distanceEl.dataset.miles));
   }
-  // The distance the airline counts, in the airline's own unit. Most
-  // programs count miles; a few count kilometres (distanceFactor).
-  function countedText(p, miles) {
-    if (p.distanceFactor) {
-      var km = Math.round(miles * p.distanceFactor);
-      return num.format(km) + " km" + (useKm ? "" : " (" + num.format(Math.round(miles)) + " miles)");
-    }
-    return num.format(Math.round(miles)) + " miles" + (useKm ? " (" + num.format(Math.round(miles * KM_PER_MILE)) + " km)" : "");
-  }
+  // The distance the airline counts, in its own unit. The input is miles.
+  function countedText(p, miles) { return unitText(p, inUnit(p, miles)); }
   // "1 mile", "1 point": singular only for plain English units.
   function unitFor(n, unit) {
     if (n !== 1) return unit;
@@ -117,7 +115,7 @@
   // Limits for typed trip details. No flight is longer than half the
   // Earth's circumference (about 12,450 miles), and one trip has at most
   // 20 segments.
-  var MAX_MILES = 12500, MIN_MILES = 1, MAX_SEGMENTS = 20;
+  var MAX_MILES = 12500, MAX_SEGMENTS = 20;
   // Amounts above about US$25,000 for one trip still calculate, but the
   // result asks the visitor to check them for a typo. Rounded figures in
   // each currency; they only trigger a warning, so rough rates are fine.
@@ -398,9 +396,12 @@
         var p = PROGRAMS[key];
         var add = function (value, label, al) {
           var text = searchText(value, label, c, p, al);
+          // A search of several words that matches a name as a whole ("My
+          // AIRDO") is a match, even when one word is a country code ("my").
+          var ok = (words.length > 1 && text.indexOf(words.join(" ")) !== -1) ||
           // A two-letter code matches only as a whole code (so "AA" does not
           // match every name with a double a).
-          var ok = words.every(function (w) {
+            words.every(function (w) {
             if (w.length === 2 && CODES[value] && CODES[value].toLowerCase().split("/").indexOf(w) !== -1) return true;
             // A three-letter ICAO code matches as a whole code too.
             if (icaoMatch(value, w)) return true;
@@ -709,6 +710,7 @@
     }
     statusEl.replaceChildren();
     fareTypeEl.replaceChildren();
+    syncDistanceUnit(p);
     if (!p) {
       // No program: back to the starting form.
       initialHidden.forEach(function (pair) { pair[0].hidden = pair[1]; });
@@ -880,7 +882,18 @@
     syncCardSelect();
 
     zoneEl.replaceChildren();
-    if (p.zones) p.zones.forEach(function (z) { zoneEl.appendChild(option(z.id, z.name)); });
+    // Routes can carry a group, shown as a heading in the menu (Juneyao Air:
+    // Regional, Southeast Asia, Northeast Asia, Europe, Oceania).
+    var zoneGroups = {};
+    if (p.zones) p.zones.forEach(function (z) {
+      if (!z.group) { zoneEl.appendChild(option(z.id, z.name)); return; }
+      if (!zoneGroups[z.group]) {
+        zoneGroups[z.group] = document.createElement("optgroup");
+        zoneGroups[z.group].label = z.group;
+        zoneEl.appendChild(zoneGroups[z.group]);
+      }
+      zoneGroups[z.group].appendChild(option(z.id, z.name));
+    });
     // A program can preselect a route (Turkish: within Türkiye).
     if (p.defaultZone) zoneEl.value = p.defaultZone;
     setupRoutePicker(p);
@@ -1053,7 +1066,7 @@
       if (base == null) return { error: fareType.name + (p.unavailableText || " is not sold on this route.") };
       // The status bonus can be figured on one fare's miles for every fare:
       // a premium fare's base (bonusBaseFare), or the route's base miles
-      // whatever the fare (bonusBaseIndex; AIR DO: the 100% column).
+      // whatever the fare (bonusBaseIndex, a column index).
       var bonusBase = p.bonusBaseIndex != null ? zone.points[p.bonusBaseIndex]
         : fareType.premium && p.bonusBaseFare
         ? zone.points[p.fareTypes.indexOf(find(p.fareTypes, p.bonusBaseFare))] : base;
@@ -1102,7 +1115,8 @@
         var share = typeof spec === "object" ? spec.share : spec;
         var min = typeof spec === "object" ? spec.min : null;
         // Some programs count kilometres (PhoenixMiles); the input is miles.
-        var dist = distance * (p.distanceFactor || 1);
+        // Whole kilometres, as the distance box shows them.
+        var dist = p.distanceFactor ? Math.round(distance * p.distanceFactor) : distance;
         var unitName = p.distanceFactor ? "km" : "mile flown";
         // A minimum distance per flight, before the class share (Sky Pearl).
         // A route type can set its own minimum (TAROM: 500 domestic, 750 international).
@@ -1180,7 +1194,7 @@
       rateLabel = p.rateText ? p.rateText : p.rateAsPercent
         ? num.format(rate * 100) + "% of the fare"
         : p.ratePer
-          ? num.format(rate * p.ratePer) + " " + unitFor(rate * p.ratePer, p.unit) + " per " + sym + p.ratePer
+          ? num.format(rate * p.ratePer) + " " + unitFor(rate * p.ratePer, p.unit) + " per " + sym + num.format(p.ratePer)
           : num.format(rate) + " " + unitFor(rate, p.unit) + " per " + sym;
       // Percentage bonuses, each figured on the base points (El Al).
       var baseSpendPoints = points;
@@ -1242,8 +1256,12 @@
 
     // Distance in miles: the exact figure when it came from an airport or
     // route lookup, otherwise the typed value (converted from km if needed).
-    var distance = distanceEl.dataset.miles ? Number(distanceEl.dataset.miles)
-      : parseFloat(distanceEl.value) / (useKm ? KM_PER_MILE : 1);
+    // Distance in the airline's unit, as a whole number: the rounded
+    // lookup, or the typed figure. It is passed on in miles, and the
+    // calculation turns it back into the same whole number.
+    var typedDistance = distanceEl.value.trim() === "" ? NaN : Number(distanceEl.value);
+    var unitDistance = distanceEl.dataset.miles ? inUnit(p, Number(distanceEl.dataset.miles)) : typedDistance;
+    var distance = unitDistance / unitFactor(p);
     var segments = segmentsEl.value.trim() === "" ? NaN : Number(segmentsEl.value);
     var method = earnMethod(p).id;
     var fareUsed = usesFare(method);
@@ -1283,12 +1301,13 @@
     if (carrier < 0) return showError("Carrier-imposed fees cannot be negative.");
     if (taxes < 0) return showError("Taxes and airport fees cannot be negative.");
     var routeFixed = method === "distance" && p.zones && find(p.zones, zoneEl.value).fixed;
-    if (method === "distance" && !routeFixed && !(distance > 0)) return showError("Please enter the miles flown for this trip.");
+    if (method === "distance" && !routeFixed && !(distance > 0)) return showError("Please enter the " + (unitIsKm(p) ? "kilometres" : "miles") + " flown for this trip.");
+    if (method === "distance" && !routeFixed && unitDistance !== Math.floor(unitDistance)) return showError("Please enter the " + (unitIsKm(p) ? "kilometres" : "miles") + " flown as a whole number.");
     if (method === "segments" && !(segments > 0)) return showError("Please enter the number of segments flown.");
     if (method === "segments" && !Number.isInteger(segments)) return showError("Please enter a whole number of segments.");
     if (method === "segments" && segments > MAX_SEGMENTS) return showError("Please enter at most " + MAX_SEGMENTS + " segments for one trip.");
-    if (method === "distance" && !routeFixed && distance < MIN_MILES) return showError("Please enter a distance of at least " + (useKm ? "2 km" : "1 mile") + ".");
-    if (method === "distance" && !routeFixed && distance > MAX_MILES) return showError("Please enter a distance of at most " + (useKm ? num.format(20000) + " km" : num.format(MAX_MILES) + " miles") + ". No flight is longer than that.");
+    if (method === "distance" && !routeFixed && unitDistance < 1) return showError("Please enter a distance of at least " + unitText(p, 1).replace(/miles$/, "mile") + ".");
+    if (method === "distance" && !routeFixed && distance > MAX_MILES) return showError("Please enter a distance of at most " + unitText(p, unitIsKm(p) ? 20000 : MAX_MILES) + ". No flight is longer than that.");
 
     errorEl.hidden = true;
     var cur = p.currency || "USD";
@@ -1306,7 +1325,7 @@
       r.points += p.decimals ? (p.decimalsFloor ? Math.floor(aPts * 100 + 1e-6) / 100 : Math.round(aPts * 100) / 100) : p.roundUp ? Math.ceil(aPts - 1e-9) : Math.round(aPts);
       if (p.decimals) r.points = Math.round(r.points * 100) / 100;
       r.rateLabel += " + " + (p.ratePer
-        ? num.format(aRate * p.ratePer) + " per " + (symbols[cur] || "") + p.ratePer
+        ? num.format(aRate * p.ratePer) + " per " + (symbols[cur] || "") + num.format(p.ratePer)
         : num.format(aRate) + " per " + (p.currency === "CAD" ? "dollar" : symbols[cur] || "unit")) + " on " + (p.addonsRateLabel || "seats and bags");
     }
     // Extra fee fields, each with its own rate per status (Cebu Pacific:
@@ -1318,7 +1337,7 @@
       r.points += p.decimals ? (p.decimalsFloor ? Math.floor(xPts * 100 + 1e-6) / 100 : Math.round(xPts * 100) / 100) : Math.floor(xPts + 1e-6);
       if (p.decimals) r.points = Math.round(r.points * 100) / 100;
       r.rateLabel += " + " + (p.ratePer
-        ? num.format(xRate * p.ratePer) + " per " + (symbols[cur] || "") + p.ratePer
+        ? num.format(xRate * p.ratePer) + " per " + (symbols[cur] || "") + num.format(p.ratePer)
         : num.format(xRate) + " per " + (symbols[cur] || "unit")) + " on " + (x.def.rateLabel || x.def.label.toLowerCase());
     });
     if (gowild) {
@@ -1606,6 +1625,46 @@
     active = -1;
   }
   // The clear button shows whenever the box has text.
+  // An × in each number box clears it. It shows only while the box has a
+  // value (CSS: hidden while the placeholder shows), so it also covers
+  // values the page fills in itself, such as the distance from airports.
+  ["airfare", "gowildFee", "addons", "carrierFees", "taxes", "distance", "segments", "cardCharge"].forEach(function (id) {
+    var input = $(id);
+    if (!input) return;
+    var holder = input.parentNode.classList.contains("money") ? input.parentNode : null;
+    if (!holder) {
+      holder = document.createElement("div");
+      input.parentNode.insertBefore(holder, input);
+      holder.appendChild(input);
+    }
+    holder.classList.add("clearable");
+    // The mouse wheel scrolls the page instead of changing the number.
+    input.addEventListener("wheel", function () { if (document.activeElement === input) input.blur(); }, { passive: true });
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "combo-clear field-clear";
+    btn.tabIndex = -1;
+    btn.setAttribute("aria-label", "Clear");
+    btn.title = "Clear";
+    // Built with DOM calls: the page's security policy blocks innerHTML.
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 16 16"); svg.setAttribute("width", "14"); svg.setAttribute("height", "14");
+    svg.setAttribute("aria-hidden", "true");
+    var path = document.createElementNS(NS, "path");
+    path.setAttribute("d", "M4 4l8 8M12 4l-8 8"); path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor"); path.setAttribute("stroke-width", "1.8");
+    svg.appendChild(path);
+    btn.appendChild(svg);
+    btn.addEventListener("click", function () {
+      input.value = "";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      input.focus();
+    });
+    holder.appendChild(btn);
+  });
+
   var clearEl = $("programClear");
   function syncClear() {
     var show = !!searchEl.value;
@@ -1659,6 +1718,11 @@
     // state, with no program chosen.
     $("clearForm").addEventListener("click", function () {
       form.querySelectorAll('input[type="number"], input[type="text"], input[type="search"], input:not([type])').forEach(function (el) { el.value = ""; });
+      // The looked-up distance and its line go too, so a later Calculate
+      // asks for a distance instead of reusing the old one.
+      delete distanceEl.dataset.miles;
+      airportResult.textContent = "";
+      delete airportResult.dataset.picks;
       programEl.value = "";
       searchEl.value = "";
       closeList();
@@ -1742,7 +1806,7 @@
     routeSelect.replaceChildren();
     routeSelect.appendChild(option("", "Another route (enter airports below)"));
     p.routes.list.forEach(function (r) {
-      routeSelect.appendChild(option(r[0], r[1] + " (" + r[0] + "), " + (useKm ? num.format(Math.round(r[2] * KM_PER_MILE)) + " km" : num.format(r[2]) + " mi")));
+      routeSelect.appendChild(option(r[0], r[1] + " (" + r[0] + "), " + (unitIsKm(p) ? num.format(inUnit(p, r[2])) + " km" : num.format(r[2]) + " mi")));
     });
     $("routeLabel").textContent = "Route to or from " + p.routes.fromCity + " (" + p.routes.from + ")";
   }
@@ -1813,17 +1877,22 @@
     var A = window.AIRPORTS;
     var published = routeMiles(current(), r.from, r.to);
     if (routeSelect) routeSelect.value = published != null ? (r.from === current().routes.from ? r.to : r.from) : "";
+    var label = r.from + " " + (A[r.from][2] || A[r.from][3]) + " \u2192 " + r.to + " " + (A[r.to][2] || A[r.to][3]) + ": ";
     if (published != null) {
-      setDistanceMiles(published);
-      airportResult.textContent = r.from + " " + (A[r.from][2] || A[r.from][3]) + " \u2192 " + r.to + " " + (A[r.to][2] || A[r.to][3]) +
-        ": " + distText(published) + " (the airline's published distance).";
-      resultEl.hidden = true;
+      showAirportDistance(published, null, label + distText(published) + " (the airline's published distance).");
       return;
     }
-    setDistanceMiles(r.miles, r.exact);
-    airportResult.textContent = r.from + " " + (A[r.from][2] || A[r.from][3]) + " \u2192 " + r.to + " " + (A[r.to][2] || A[r.to][3]) +
-      ": " + distText(r.miles) + " (great-circle distance; airlines may count slightly differently).";
-    resultEl.hidden = true;
+    showAirportDistance(r.miles, r.exact, label + distText(r.exact != null ? r.exact : r.miles) + " (great-circle distance; airlines may count slightly differently).");
+  }
+  // Fills the distance and hides the old result only when the distance
+  // changed. Leaving an airport box runs the lookup again, and a result
+  // that was just calculated for the same airports must stay visible.
+  function showAirportDistance(miles, exact, text) {
+    var before = distanceEl.dataset.miles;
+    setDistanceMiles(miles, exact);
+    var changed = before !== distanceEl.dataset.miles || airportResult.textContent !== text;
+    airportResult.textContent = text;
+    if (changed) resultEl.hidden = true;
   }
   // Each airport box is a searchable dropdown: typing a code, city or
   // airport name lists the matches; a click or Enter picks one.

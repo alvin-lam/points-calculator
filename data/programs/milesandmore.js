@@ -89,10 +89,10 @@ const rules = {
       program: { minPoints: 125 },
       note: "Air Dolomiti tickets (ticket number 101) and Lufthansa tickets earn at least 125 miles per flight. Air Dolomiti's own status rate has not been published, so it uses the Lufthansa rate." },
     // Luxair: a Miles & More partner. 4 miles per euro of the ticket price,
-    // at least 125 per flight (Miles & More, as reported by aeroTELEGRAPH).
-    // Status members get a 25% executive bonus on Luxair, against 50% on
-    // core Lufthansa Group airlines (search summary of Miles & More's status
-    // pages, supplied by the site owner, November 2026): 5 miles per euro.
+    // at least 125 per flight. Status members get a 25% executive bonus on
+    // Luxair, against 50% on core Lufthansa Group airlines: 5 miles per
+    // euro. Luxair's Miles & More page lists "Min. 25% more Miles" for
+    // Frequent Traveller, Senator and HON Circle (luxair.lu, November 2026).
     { id: "lg", name: "Luxair", country: "LU", eliteRate: 5, noAlliance: true,
       program: { minPoints: 125, cards: usCards.concat(luCards) },
       note: "Luxair flights earn 4 miles per euro of the ticket price, and at least 125 miles per flight. Status members get a 25% bonus on Luxair, for 5 miles per euro." },
@@ -220,7 +220,7 @@ module.exports = {
     sn: { code: "SN", color: "#002A5C" },
     wk: { code: "WK", color: "#B3122E", source: "https://travel-dealz.com/?p=99681" },
     en: { code: "EN", color: "#0A2E6B" },
-    lg: { code: "LG", color: "#00A1DE", source: "https://www.miles-and-more.com/be/en/program/partners/luxair.html" },
+    lg: { code: "LG", color: "#00A1DE", source: "https://www.luxair.lu/en/offers/miles-more" },
     az: { code: "AZ", color: "#0047BB", source: "https://cwsi.net/calc/az/" },
     lo: { code: "LO", color: "#11397E", source: "https://cwsi.net/fares/lot-polish-airlines/" },
     ou: { code: "OU", color: "#0D2C6C", source: "https://cwsi.net/fares/croatia-airlines/" }
@@ -235,6 +235,10 @@ module.exports = {
     { name: "Air Dolomiti minimum", airline: "en", input: { status: "member", fields: { airfare: 9, carrierFees: 20 } }, expect: 125 },
     { name: "Eurowings minimum", airline: "ew", input: { status: "member", fields: { airfare: 19, carrierFees: 5 } }, expect: 125 },
     { name: "Eurowings status rate", airline: "ew", input: { status: "ftl", fields: { airfare: 100, carrierFees: 20 } }, expect: 600 },
+    // Luxair: 4 per euro of fare plus surcharges, 5 with status, at least 125.
+    { name: "Luxair, member", airline: "lg", input: { status: "member", fields: { airfare: 300, carrierFees: 50 } }, expect: 1400 },
+    { name: "Luxair, Senator", airline: "lg", input: { status: "sen", fields: { airfare: 300, carrierFees: 50 } }, expect: 1750 },
+    { name: "Luxair minimum", airline: "lg", input: { status: "member", fields: { airfare: 20 } }, expect: 125 },
     { name: "ITA within Italy, class M", airline: "az", input: { fare: "m", zone: "dom" }, expect: 500 },
     { name: "ITA Rome to Tokyo, class J", airline: "az", input: { fare: "j", zone: "intl", fields: { distance: 6155 } }, expect: 12310 }
   ],
