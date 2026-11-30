@@ -90,7 +90,7 @@
       <p class="lede">Pick your program and status, enter your fare, and see an estimate of what you will earn.</p>
     </header>
 
-    <form id="calc" class="card" novalidate>
+    <form id="calc" class="card" novalidate autocomplete="off">
       <div class="field">
         <label for="programSearch">Airline Program</label>
         <div class="combo">
@@ -338,6 +338,7 @@
       </div>
       <p class="eyebrow" id="resultProgram"></p>
       <p class="big"><span id="resultPoints">0</span> <span id="resultUnit">points</span></p>
+      <p class="error result-warning" id="resultWarning" role="status" hidden></p>
       <dl class="breakdown" id="breakdown"></dl>
       <p class="note flight-estimate-result" id="resultFlightEstimate" hidden></p>
       <ol class="note note-list" id="resultNote"></ol>

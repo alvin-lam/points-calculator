@@ -112,6 +112,26 @@
   var CURRENCY_NAMES = { ILS: "shekels", TWD: "New Taiwan dollars" };
   var cardSymbols = { USD: "US$", CAD: "CA$", MXN: "MX$", AUD: "A$", NOK: "kr", MYR: "RM", SGD: "S$", JPY: "¥", HKD: "HK$", TWD: "NT$", INR: "₹", THB: "฿", CNY: "CN¥", NZD: "NZ$", GBP: "£", EUR: "€", BRL: "R$", ILS: "₪", ZAR: "R", MZN: "MT", AED: "AED ", TRY: "₺", CHF: "CHF ", ISK: "ISK ", PHP: "₱", VND: "₫", XPF: "XPF ", MAD: "MAD ", OMR: "OMR ", JOD: "JOD ", LKR: "LKR ", ARS: "AR$", PAB: "B/.", KRW: "₩", MOP: "MOP$", PGK: "K", QAR: "QAR ", ETB: "Br ", KES: "KSh ", RON: "lei ", IDR: "Rp ", SAR: "SAR ", BND: "B$ ", BHD: "BD " };
 
+  // Limits for typed trip details. No flight is longer than half the
+  // Earth's circumference (about 12,450 miles), and one trip has at most
+  // 20 segments.
+  var MAX_MILES = 12500, MAX_SEGMENTS = 20;
+  // Amounts above about US$25,000 for one trip still calculate, but the
+  // result asks the visitor to check them for a typo. Rounded figures in
+  // each currency; they only trigger a warning, so rough rates are fine.
+  var HIGH_AMOUNT = {
+    USD: 25000, CAD: 35000, MXN: 450000, AUD: 40000, NOK: 270000, MYR: 110000, SGD: 33000,
+    JPY: 3800000, HKD: 200000, TWD: 800000, INR: 2100000, THB: 850000, CNY: 180000,
+    NZD: 43000, GBP: 20000, EUR: 23000, BRL: 140000, ILS: 92000, ZAR: 450000, MZN: 1600000,
+    AED: 92000, TRY: 1000000, CHF: 21000, ISK: 3400000, PHP: 1450000, VND: 650000000,
+    XPF: 2750000, MAD: 230000, OMR: 9600, JOD: 17700, LKR: 7500000, ARS: 35000000,
+    PAB: 25000, KRW: 35000000, MOP: 200000, PGK: 100000, QAR: 91000, ETB: 3500000,
+    KES: 3200000, RON: 115000, IDR: 410000000, SAR: 94000, BND: 33000, BHD: 9400
+  };
+  function isHighAmount(amount, code) {
+    return HIGH_AMOUNT[code] != null && amount > HIGH_AMOUNT[code];
+  }
+
   function option(value, label) {
     var o = document.createElement("option");
     o.value = value;
@@ -656,6 +676,12 @@
   function onProgramChange() {
     syncAirportExamples();
     applyProgram();
+    // A distance found from the airports is worked out again for the new
+    // program, so one program's published distance does not carry over.
+    if (distanceEl.dataset.miles && current() && !distanceField.hidden) {
+      if (window.AIRPORTS && fromAirport.value.trim() && toAirport.value.trim()) updateAirportDistance();
+      else clearLookupDistance();
+    }
   }
 
   // How the form looks before any program is chosen, so clearing the
@@ -818,7 +844,10 @@
         });
       });
     }
-    if (!p.cards) usedCardNo.checked = true;
+    // A new program starts with no card chosen and no card charge.
+    usedCardNo.checked = true;
+    cardChargeEl.value = "";
+    $("cardFx").value = "local";
     // Some airlines name their carrier fee (Frontier: Carrier Interface Fee).
     $("carrierLabel").textContent = p.carrierLabel || "Carrier-imposed Fees";
     $("carrierHint").textContent = p.carrierHint || "Fuel or other airline surcharges (YQ/YR), if any. Leave blank if none.";
@@ -1233,7 +1262,7 @@
     var typedDistance = distanceEl.value.trim() === "" ? NaN : Number(distanceEl.value);
     var unitDistance = distanceEl.dataset.miles ? inUnit(p, Number(distanceEl.dataset.miles)) : typedDistance;
     var distance = unitDistance / unitFactor(p);
-    var segments = parseInt(segmentsEl.value, 10);
+    var segments = segmentsEl.value.trim() === "" ? NaN : Number(segmentsEl.value);
     var method = earnMethod(p).id;
     var fareUsed = usesFare(method);
     var airfare = fareUsed ? parseFloat(airfareEl.value) : 0;
@@ -1275,6 +1304,10 @@
     if (method === "distance" && !routeFixed && !(distance > 0)) return showError("Please enter the " + (unitIsKm(p) ? "kilometres" : "miles") + " flown for this trip.");
     if (method === "distance" && !routeFixed && unitDistance !== Math.floor(unitDistance)) return showError("Please enter the " + (unitIsKm(p) ? "kilometres" : "miles") + " flown as a whole number.");
     if (method === "segments" && !(segments > 0)) return showError("Please enter the number of segments flown.");
+    if (method === "segments" && !Number.isInteger(segments)) return showError("Please enter a whole number of segments.");
+    if (method === "segments" && segments > MAX_SEGMENTS) return showError("Please enter at most " + MAX_SEGMENTS + " segments for one trip.");
+    if (method === "distance" && !routeFixed && unitDistance < 1) return showError("Please enter a distance of at least " + unitText(p, 1).replace(/miles$/, "mile") + ".");
+    if (method === "distance" && !routeFixed && distance > MAX_MILES) return showError("Please enter a distance of at most " + unitText(p, unitIsKm(p) ? 20000 : MAX_MILES) + ". No flight is longer than that.");
 
     errorEl.hidden = true;
     var cur = p.currency || "USD";
@@ -1349,6 +1382,14 @@
     // 3/10,000 is 989.9999...).
     var cardPoints = card ? (p.decimals ? Math.floor(cardEarn * 100 + 1e-6) / 100 : Math.floor(cardEarn + 1e-6)) : 0;
     var total = r.points + cardPoints;
+    if (!isFinite(total) || !isFinite(tripCost) || !isFinite(charged)) return showError("One of the amounts is too large to calculate. Please check the numbers you entered.");
+    // Very high amounts still calculate, with a note to check them.
+    var warnings = [];
+    if (fareUsed && isHighAmount(tripCost, cur)) warnings.push("The amounts entered add up to " + usd.format(tripCost) + ", which is unusually high for one trip. Please check them for a typo.");
+    if (card && charged !== tripCost && isHighAmount(charged, cardCurrency)) warnings.push("The card charge of " + (cardSymbols[cardCurrency] || "") + num.format(charged) + " is unusually high for one trip. Please check it for a typo.");
+    var warnEl = $("resultWarning");
+    warnEl.textContent = warnings.join(" ");
+    warnEl.hidden = !warnings.length;
 
     // One line each: airline, membership level with its alliance status, fare
     // and card.
@@ -1474,11 +1515,25 @@
   // Airline logos: a small circular icon for the menu and a short logo for
   // the result. Data only (JSON), fetched from this site.
   var LOGOS = {};
+  // Keeps only image paths inside this site's icons folder.
+  function cleanLogos(data) {
+    var out = Object.create(null);
+    var ok = function (v) { return typeof v === "string" && /^icons\/[A-Za-z0-9_\/-]+\.(png|svg|webp)$/.test(v) && v.indexOf("..") === -1; };
+    Object.keys(data).forEach(function (key) {
+      var v = data[key];
+      if (!v || typeof v !== "object" || Array.isArray(v)) return;
+      var e = {};
+      ["icon", "logo", "wordmark"].forEach(function (k) { if (ok(v[k])) e[k] = v[k]; });
+      Object.keys(v).forEach(function (k) { if (!(k in e) && ok(v[k])) e[k] = v[k]; });
+      if (Object.keys(e).length) out[key] = e;
+    });
+    return out;
+  }
   fetch("js/logos.json", { credentials: "same-origin" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
-      if (!data || typeof data !== "object") return;
-      LOGOS = data;
+      if (!data || typeof data !== "object" || Array.isArray(data)) return;
+      LOGOS = cleanLogos(data);
       Array.prototype.forEach.call(document.querySelectorAll("[data-logo]"), function (el) {
         var a = JSON.parse(el.getAttribute("data-logo"));
         showLogo(el, a[0], a[1], a[2], a[3]);
@@ -1671,6 +1726,17 @@
       programEl.value = "";
       searchEl.value = "";
       closeList();
+      // Distance, airport and route answers, and the yes/no questions.
+      clearLookupDistance();
+      airportResult.textContent = "";
+      delete airportResult.dataset.picks;
+      if (routeSelect) { routeSelect.value = ""; delete routeSelect.dataset.program; }
+      [fromAirport, toAirport].forEach(function (el) { el.dispatchEvent(new Event("change")); });
+      gowildNo.checked = true;
+      airfareEl.readOnly = false;
+      cardmemberNo.checked = true;
+      usedCardNo.checked = true;
+      directYes.checked = true;
       onProgramChange();
       syncClear();
       resultEl.hidden = true;
@@ -1686,6 +1752,21 @@
   var AIRPORT_ASK = { DJT: "PBI" };
   var airportResult = $("airportResult");
   var airportsLoading = false;
+  // Keeps only well-formed entries: a three-letter code mapped to
+  // [lat, lon, city, name, country] with real coordinates and text names.
+  function cleanAirports(data) {
+    var out = Object.create(null);
+    var text = function (v) { return typeof v === "string"; };
+    Object.keys(data).forEach(function (code) {
+      var a = data[code];
+      if (!/^[A-Z]{3}$/.test(code) || !Array.isArray(a) || a.length < 4) return;
+      if (typeof a[0] !== "number" || typeof a[1] !== "number" || !isFinite(a[0]) || !isFinite(a[1])) return;
+      if (Math.abs(a[0]) > 90 || Math.abs(a[1]) > 180) return;
+      if (!text(a[2]) || !text(a[3]) || !a[3] || (a[4] != null && !text(a[4]))) return;
+      out[code] = [a[0], a[1], a[2], a[3], a[4] || ""];
+    });
+    return out;
+  }
   function ensureAirports() {
     if (window.AIRPORTS) return;
     if (airportsLoading) return;
@@ -1694,8 +1775,8 @@
     fetch("js/airports.json", { credentials: "same-origin" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (data) {
-        if (!data || typeof data !== "object") throw new Error("bad data");
-        window.AIRPORTS = data;
+        if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("bad data");
+        window.AIRPORTS = cleanAirports(data);
         updateAirportDistance();
         [fromAirport, toAirport].forEach(function (el) { el.dispatchEvent(new Event("airports-ready")); });
       })
@@ -1741,18 +1822,28 @@
     resultEl.hidden = true;
   });
 
+  // Empties a distance that came from an airport or route lookup. A
+  // distance the visitor typed is kept.
+  function clearLookupDistance() {
+    if (!distanceEl.dataset.miles) return;
+    distanceEl.value = "";
+    delete distanceEl.dataset.miles;
+    resultEl.hidden = true;
+  }
+
   function updateAirportDistance() {
     var from = fromAirport.value, to = toAirport.value;
-    if (!from.trim() || !to.trim()) { airportResult.textContent = ""; return; }
+    if (!from.trim() || !to.trim()) { airportResult.textContent = ""; clearLookupDistance(); return; }
     if (!window.AIRPORTS) { airportResult.textContent = "Loading airports\u2026"; return; }
     var D = window.Distance;
     var picks = [from, to].map(function (v) { return D.resolveAirport(window.AIRPORTS, v); });
     var unknown = [from, to].filter(function (v, i) { return !picks[i]; });
-    if (unknown.length) { airportResult.textContent = "No airport found for \u201c" + unknown[0].trim() + "\u201d. Enter a three-letter code, such as PHL, or a city name."; return; }
+    if (unknown.length) { clearLookupDistance(); airportResult.textContent = "No airport found for \u201c" + unknown[0].trim() + "\u201d. Enter a three-letter code, such as PHL, or a city name."; return; }
     // A city with more than one airport: offer each as a button, main
     // international airports first.
     var si = picks[0].matches ? 0 : (picks[1].matches ? 1 : -1);
     if (si !== -1) {
+      clearLookupDistance();
       var A0 = window.AIRPORTS, input = si === 0 ? fromAirport : toAirport;
       var list = picks[si].matches.slice().sort(function (a, b) {
         var ia = /international/i.test(A0[a][3]) ? 0 : 1, ib = /international/i.test(A0[b][3]) ? 0 : 1;
@@ -1782,6 +1873,7 @@
       return;
     }
     var r = D.airportMiles(window.AIRPORTS, from, to);
+    if (!r) { clearLookupDistance(); airportResult.textContent = ""; return; }
     var A = window.AIRPORTS;
     var published = routeMiles(current(), r.from, r.to);
     if (routeSelect) routeSelect.value = published != null ? (r.from === current().routes.from ? r.to : r.from) : "";
@@ -1886,7 +1978,7 @@
     clearBtn.addEventListener("click", function () {
       input.value = "";
       close();
-      if (distanceEl.dataset.miles) { distanceEl.value = ""; delete distanceEl.dataset.miles; }
+      clearLookupDistance();
       airportResult.textContent = "";
       delete airportResult.dataset.picks;
       if (routeSelect) routeSelect.value = "";
@@ -1903,7 +1995,7 @@
       // While typing, show the distance only once both boxes name one airport.
       var A = window.AIRPORTS, D = window.Distance;
       var ok = A && [fromAirport, toAirport].every(function (el) { var r = D.resolveAirport(A, el.value); return r && r.code; });
-      if (ok) updateAirportDistance(); else { airportResult.textContent = ""; delete airportResult.dataset.picks; }
+      if (ok) updateAirportDistance(); else { airportResult.textContent = ""; delete airportResult.dataset.picks; clearLookupDistance(); }
     });
     input.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown") { e.preventDefault(); if (list.hidden) open(); setAct(act + 1); }
@@ -1961,7 +2053,11 @@
   // airline, and a menu value pins that airline's color. Saved on this
   // device and checked before use.
   var BRANDS = window.BRAND_COLORS || {};
-  function brandOf(v) { return v ? (BRANDS[v] || BRANDS[v.split(":")[0]] || null) : null; }
+  function brandHex(k) {
+    var c = Object.prototype.hasOwnProperty.call(BRANDS, k) ? BRANDS[k] : null;
+    return typeof c === "string" && /^#?[0-9a-fA-F]{6}$/.test(c) ? c : null;
+  }
+  function brandOf(v) { return typeof v === "string" && v ? (brandHex(v) || brandHex(v.split(":")[0])) : null; }
   var colorChoice = "auto";
   try {
     var savedColor = localStorage.getItem("color");
@@ -2139,6 +2235,9 @@
   if (yearEl) yearEl.textContent = new Date().getFullYear();
   programEl.addEventListener("change", onProgramChange);
   statusEl.addEventListener("change", syncAllianceStatus);
+  // Any edit to the form makes the shown result out of date.
+  form.addEventListener("input", function () { resultEl.hidden = true; });
+  form.addEventListener("change", function () { resultEl.hidden = true; });
   earnEl.addEventListener("change", syncEarnFields);
   zoneEl.addEventListener("change", syncEarnFields);
   upgradeEl.addEventListener("change", function () { resultEl.hidden = true; });
