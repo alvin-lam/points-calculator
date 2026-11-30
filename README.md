@@ -94,6 +94,7 @@ Every page, including each airline's page, uses the browser title "Points Calcul
 5. Say whether you paid with the airline's co-branded credit card, and if so, which one. For distance-based programs, enter the amount charged to the card so its points can be added.
 6. The result shows the airline's logo, then one line each for the airline, the membership level with its alliance status (for example "Premier Gold | Star Alliance Gold"), the fare type and the card used.
 7. **Clear**, next to **Calculate points**, empties every field and returns the form to its starting state.
+8. Distances must be between 1 and 12,500 miles (2 to 20,000 km), and a trip can have at most 20 segments. Segments must be whole numbers. Amounts have no fixed limit, but when the trip cost or the card charge passes about US$25,000 in the fare's currency, the result shows a note asking you to check for a typo. The thresholds per currency are in `HIGH_AMOUNT` in `docs/js/app.js`.
 
 ### Program menu and alliances
 

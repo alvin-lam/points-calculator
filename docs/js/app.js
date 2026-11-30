@@ -114,6 +114,26 @@
   var CURRENCY_NAMES = { ILS: "shekels", TWD: "New Taiwan dollars" };
   var cardSymbols = { USD: "US$", CAD: "CA$", MXN: "MX$", AUD: "A$", NOK: "kr", MYR: "RM", SGD: "S$", JPY: "¥", HKD: "HK$", TWD: "NT$", INR: "₹", THB: "฿", CNY: "CN¥", NZD: "NZ$", GBP: "£", EUR: "€", BRL: "R$", ILS: "₪", ZAR: "R", MZN: "MT", AED: "AED ", TRY: "₺", CHF: "CHF ", ISK: "ISK ", PHP: "₱", VND: "₫", XPF: "XPF ", MAD: "MAD ", OMR: "OMR ", JOD: "JOD ", LKR: "LKR ", ARS: "AR$", PAB: "B/.", KRW: "₩", MOP: "MOP$", PGK: "K", QAR: "QAR ", ETB: "Br ", KES: "KSh ", RON: "lei ", IDR: "Rp ", SAR: "SAR ", BND: "B$ ", BHD: "BD " };
 
+  // Limits for typed trip details. No flight is longer than half the
+  // Earth's circumference (about 12,450 miles), and one trip has at most
+  // 20 segments.
+  var MAX_MILES = 12500, MIN_MILES = 1, MAX_SEGMENTS = 20;
+  // Amounts above about US$25,000 for one trip still calculate, but the
+  // result asks the visitor to check them for a typo. Rounded figures in
+  // each currency; they only trigger a warning, so rough rates are fine.
+  var HIGH_AMOUNT = {
+    USD: 25000, CAD: 35000, MXN: 450000, AUD: 40000, NOK: 270000, MYR: 110000, SGD: 33000,
+    JPY: 3800000, HKD: 200000, TWD: 800000, INR: 2100000, THB: 850000, CNY: 180000,
+    NZD: 43000, GBP: 20000, EUR: 23000, BRL: 140000, ILS: 92000, ZAR: 450000, MZN: 1600000,
+    AED: 92000, TRY: 1000000, CHF: 21000, ISK: 3400000, PHP: 1450000, VND: 650000000,
+    XPF: 2750000, MAD: 230000, OMR: 9600, JOD: 17700, LKR: 7500000, ARS: 35000000,
+    PAB: 25000, KRW: 35000000, MOP: 200000, PGK: 100000, QAR: 91000, ETB: 3500000,
+    KES: 3200000, RON: 115000, IDR: 410000000, SAR: 94000, BND: 33000, BHD: 9400
+  };
+  function isHighAmount(amount, code) {
+    return HIGH_AMOUNT[code] != null && amount > HIGH_AMOUNT[code];
+  }
+
   function option(value, label) {
     var o = document.createElement("option");
     o.value = value;
@@ -1266,6 +1286,9 @@
     if (method === "distance" && !routeFixed && !(distance > 0)) return showError("Please enter the miles flown for this trip.");
     if (method === "segments" && !(segments > 0)) return showError("Please enter the number of segments flown.");
     if (method === "segments" && !Number.isInteger(segments)) return showError("Please enter a whole number of segments.");
+    if (method === "segments" && segments > MAX_SEGMENTS) return showError("Please enter at most " + MAX_SEGMENTS + " segments for one trip.");
+    if (method === "distance" && !routeFixed && distance < MIN_MILES) return showError("Please enter a distance of at least " + (useKm ? "2 km" : "1 mile") + ".");
+    if (method === "distance" && !routeFixed && distance > MAX_MILES) return showError("Please enter a distance of at most " + (useKm ? num.format(20000) + " km" : num.format(MAX_MILES) + " miles") + ". No flight is longer than that.");
 
     errorEl.hidden = true;
     var cur = p.currency || "USD";
@@ -1341,6 +1364,13 @@
     var cardPoints = card ? (p.decimals ? Math.floor(cardEarn * 100 + 1e-6) / 100 : Math.floor(cardEarn + 1e-6)) : 0;
     var total = r.points + cardPoints;
     if (!isFinite(total) || !isFinite(tripCost) || !isFinite(charged)) return showError("One of the amounts is too large to calculate. Please check the numbers you entered.");
+    // Very high amounts still calculate, with a note to check them.
+    var warnings = [];
+    if (fareUsed && isHighAmount(tripCost, cur)) warnings.push("The amounts entered add up to " + usd.format(tripCost) + ", which is unusually high for one trip. Please check them for a typo.");
+    if (card && charged !== tripCost && isHighAmount(charged, cardCurrency)) warnings.push("The card charge of " + (cardSymbols[cardCurrency] || "") + num.format(charged) + " is unusually high for one trip. Please check it for a typo.");
+    var warnEl = $("resultWarning");
+    warnEl.textContent = warnings.join(" ");
+    warnEl.hidden = !warnings.length;
 
     // One line each: airline, membership level with its alliance status, fare
     // and card.
