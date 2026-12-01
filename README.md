@@ -434,6 +434,7 @@ The two South African Airways Voyager "$" Mastercards are Ecobank Ghana cards th
 
 ### Site improvements
 
+- [ ] **Partner earnings:** estimate the miles earned when a flight on one airline is credited to a partner's program, for example a Delta flight credited to Flying Blue, or a Qatar Airways flight credited to AAdvantage. Today each airline earns only in its own program (plus a few shared-program cases such as Condor). Partner earning usually follows the crediting program's partner chart: a share of the distance by the operating airline and booking class, sometimes revenue-based, with its own status bonus rules. Each chart needs an official source, as with the airlines' own tables. A first step would be the alliance partners within each program (oneworld, SkyTeam and Star Alliance), then other partners.
 - [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines" and "90+ loyalty programs" (131 airlines in 100 programs today). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines or 100 programs.
 
 ### Watch list
