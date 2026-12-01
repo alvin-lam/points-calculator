@@ -134,7 +134,10 @@ const rules = {
   airlines: [
     { id: "ei", name: "Aer Lingus", country: "IE", program: aerClub },
     { id: "ba", name: "British Airways", country: "UK", program: baClub },
-    { id: "ib", name: "Iberia", country: "ES", program: iberiaClub },
+    // Iberia Regional (Air Nostrum, YW) flies under Iberia flight numbers
+    // and earns as Iberia, so its names and codes find Iberia.
+    { id: "ib", name: "Iberia", country: "ES", program: iberiaClub,
+      aliases: ["Iberia Regional", "Air Nostrum", "YW", "ANE"] },
     // Iberia Express: Iberia's low-cost airline. Iberia lists it with Iberia
     // as earning Iberia Club Avios on the same per-euro rates.
     { id: "i2", name: "Iberia Express", country: "ES", program: iberiaClub },
