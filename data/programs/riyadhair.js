@@ -29,7 +29,7 @@ module.exports = {
   // Month the earning rules were last checked against the source.
   reviewed: "2026-12",
   code: "RX",
-  color: "#4B2A6B",
+  color: "#240852",
   source: "https://www.riyadhair.com/en/sfeer/earn",
   examples: [
     // 1 point per riyal, taxes not included: 2,000 fare + 300 charges = 2,300.

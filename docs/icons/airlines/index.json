@@ -1273,5 +1273,14 @@
     "square": "icons/airlines/square/iberiaexpress.png",
     "circle": "icons/airlines/circle/iberiaexpress.png",
     "iconSource": "Wing and EXPRESS from the official Iberia Express logo, centered on white"
+  },
+  "riyadhair": {
+    "file": "icons/airlines/riyadhair.png",
+    "title": "Riyadh Air logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Riyadh Air; logo file supplied by the site owner",
+    "square": "icons/airlines/square/riyadhair.png",
+    "circle": "icons/airlines/circle/riyadhair.png",
+    "iconSource": "The R emblem from the official Riyadh Air logo, centered on white"
   }
 }

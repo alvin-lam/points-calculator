@@ -281,7 +281,7 @@ window.BRAND_COLORS = {
   "qantas": "#E40000",
   "qatar": "#5C0632",
   "ram": "#C20831",
-  "riyadhair": "#4B2A6B",
+  "riyadhair": "#240852",
   "rj": "#A8854A",
   "royalbrunei": "#FFE600",
   "saa": "#0D1051",
