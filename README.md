@@ -1,6 +1,6 @@
 # Airline Points Calculator
 
-A static web app that estimates the points or miles you earn on a flight. It covers 131 airlines in 100 loyalty programs, with status levels, alliance tiers and co-branded credit cards.
+A static web app that estimates the points or miles you earn on a flight. It covers 132 airlines in 101 loyalty programs, with status levels, alliance tiers and co-branded credit cards.
 
 Live site: https://points.alltripsconsidered.com/
 
@@ -8,7 +8,7 @@ Live site: https://points.alltripsconsidered.com/
 
 ## Airlines covered
 
-131 airlines in 100 programs, grouped by country as in the program menu. Each entry shows the airline, its code and the program its flights earn in. Airlines that fly from several countries (JetSMART, LATAM, Transavia) appear under each.
+132 airlines in 101 programs, grouped by country as in the program menu. Each entry shows the airline, its code and the program its flights earn in. Airlines that fly from several countries (JetSMART, LATAM, Transavia) appear under each.
 
 - **United States:** Alaska Airlines (AS): Atmos Rewards; Allegiant Air (G4): Allways Rewards; American Airlines (AA): AAdvantage; Breeze Airways (MX): Breezy Rewards; Delta Air Lines (DL): SkyMiles; Frontier Airlines (F9): Frontier Miles; Hawaiian Airlines (HA/AS): Atmos Rewards; JetBlue Airways (B6): TrueBlue; Southwest Airlines (WN): Rapid Rewards; United Airlines (UA): MileagePlus
 - **Canada:** Air Canada (AC): Aeroplan; Air Transat (TS): Staria; Porter Airlines (PD): VIPorter; WestJet (WS): WestJet Rewards
@@ -66,7 +66,7 @@ Live site: https://points.alltripsconsidered.com/
 - **Portugal:** TAP Air Portugal (TP): Miles&Go
 - **Qatar:** Qatar Airways (QR): Privilege Club
 - **Romania:** TAROM (RO): Flying Blue
-- **Saudi Arabia:** Saudia (SV): Alfursan
+- **Saudi Arabia:** Riyadh Air (RX): Sfeer; Saudia (SV): Alfursan
 - **Scandinavia:** SAS Scandinavian Airlines (SK): EuroBonus
 - **Singapore:** Scoot (TR): KrisFlyer; Singapore Airlines (SQ): KrisFlyer
 - **South Africa:** South African Airways (SA): Voyager
@@ -119,6 +119,7 @@ Every page, including each airline's page, uses the browser title "Points Calcul
 - Air India Express (IX) is listed under Air India's Maharaja Club, which it earns on the same rates (Air India press release, May 2026): 6, 8, 9 or 10 points per 100 rupees by tier, plus 2 when booked on the Air India or Air India Express website or app (not on codeshare flights). The release counts base fare and fuel surcharge; Air India's FAQ says base fare only. It is not a Star Alliance member, so it shows the shared-status note.
 - Iberia Regional (Air Nostrum, YW) is not a separate entry: it flies under Iberia flight numbers and earns as Iberia, so searching "Iberia Regional", "Air Nostrum", "YW" or "ANE" finds Iberia (`aliases`).
 - Iberia Express (I2) is listed under IAG with Iberia's Iberia Club rules, as Iberia lists it with Iberia as earning Avios on the same per-euro rates. It is a oneworld member (Wikidata), with Iberia's tiers.
+- Riyadh Air (RX) Sfeer earns 1 Sfeer Point (and 1 Level Point) per riyal spent, from Riyadh Air's Sfeer Earn page (screenshot supplied by the site owner; riyadhair.com blocks automated access). The page does not say which parts of the ticket count, so the total paid, taxes included, is used (`taxesEarn`). Silver, Gold and Platinum levels are "coming later" with no published benefits, so there is no status bonus yet.
 - Japan Airlines (JL) JAL Mileage Bank lists its levels by status, lowest to highest: Member, Crystal, JAL Global Club, Sapphire, JGC Premier / JMB Premier, Diamond. From JAL's FLY ON notice and Q&A (PDFs supplied by the site owner): from flights on 1 January 2027, JGC Premier is renamed JMB Premier and no longer requires JAL Global Club membership, with an unchanged mile-up bonus; the yearly 30,000, 20,000 and 10,000 bonus miles for Diamond Metal, JMB Diamond and JMB Premier are not per flight and are not included. Diamond Metal is not listed, as its per-flight bonus is not published.
 - Juneyao Air (HO) Juneyao Air Club, from the official Juneyao Air Members' Guide (English PDF, April 2025; standards from 15 August 2024), which the site owner linked. Within mainland China it earns a share of the actual air fare (J, C, D, A, R and Y 10%, B 8%, M and U 6%, H, Q and V 3%, W, S and T 2%); international and regional routes earn fixed points per flight by route and booking class, for 72 routes (European and Oceania routes also by fare family). The route menu groups them by departure city, with cities and routes sorted A to Z; a row the guide gives for several origins (Shanghai/Nanjing = Bangkok) is listed under each. A class the guide marks "-" is sold but earns nothing, and the form says it "does not earn points on this route." The form asks where you are flying and shows the fare or the route menu to match (`earnMethods`). Silver, Gold and Platinum add 10%, 15% and 20%. Juneyao Air is a Star Alliance Connecting Partner, not a member, so no alliance tier is shown.
 - Shanghai Airlines (FM) is listed under China Eastern's Eastern Miles, which earns on China Eastern, Shanghai Airlines and China United tickets at the same rate per yuan. It is a SkyTeam member through China Eastern, so it shows the SkyTeam tiers.
@@ -436,7 +437,7 @@ The two South African Airways Voyager "$" Mastercards are Ecobank Ghana cards th
 
 - [ ] **Partner earnings:** estimate the miles earned when a flight on one airline is credited to a partner's program, for example a Delta flight credited to Flying Blue, or a Qatar Airways flight credited to AAdvantage. Today each airline earns only in its own program (plus a few shared-program cases such as Condor). Partner earning usually follows the crediting program's partner chart: a share of the distance by the operating airline and booking class, sometimes revenue-based, with its own status bonus rules. Each chart needs an official source, as with the airlines' own tables. A first step would be the alliance partners within each program (oneworld, SkyTeam and Star Alliance), then other partners.
   - [ ] **Icelandair (FI):** let Icelandair flights be credited to Saga Club, Alaska's Atmos Rewards or JetBlue's TrueBlue, with a "Which program do you credit this flight to?" choice as for Condor. TrueBlue earns by distance flown on Icelandair-operated flights; a 2026 AwardWallet article lists Saga Premium Flex 150%, Saga Premium 125%, Economy Flex 100% and Economy Standard 50%, to be confirmed on jetblue.com/trueblue/our-partners/icelandair. Icelandair flights do not count toward Mosaic. Atmos Rewards earns on Icelandair flights booked through Alaska or Hawaiian, or with an Atmos number added; its chart is on alaskaair.com (atmosrewards/content/partners/airlines/icelandair).
-- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines" and "90+ loyalty programs" (131 airlines in 100 programs today). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines or 100 programs.
+- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines" and "90+ loyalty programs" (132 airlines in 101 programs today). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines or 100 programs.
 
 ### Watch list
 

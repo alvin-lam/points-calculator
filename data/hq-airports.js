@@ -26,7 +26,7 @@ module.exports = {
   "milesandmore:wk": "ZRH", "milesandmore:en": "VRN", "milesandmore:az": "FCO",
   "milesandmore:lg": "LUX", "milesandmore:lo": "WAW", "milesandmore:ou": "ZAG",
   // Middle East
-  gulfair: "BAH", elal: "TLV", saa: "JNB", emirates: "DXB", etihad: "AUH", qatar: "DOH",
+  gulfair: "BAH", riyadhair: "RUH", elal: "TLV", saa: "JNB", emirates: "DXB", etihad: "AUH", qatar: "DOH",
   // Asia
   "airindia:ai": "DEL", "airindia:ix": "DEL", indigo: "DEL", ana: "HND", cathay: "HKG", "chinaairlines:ci": "TPE", "chinaairlines:ae": "RMQ",
   juneyao: "SHA", "chinaeastern:mu": "SHA", "chinaeastern:fm": "SHA", chinasouthern: "CAN", enrich: "KUL", "eva:br": "TPE", "eva:b7": "TSA",

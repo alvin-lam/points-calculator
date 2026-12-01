@@ -1195,7 +1195,7 @@
         ? num.format(rate * 100) + "% of the fare"
         : p.ratePer
           ? num.format(rate * p.ratePer) + " " + unitFor(rate * p.ratePer, p.unit) + " per " + sym + num.format(p.ratePer)
-          : num.format(rate) + " " + unitFor(rate, p.unit) + " per " + sym;
+          : num.format(rate) + " " + unitFor(rate, p.unit) + " per " + sym.trim();
       // Percentage bonuses, each figured on the base points (El Al).
       var baseSpendPoints = points;
       extraBonuses(p, fareType).forEach(function (b) {
