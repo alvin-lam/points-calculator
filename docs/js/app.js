@@ -1095,7 +1095,7 @@
     } else if (em.id === "price") {
       var perDollar = em.rate * status.multiplier;
       points = airfare * perDollar;
-      rateLabel = num.format(perDollar) + " " + p.unit + " per " + symbols[p.currency || "USD"];
+      rateLabel = num.format(perDollar) + " " + p.unit + " per " + symbols[p.currency || "USD"].trim();
     } else if (em.id === "distance") {
       // What a fare earns: a share of the distance (a number), a share with a
       // minimum per flight ({ share, min }), or a fixed amount ({ fixed }).
@@ -1456,7 +1456,7 @@
       var sym = foreignCard || !fareUsed ? cardSymbols[cardCurrency] : symbols[p.currency || "USD"];
       // A card can state its rate as "1 per N" (Airpoints: 1 per NZ$70).
       row(dl, "Card earning", num.format(cardPoints) + " (" +
-        (cardFx ? "1 per " + sym + num.format(card.foreignPer) : card.rateText ? card.rateText : card.per ? "1 per " + sym + num.format(card.per) : num.format(cardRate) + " per " + sym) + " on " + cardMoney + (cardFx ? ", foreign currency" : "") + ")");
+        (cardFx ? "1 per " + sym + num.format(card.foreignPer) : card.rateText ? card.rateText : card.per ? "1 per " + sym + num.format(card.per) : num.format(cardRate) + " per " + sym.trim()) + " on " + cardMoney + (cardFx ? ", foreign currency" : "") + ")");
     }
     // Skip the value rows for programs without a reliable point value.
     if (p.centsPerPoint) {
