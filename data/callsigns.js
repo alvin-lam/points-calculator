@@ -23,7 +23,7 @@ module.exports = {
   "condor:trueblue": "CONDOR", "condor:atmos": "CONDOR",
   "flyingblue:af": "AIRFRANS", "flyingblue:kl": "KLM", "flyingblue:transavia": "TRANSAVIA/FRANCE SOLEIL",
   "flyingblue:tarom": "TAROM", "flyingblue:sb": "AIRCALIN",
-  "iag:ba": "SPEEDBIRD", "iag:ib": "IBERIA", "iag:ei": "SHAMROCK", "iag:vy": "VUELING", "iag:level": "DALI",
+  "iag:ba": "SPEEDBIRD", "iag:ib": "IBERIA", "iag:i2": "IBEREXPRES", "iag:ei": "SHAMROCK", "iag:vy": "VUELING", "iag:level": "DALI",
   "milesandmore:lh": "LUFTHANSA", "milesandmore:ew": "EUROWINGS", "milesandmore:de": "OCEAN",
   "milesandmore:os": "AUSTRIAN", "milesandmore:lx": "SWISS", "milesandmore:sn": "BEE-LINE",
   "milesandmore:wk": "EDELWEISS", "milesandmore:en": "DOLOMITI", "milesandmore:az": "ITARROW",
@@ -44,7 +44,7 @@ module.exports = {
   royalbrunei: "BRUNEI", krisflyer: "SINGAPORE", scoot: "SCOOTER", enrich: "MALAYSIAN", thai: "THAI", bangkokair: "BANGKOK AIR",
   vietnam: "VIET NAM AIRLINES", vietjet: "VIETJET", pal: "PHILIPPINE",
   "cebupacific:ceb": "CEBU", "cebupacific:cebgo": "BLUE JAY", garuda: "INDONESIA",
-  airindia: "AIRINDIA", indigo: "IFLY", spicejet: "SPICEJET", srilankan: "SRILANKAN",
+  "airindia:ai": "AIRINDIA", "airindia:ix": "EXPRESS INDIA", indigo: "IFLY", spicejet: "SPICEJET", srilankan: "SRILANKAN",
   qantas: "QANTAS", jetstar: "JETSTAR", virginaustralia: "VELOCITY", airnz: "NEW ZEALAND",
   airtahitinui: "TAHITI AIRLINES", "american:fj": "FIJI"
 };

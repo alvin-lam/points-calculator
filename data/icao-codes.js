@@ -26,7 +26,7 @@ module.exports = {
   "condor:trueblue": "CFG", "condor:atmos": "CFG",
   "flyingblue:af": "AFR", "flyingblue:kl": "KLM", "flyingblue:transavia": "TRA/TVF",
   "flyingblue:tarom": "ROT", "flyingblue:sb": "ACI",
-  "iag:ba": "BAW", "iag:ib": "IBE", "iag:ei": "EIN", "iag:vy": "VLG", "iag:level": "LVL",
+  "iag:ba": "BAW", "iag:ib": "IBE", "iag:i2": "IBS", "iag:ei": "EIN", "iag:vy": "VLG", "iag:level": "LVL",
   "milesandmore:lh": "DLH", "milesandmore:ew": "EWG", "milesandmore:de": "OCN",
   "milesandmore:os": "AUA", "milesandmore:lx": "SWR", "milesandmore:sn": "BEL",
   "milesandmore:wk": "EDW", "milesandmore:en": "DLA", "milesandmore:az": "ITY",
@@ -47,7 +47,7 @@ module.exports = {
   royalbrunei: "RBA", krisflyer: "SIA", scoot: "TGW", enrich: "MAS", thai: "THA", bangkokair: "BKP",
   vietnam: "HVN", vietjet: "VJC", pal: "PAL",
   "cebupacific:ceb": "CEB", "cebupacific:cebgo": "SRQ", garuda: "GIA",
-  airindia: "AIC", indigo: "IGO", spicejet: "SEJ", srilankan: "ALK",
+  "airindia:ai": "AIC", "airindia:ix": "AXB", indigo: "IGO", spicejet: "SEJ", srilankan: "ALK",
   qantas: "QFA", jetstar: "JST", virginaustralia: "VOZ", airnz: "ANZ",
   airtahitinui: "THT", "american:fj": "FJI"
 };

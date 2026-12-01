@@ -26,7 +26,7 @@
     "circle": "icons/airlines/circle/air-france-logo.png",
     "iconSource": "App Store icon of \"Air France - Book a flight\" by AIR FRANCE"
   },
-  "airindia": {
+  "airindia:ai": {
     "file": "icons/airlines/air-india.svg",
     "title": "Air India",
     "source": "Official file supplied by the site owner (airline or program media kit)",

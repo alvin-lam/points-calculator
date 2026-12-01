@@ -20,7 +20,7 @@ module.exports = {
   "aegean:a3": "ATH", "aegean:oa": "ATH", airbaltic: "RIX", aireuropa: "PMI", finnair: "HEL", icelandair: "KEF",
   "norwegian:dy": "OSL", "norwegian:wf": "BOO", sas: "ARN", tap: "LIS", turkish: "IST", pegasus: "SAW", sunexpress: "AYT", egyptair: "CAI", ethiopian: "ADD", kenya: "NBO", saudia: "JED", mea: "BEY", loganair: "GLA", kmmalta: "MLA", virgin: "LHR",
   "flyingblue:af": "CDG", "flyingblue:kl": "AMS", "flyingblue:transavia": "AMS",
-  "iag:ba": "LHR", "iag:ei": "DUB", "iag:ib": "MAD", "iag:level": "BCN", "iag:vy": "BCN",
+  "iag:ba": "LHR", "iag:ei": "DUB", "iag:ib": "MAD", "iag:i2": "MAD", "iag:level": "BCN", "iag:vy": "BCN",
   "milesandmore:lh": "FRA", "milesandmore:ew": "CGN", "milesandmore:de": "FRA",
   "milesandmore:os": "VIE", "milesandmore:lx": "ZRH", "milesandmore:sn": "BRU",
   "milesandmore:wk": "ZRH", "milesandmore:en": "VRN", "milesandmore:az": "FCO",
@@ -28,7 +28,7 @@ module.exports = {
   // Middle East
   gulfair: "BAH", elal: "TLV", saa: "JNB", emirates: "DXB", etihad: "AUH", qatar: "DOH",
   // Asia
-  airindia: "DEL", indigo: "DEL", ana: "HND", cathay: "HKG", "chinaairlines:ci": "TPE", "chinaairlines:ae": "RMQ",
+  "airindia:ai": "DEL", "airindia:ix": "DEL", indigo: "DEL", ana: "HND", cathay: "HKG", "chinaairlines:ci": "TPE", "chinaairlines:ae": "RMQ",
   juneyao: "SHA", "chinaeastern:mu": "SHA", "chinaeastern:fm": "SHA", chinasouthern: "CAN", enrich: "KUL", "eva:br": "TPE", "eva:b7": "TSA",
   hainan: "HAK", hkexpress: "HKG", hongkongairlines: "HKG", jal: "HND",
   jetstarjapan: "NRT", solaseed: "KMI", starflyer: "KKJ", airdo: "CTS", korean: "ICN", krisflyer: "SIN", royalbrunei: "BWN", "phoenix:ca": "PEK", "phoenix:zh": "SZX", vietnam: "HAN", vietjet: "HAN", jejuair: "ICN", airpremia: "ICN", airbusan: "PUS", jinair: "ICN", garuda: "CGK", bangkokair: "BKK", "flyingblue:sb": "NOU", "flyingblue:tarom": "OTP", spicejet: "DEL", tigerairtw: "TPE", "phoenix:nx": "MFM", pal: "MNL", "cebupacific:ceb": "MNL", "cebupacific:cebgo": "MNL", srilankan: "CMB", airtahitinui: "PPT",

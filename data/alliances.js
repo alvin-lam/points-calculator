@@ -25,6 +25,8 @@ module.exports = function applyAlliances(P) {
     aerolineas: { oro: "Elite", platino: "Elite Plus", diamante: "Elite Plus" },
     hawaiian: { silver: "Ruby", gold: "Sapphire", platinum: "Emerald", titanium: "Emerald" },
     "iag:ba": { bronze: "Ruby", silver: "Sapphire", gold: "Emerald" },
+    // Iberia Express: a oneworld member (Wikidata), with Iberia Club tiers.
+    "iag:i2": { plata: "Ruby", oro: "Sapphire", platino: "Emerald", infinita: "Emerald", "infinita-prime": "Emerald" },
     "iag:ib": { plata: "Ruby", oro: "Sapphire", platino: "Emerald", infinita: "Emerald", "infinita-prime": "Emerald" },
     "iag:level": { plata: "Ruby", oro: "Sapphire", platino: "Emerald", infinita: "Emerald", "infinita-prime": "Emerald" },
     finnair: { silver: "Ruby", gold: "Sapphire", platinum: "Emerald", lumo: "Emerald" },
@@ -77,12 +79,12 @@ module.exports = function applyAlliances(P) {
   // Alliance of each program, or of each airline for group programs.
   // Anything not listed is not part of an alliance.
   var ALLIANCES = {
-    oneworld: ["american:aa", "american:fj", "alaska", "hawaiian", "iag:ba", "iag:ib", "finnair", "qatar",
+    oneworld: ["american:aa", "american:fj", "alaska", "hawaiian", "iag:ba", "iag:ib", "iag:i2", "finnair", "qatar",
       "qantas", "cathay", "jal", "enrich", "omanair", "rj", "srilankan", "ram"],
     "Star Alliance": ["united", "aircanada", "milesandmore:lh", "milesandmore:lx",
       "milesandmore:os", "milesandmore:sn", "milesandmore:az", "tap", "ana",
       "krisflyer", "eva:br", "lifemiles", "airnz", "turkish", "phoenix:ca",
-      "milesandmore:lo", "milesandmore:ou", "copa", "aegean:a3", "thai", "airindia", "saa", "phoenix:zh", "egyptair", "ethiopian"],
+      "milesandmore:lo", "milesandmore:ou", "copa", "aegean:a3", "thai", "airindia:ai", "saa", "phoenix:zh", "egyptair", "ethiopian"],
     SkyTeam: ["delta", "aeromexico", "flyingblue:af", "flyingblue:kl", "virgin", "chinaairlines:ci",
       "korean", "aireuropa", "chinaeastern:mu", "chinaeastern:fm", "xiamen", "sas", "vietnam", "aerolineas", "kenya", "flyingblue:tarom", "mea", "garuda", "saudia"]
   };

@@ -135,6 +135,9 @@ const rules = {
     { id: "ei", name: "Aer Lingus", country: "IE", program: aerClub },
     { id: "ba", name: "British Airways", country: "UK", program: baClub },
     { id: "ib", name: "Iberia", country: "ES", program: iberiaClub },
+    // Iberia Express: Iberia's low-cost airline. Iberia lists it with Iberia
+    // as earning Iberia Club Avios on the same per-euro rates.
+    { id: "i2", name: "Iberia Express", country: "ES", program: iberiaClub },
     { id: "level", name: "LEVEL", country: "ES", program: levelClub },
     { id: "vy", name: "Vueling", country: "ES", program: vuelingClub }
   ],
@@ -154,6 +157,7 @@ module.exports = {
     ei: { code: "EI", color: "#006272", source: "https://www.aerlingus.com/aerclub/collecting-avios/collect-avios-in-the-air/" },
     ba: { code: "BA", color: "#075AAA", source: "https://www.britishairways.com/content/the-british-airways-club/avios/collecting-avios/flights" },
     ib: { code: "IB", color: "#D7192D", source: "https://www.iberia.com/us/iberia-club/earn-avios-when-you-fly/" },
+    i2: { code: "I2", color: "#E2001A", source: "https://www.iberia.com/us/iberia-club/earn-avios-when-you-fly/" },
     level: { code: "LL", color: "#00AADB", source: "https://iberiaclubmagazine.iberia.com/en/collect-more-avios/flights/level/" },
     vy: { code: "VY", color: "#FFCC00", source: "https://help.vueling.com/hc/en-gb/articles/19798837592593-Avios-and-how-to-use-them" }
   },
