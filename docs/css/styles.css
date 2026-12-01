@@ -608,3 +608,5 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; marg
 /* Route picker (Air New Zealand): space between the route row and the fare. */
 #routeFareWrap { margin-top: 12px; }
 #routeFareWrap[hidden] { display: none; }
+
+.form-actions[hidden] { display: none; }

@@ -937,6 +937,12 @@
     else if (wasCardOnly) usedCardNo.checked = true;
     wasCardOnly = cardOnly;
     cardSelectField.hidden = (cardField.hidden && !cardOnly) || !usedCardYes.checked;
+    // A program with no flight estimate and no cards (flydubai) has nothing
+    // to calculate: the form shows only the note and the calculator link.
+    var nothing = cardOnly && !(p.cards && p.cards.length);
+    if (nothing) cardSelectField.hidden = true;
+    var actions = document.querySelector(".form-actions");
+    if (actions) actions.hidden = nothing;
     var card = p && p.cards && !cardSelectField.hidden ? find(p.cards, cardEl.value) : null;
     var foreign = !!(card && card.currency && card.currency !== (p.currency || "USD"));
     var noFare = !!(card && !usesFare(earnMethod(p).id));
