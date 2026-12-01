@@ -17,11 +17,16 @@ const rules = {
   method: "spend",
   carrierLabel: "Carrier Charges",
   carrierHint: "Charges Riyadh Air adds to the fare. They count toward the riyals spent.",
+  // Sfeer levels are listed, but no level bonus is published yet, so each
+  // earns the same 1 point per riyal as a Member (as the site owner asked).
   statuses: [
-    { id: "member", name: "Member", rate: 1 }
+    { id: "member", name: "Member", rate: 1 },
+    { id: "silver", name: "Silver", rate: 1 },
+    { id: "gold", name: "Gold", rate: 1 },
+    { id: "platinum", name: "Platinum", rate: 1 }
   ],
   cards: null,
-  note: "Sfeer earns 1 Sfeer Point (and 1 Level Point) per riyal spent with Riyadh Air. Taxes do not earn; the fare and Riyadh Air's carrier charges do. Enter the amounts in riyals. Silver, Gold and Platinum levels are coming later, and their benefits are not yet published, so there is no status bonus yet."
+  note: "Sfeer earns 1 Sfeer Point (and 1 Level Point) per riyal spent with Riyadh Air. Taxes do not earn; the fare and Riyadh Air's carrier charges do. Enter the amounts in riyals. Silver, Gold and Platinum Sfeer levels are listed, but their benefits are not yet published, so they earn the same as Members for now."
 };
 
 module.exports = {
