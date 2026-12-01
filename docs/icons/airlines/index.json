@@ -1290,6 +1290,6 @@
     "license": "Trademark of Dubai Aviation Corporation (flydubai); logo file supplied by the site owner",
     "square": "icons/airlines/square/flydubai.png",
     "circle": "icons/airlines/circle/flydubai.png",
-    "iconSource": "flydubai app icon supplied by the site owner, with its rounded corners trimmed to square"
+    "iconSource": "flydubai app icon supplied by the site owner: trimmed to square corners for the square icon, and shown whole (at 76%) inside the circle so the orange corner stays visible"
   }
 }
