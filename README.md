@@ -283,7 +283,7 @@ Everything the site serves lives in `docs/`, which GitHub Pages publishes. Devel
 ```text
 docs/index.html                   The calculator page
 docs/privacy.html                 Privacy policy
-docs/airlines/<name>/index.html   One generated page per airline (121), plus 2 redirect pages
+docs/airlines/<name>/index.html   One generated page per airline (134), plus 2 redirect pages
 docs/js/app.js                    Calculator, airline search, airport lookup and Appearance panel
 docs/js/programs.js               Earning data the browser loads (generated from data/, do not edit)
 docs/js/distance.js               Great-circle distance between two airports
@@ -439,7 +439,7 @@ The two South African Airways Voyager "$" Mastercards are Ecobank Ghana cards th
 
 - [ ] **Partner earnings:** estimate the miles earned when a flight on one airline is credited to a partner's program, for example a Delta flight credited to Flying Blue, or a Qatar Airways flight credited to AAdvantage. Today each airline earns only in its own program (plus a few shared-program cases such as Condor). Partner earning usually follows the crediting program's partner chart: a share of the distance by the operating airline and booking class, sometimes revenue-based, with its own status bonus rules. Each chart needs an official source, as with the airlines' own tables. A first step would be the alliance partners within each program (oneworld, SkyTeam and Star Alliance), then other partners.
   - [ ] **Icelandair (FI):** let Icelandair flights be credited to Saga Club, Alaska's Atmos Rewards or JetBlue's TrueBlue, with a "Which program do you credit this flight to?" choice as for Condor. TrueBlue earns by distance flown on Icelandair-operated flights; a 2026 AwardWallet article lists Saga Premium Flex 150%, Saga Premium 125%, Economy Flex 100% and Economy Standard 50%, to be confirmed on jetblue.com/trueblue/our-partners/icelandair. Icelandair flights do not count toward Mosaic. Atmos Rewards earns on Icelandair flights booked through Alaska or Hawaiian, or with an Atmos number added; its chart is on alaskaair.com (atmosrewards/content/partners/airlines/icelandair).
-- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines" and "90+ loyalty programs" (133 airlines in 102 programs today). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines or 100 programs.
+- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines", and the structured data says "100+ airlines and 100+ loyalty programs" (133 airlines in 102 programs today; the programs wording was raised from "90+" in December 2026). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines.
 
 ### Watch list
 
