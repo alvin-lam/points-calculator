@@ -1255,5 +1255,23 @@
     "square": "icons/airlines/square/juneyao.png",
     "circle": "icons/airlines/circle/juneyao.png",
     "iconSource": "Emblem from the official Juneyao Air logo, centered on white"
+  },
+  "airindia:ix": {
+    "file": "icons/airlines/air-india.svg",
+    "title": "Air India (used for Air India Express)",
+    "source": "Official file supplied by the site owner (airline or program media kit)",
+    "license": "Trademark of its owner; official logo file",
+    "square": "icons/airlines/square/air-india.png",
+    "circle": "icons/airlines/circle/air-india.png",
+    "iconSource": "Shares the Air India logo and icons (parent airline)"
+  },
+  "iag:i2": {
+    "file": "icons/airlines/logotipo-de-iberia.svg",
+    "title": "Logotipo de Iberia (used for Iberia Express)",
+    "source": "https://commons.wikimedia.org/wiki/File:Logotipo_de_Iberia.svg",
+    "license": "Wikimedia Commons (see file page)",
+    "square": "icons/airlines/square/logotipo-de-iberia.png",
+    "circle": "icons/airlines/circle/logotipo-de-iberia.png",
+    "iconSource": "Shares the Iberia logo and icons (parent airline)"
   }
 }

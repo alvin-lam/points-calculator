@@ -1,6 +1,8 @@
 # Airline and alliance logos
 
-Logos and icons for the 130 airlines in the calculator, the 3 alliances (oneworld, SkyTeam and Star Alliance) and 7 alliance status badges. `index.json` maps each key to its files, name, source and license.
+Logos and icons for the 131 airlines in the calculator, the 3 alliances (oneworld, SkyTeam and Star Alliance) and 7 alliance status badges. `index.json` maps each key to its files, name, source and license.
+
+Air India Express and Iberia Express use their parent airline's logo and icons (Air India and Iberia), as Jetstar Japan uses Jetstar's.
 
 ## Logo sheet
 
