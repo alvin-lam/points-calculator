@@ -1540,6 +1540,7 @@
     .then(function (data) {
       if (!data || typeof data !== "object" || Array.isArray(data)) return;
       LOGOS = cleanLogos(data);
+      if (searchEl) syncClear();
       Array.prototype.forEach.call(document.querySelectorAll("[data-logo]"), function (el) {
         var a = JSON.parse(el.getAttribute("data-logo"));
         showLogo(el, a[0], a[1], a[2], a[3]);
@@ -1672,10 +1673,27 @@
   });
 
   var clearEl = $("programClear");
+  // The chosen airline's round icon, shown inside the box before its name.
+  var programIcon = null;
   function syncClear() {
     var show = !!searchEl.value;
     clearEl.hidden = !show;
     searchEl.classList.toggle("has-clear", show);
+    // Shown while the box holds the chosen airline (hidden while typing).
+    var info = programEl.value && searchEl.value === chosenLabel() ? LOGOS[programEl.value] : null;
+    var has = !!(info && info.icon);
+    if (has) {
+      if (!programIcon) {
+        programIcon = document.createElement("img");
+        programIcon.className = "chosen-icon";
+        programIcon.alt = "";
+        programIcon.decoding = "async";
+        searchEl.parentNode.insertBefore(programIcon, searchEl);
+      }
+      if (programIcon.getAttribute("src") !== info.icon) programIcon.src = info.icon;
+    }
+    if (programIcon) programIcon.hidden = !has;
+    searchEl.classList.toggle("has-icon", has);
   }
   function choose(value) {
     var changed = programEl.value !== value;

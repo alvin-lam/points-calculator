@@ -446,6 +446,14 @@ footer .copyright { margin-top: 1.5em; letter-spacing: 0.01em; }
   background-repeat: no-repeat;
 }
 .combo-input.has-clear { padding-right: 64px; }
+/* The chosen airline's round icon inside the search box. */
+.combo-input.has-icon { padding-left: 48px; }
+.chosen-icon {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; border-radius: 50%; background: #fff; object-fit: contain;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08); pointer-events: none;
+}
+.chosen-icon[hidden] { display: none; }
 .combo-clear {
   position: absolute; top: 50%; right: 30px; transform: translateY(-50%);
   display: grid; place-items: center; width: 28px; height: 28px; padding: 0;
