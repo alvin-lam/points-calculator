@@ -221,7 +221,7 @@ window.BRAND_COLORS = {
   "eva:br": "#00A650",
   "eva:b7": "#00A650",
   "finnair": "#0B1560",
-  "flydubai": "#00467F",
+  "flydubai": "#006496",
   "flyingblue:af": "#002157",
   "flyingblue:kl": "#00A1DE",
   "flyingblue:tarom": "#1B2A5C",

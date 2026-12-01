@@ -1282,5 +1282,14 @@
     "square": "icons/airlines/square/riyadhair.png",
     "circle": "icons/airlines/circle/riyadhair.png",
     "iconSource": "The R emblem from the official Riyadh Air logo, on soft lavender (#ECE7F6)"
+  },
+  "flydubai": {
+    "file": "icons/airlines/flydubai.png",
+    "title": "flydubai logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Dubai Aviation Corporation (flydubai); logo file supplied by the site owner",
+    "square": "icons/airlines/square/flydubai.png",
+    "circle": "icons/airlines/circle/flydubai.png",
+    "iconSource": "The flydubai wordmark, centered on white"
   }
 }

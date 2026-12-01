@@ -36,7 +36,7 @@ module.exports = {
   // Month the earning rules were last checked against the source.
   reviewed: "2026-12",
   code: "FZ",
-  color: "#00467F",
+  color: "#006496",
   source: "https://www.flydubai.com/en/skywards/skywards",
   rules
 };
