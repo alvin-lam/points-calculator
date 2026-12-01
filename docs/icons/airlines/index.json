@@ -1270,8 +1270,8 @@
     "title": "Iberia Express logo",
     "source": "Logo file supplied by the site owner",
     "license": "Trademark of Iberia Express S.A.; logo file supplied by the site owner",
-    "square": "icons/airlines/square/logotipo-de-iberia.png",
-    "circle": "icons/airlines/circle/logotipo-de-iberia.png",
-    "iconSource": "Shares the Iberia icons (parent airline)"
+    "square": "icons/airlines/square/iberiaexpress.png",
+    "circle": "icons/airlines/circle/iberiaexpress.png",
+    "iconSource": "Wing and EXPRESS from the official Iberia Express logo, centered on white"
   }
 }
