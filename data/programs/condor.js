@@ -9,7 +9,10 @@
      applies to partner flights: 1 point per mile, 500 per segment, or the
      price paid. On price paid, a Condor flight earns 5 points per dollar if
      bought from Alaska or Hawaiian, and otherwise a share of the distance by
-     cabin.
+     cabin. Alaska's 2027 partner chart splits Business into 100% base and
+     150% bonus points, and Alaska's terms say "Status bonus points are
+     applied to base points earned only", so an elite's bonus in Business is
+     a share of the distance flown, not of the 250%.
    Emirates Skywards earning on Condor ended on 1 May 2026; Etihad Guest and
    Qantas are redemption-only partners. */
 
@@ -56,7 +59,9 @@ const atmos = {
   defaultFareType: "economy",
   fareTypeLabel: "Cabin",
   fareTypes: [
-    { id: "business", name: "Business", rate: 2.5 },
+    // Business: 100% base and 150% bonus points; the status bonus is on the
+    // base only, which is the distance flown.
+    { id: "business", name: "Business", rate: 2.5, bonusOnDistance: true },
     { id: "premium", name: "Premium Economy", rate: 1 },
     { id: "economy", name: "Economy", rate: 0.5 },
     { id: "discount", name: "Discount Economy", rate: 0.25 }
@@ -69,7 +74,7 @@ const atmos = {
     { id: "titanium", name: "Atmos Titanium", multiplier: 2.5 }
   ],
   cards: null,
-  note: "From 1 January 2027, Atmos Rewards members choose how they earn, and the choice applies to Condor flights: 1 point per mile flown, 500 points per segment, or the price paid. On price paid, a Condor flight bought from Alaska or Hawaiian earns 5 points per dollar of the fare and carrier-imposed surcharges, excluding taxes; one bought elsewhere earns a share of the distance by cabin: 250% in Business, 100% in Premium Economy, 50% in Economy and 25% in Discount Economy. Silver, Gold, Platinum and Titanium add 25%, 50%, 100% and 150%. Saver, Basic and Light fares earn nothing. Alaska does not say which Condor fares count as Economy or Discount Economy."
+  note: "From 1 January 2027, Atmos Rewards members choose how they earn, and the choice applies to Condor flights: 1 point per mile flown, 500 points per segment, or the price paid. On price paid, a Condor flight bought from Alaska or Hawaiian earns 5 points per dollar of the fare and carrier-imposed surcharges, excluding taxes; one bought elsewhere earns a share of the distance by cabin: 250% in Business, 100% in Premium Economy, 50% in Economy and 25% in Discount Economy. Silver, Gold, Platinum and Titanium add 25%, 50%, 100% and 150% of the base points; in Business the base is the distance flown, not the 250% total. Saver, Basic and Light fares earn nothing. Alaska does not say which Condor fares count as Economy or Discount Economy."
 };
 
 const rules = {
@@ -99,7 +104,7 @@ const rules = {
 module.exports = {
   id: "condor",
   // Month the earning rules were last checked against the source.
-  reviewed: "2026-11",
+  reviewed: "2026-12",
   // Two-letter code, brand color, and source page for each entry.
   airlines: {
     trueblue: { code: "DE", color: "#FFA200", source: "https://www.jetblue.com/airline-partners/condor" },
@@ -108,7 +113,9 @@ module.exports = {
   examples: [
     { name: "Condor on TrueBlue, Business", airline: "trueblue", input: { fare: "business", fields: { distance: 1000 } }, expect: 2000 },
     { name: "Condor on Atmos, miles flown, Gold", airline: "atmos", input: { earn: "distance", status: "gold", fields: { distance: 1000 } }, expect: 1500 },
-    { name: "Condor on Atmos, partner price chart, Economy", airline: "atmos", input: { earn: "partner", fare: "economy", fields: { distance: 1000 } }, expect: 500 }
+    { name: "Condor on Atmos, partner price chart, Economy", airline: "atmos", input: { earn: "partner", fare: "economy", fields: { distance: 1000 } }, expect: 500 },
+    // 250% plus Gold's 50% of the 100% base, not 250% x 1.5.
+    { name: "Condor on Atmos, partner price chart, Business, Gold", airline: "atmos", input: { earn: "partner", fare: "business", status: "gold", fields: { distance: 1000 } }, expect: 3000 }
   ],
   rules
 };
