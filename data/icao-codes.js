@@ -20,7 +20,7 @@ module.exports = {
   latam: "LAN/TAM/LPE/ARE/LNE/LAP",
   // Europe
   "aegean:a3": "AEE", "aegean:oa": "OAL", airbaltic: "BTI", aireuropa: "AEA", finnair: "FIN",
-  icelandair: "ICE", kmmalta: "KMM", loganair: "LOG", sas: "SAS",
+  "icelandair:saga": "ICE", "icelandair:trueblue": "ICE", "icelandair:atmos": "ICE", kmmalta: "KMM", loganair: "LOG", sas: "SAS",
   tap: "TAP", virgin: "VIR", pegasus: "PGT", sunexpress: "SXS",
   turkish: "THY",
   "condor:trueblue": "CFG", "condor:atmos": "CFG",

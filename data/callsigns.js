@@ -17,7 +17,7 @@ module.exports = {
   latam: "LAN CHILE/TAM/LAN PERU/LAN COLOMBIA/LAN ECUADOR/PARAGUAYA",
   // Europe
   "aegean:a3": "AEGEAN", "aegean:oa": "OLYMPIC", airbaltic: "AIR BALTIC", aireuropa: "EUROPA", finnair: "FINNAIR",
-  icelandair: "ICEAIR", kmmalta: "SKY KNIGHT", loganair: "LOGAN", sas: "SCANDINAVIAN",
+  "icelandair:saga": "ICEAIR", "icelandair:trueblue": "ICEAIR", "icelandair:atmos": "ICEAIR", kmmalta: "SKY KNIGHT", loganair: "LOGAN", sas: "SCANDINAVIAN",
   tap: "AIR PORTUGAL", virgin: "VIRGIN", pegasus: "SUNTURK", sunexpress: "SUNEXPRESS",
   turkish: "TURKISH",
   "condor:trueblue": "CONDOR", "condor:atmos": "CONDOR",

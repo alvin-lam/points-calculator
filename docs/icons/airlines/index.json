@@ -354,7 +354,27 @@
     "circle": "icons/airlines/circle/aer-lingus-2022-logo.png",
     "iconSource": "Built from the shamrock in Aer Lingus' official 2022 logo (vector), centered on white"
   },
-  "icelandair": {
+  "icelandair:saga": {
+    "file": "icons/airlines/icelandairlogo.svg",
+    "title": "Icelandairlogo",
+    "source": "https://commons.wikimedia.org/wiki/File:Icelandairlogo.svg",
+    "license": "Public domain (Wikimedia Commons)",
+    "author": "Icelandair",
+    "square": "icons/airlines/square/icelandairlogo.png",
+    "circle": "icons/airlines/circle/icelandairlogo.png",
+    "iconSource": "App Store icon of \"Icelandair\" by Icelandair ehf"
+  },
+  "icelandair:trueblue": {
+    "file": "icons/airlines/icelandairlogo.svg",
+    "title": "Icelandairlogo",
+    "source": "https://commons.wikimedia.org/wiki/File:Icelandairlogo.svg",
+    "license": "Public domain (Wikimedia Commons)",
+    "author": "Icelandair",
+    "square": "icons/airlines/square/icelandairlogo.png",
+    "circle": "icons/airlines/circle/icelandairlogo.png",
+    "iconSource": "App Store icon of \"Icelandair\" by Icelandair ehf"
+  },
+  "icelandair:atmos": {
     "file": "icons/airlines/icelandairlogo.svg",
     "title": "Icelandairlogo",
     "source": "https://commons.wikimedia.org/wiki/File:Icelandairlogo.svg",
