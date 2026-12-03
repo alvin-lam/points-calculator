@@ -17,7 +17,14 @@
      (100% base and 150% bonus), Economy 50% and Discount Economy 25%.
      Alaska's terms apply status bonuses to base points only. Alaska's
      Icelandair page also has a booking-class table for 2026, which ends on
-     31 December 2026 and is not used. */
+     31 December 2026 and is not used.
+   - Southwest Rapid Rewards: from Southwest's Icelandair page. Icelandair
+     flights earn no points ("No points will be awarded for travel on
+     Icelandair operated flights"). Only the Southwest flight on a booking
+     made with Icelandair earns: 500 points up to 1,000 miles, 1,000 up to
+     1,800 miles and 1,500 above. The form asks whether the booking includes
+     a Southwest flight. The page does not mention an A-List bonus, so none
+     is counted. */
 
 const saga = {
   programName: "Saga Club",
@@ -122,20 +129,53 @@ const atmos = {
   note: "From 1 January 2027, Atmos Rewards members choose how they earn, and the choice applies to Icelandair flights: 1 point per mile flown, 500 points per segment, or the price paid. On price paid, an Icelandair flight bought from Alaska or Hawaiian earns 5 points per dollar of the fare and carrier-imposed surcharges, excluding taxes; one bought elsewhere earns a share of the distance by cabin: 250% in Saga Premium (International Business), 50% in Economy and 25% in Discount Economy. Silver, Gold, Platinum and Titanium add 25%, 50%, 100% and 150% of the base points; in Saga Premium the base is the distance flown, not the 250% total. Alaska does not say which Icelandair economy fares count as Discount Economy."
 };
 
+const rapidRewards = {
+  programName: "Rapid Rewards",
+  unit: "points",
+  method: "distance",
+  zones: null,
+  fareTypes: null,
+  defaultFareType: null,
+  earnLabel: "Does this Icelandair booking include a Southwest flight?",
+  earnHint: "Southwest awards Rapid Rewards points only for the Southwest flight on a booking made with Icelandair, at icelandair.com or through a travel agent. Icelandair flights earn no points.",
+  earnMethods: [
+    { id: "southwest", method: "distance", name: "Yes: the Southwest flight earns points by its distance" },
+    { id: "none", method: "cardOnly", name: "No: Icelandair flights only (no points)" }
+  ],
+  distanceLabel: "Southwest flight: miles flown",
+  distanceRow: "Southwest flight distance",
+  distanceHint: "Enter the airports of the Southwest flight on this booking, not the Icelandair flight, or type its miles yourself.",
+  distanceBands: [
+    { upTo: 1000, points: 500, name: "a Southwest flight of 1,000 miles or less" },
+    { upTo: 1800, points: 1000, name: "a Southwest flight of 1,001 to 1,800 miles" },
+    { points: 1500, name: "a Southwest flight of 1,801 miles or more" }
+  ],
+  flightLabel: "Icelandair flights do not earn Rapid Rewards points",
+  // Southwest's Icelandair page does not mention an A-List bonus.
+  statuses: [
+    { id: "member", name: "Rapid Rewards Member", multiplier: 1 },
+    { id: "alist", name: "A-List", multiplier: 1 },
+    { id: "alistPref", name: "A-List Preferred", multiplier: 1 }
+  ],
+  cards: null,
+  note: "Southwest awards no Rapid Rewards points for Icelandair flights. On a booking made with Icelandair (at icelandair.com or through a travel agent) that includes a Southwest flight, the Southwest flight earns a fixed amount by its distance: 500 points up to 1,000 miles, 1,000 points from 1,001 to 1,800 miles and 1,500 points from 1,801 miles. Add your Rapid Rewards number to the booking before travel. Southwest's Icelandair page does not mention an A-List bonus, so none is counted."
+};
+
 const rules = Object.assign({}, saga, {
   name: "Icelandair",
   airlines: [
     { id: "saga", name: "Icelandair", menuLabel: "Icelandair", country: "IS", program: saga },
     { id: "trueblue", name: "Icelandair", menuHidden: true, country: "IS", program: trueBlue },
-    { id: "atmos", name: "Icelandair", menuHidden: true, country: "IS", program: atmos }
+    { id: "atmos", name: "Icelandair", menuHidden: true, country: "IS", program: atmos },
+    { id: "rapidrewards", name: "Icelandair", menuHidden: true, country: "IS", program: rapidRewards }
   ],
   // One menu entry; the form asks which program the flight is credited to.
   creditChoice: {
     label: "Which program do you credit this flight to?",
-    hint: "Icelandair flights earn in Icelandair's own Saga Club, or in JetBlue TrueBlue or Alaska Atmos Rewards. Each flight earns in one program only."
+    hint: "Icelandair flights earn in Icelandair's own Saga Club, or in JetBlue TrueBlue or Alaska Atmos Rewards. Southwest Rapid Rewards counts only a Southwest flight on the same booking. Each flight earns in one program only."
   },
   // The group name lets a search for any of the three programs find it.
-  programName: "Saga Club, TrueBlue or Atmos Rewards"
+  programName: "Saga Club, TrueBlue, Atmos Rewards or Rapid Rewards"
 });
 
 module.exports = {
@@ -145,7 +185,8 @@ module.exports = {
   airlines: {
     saga: { code: "FI", color: "#003A7D", source: "https://www.icelandair.com/frequent-flyer/earn-points/" },
     trueblue: { code: "FI", color: "#003A7D", source: "https://www.jetblue.com/trueblue/our-partners/icelandair" },
-    atmos: { code: "FI", color: "#003A7D", source: "https://www.alaskaair.com/atmosrewards/content/earn-points/flights/2027" }
+    atmos: { code: "FI", color: "#003A7D", source: "https://www.alaskaair.com/atmosrewards/content/earn-points/flights/2027" },
+    rapidrewards: { code: "FI", color: "#003A7D", source: "https://www.southwest.com/icelandair/" }
   },
   examples: [
     { name: "Icelandair on Saga Club, Economy Standard to North America", airline: "saga", input: { status: "blue", fare: "standard", zone: "north-america" }, expect: 2400 },
@@ -154,7 +195,11 @@ module.exports = {
     { name: "Icelandair on TrueBlue, Economy Light", airline: "trueblue", input: { fare: "light", fields: { distance: 2587 } }, expect: 647 },
     { name: "Icelandair on Atmos, miles flown, Gold", airline: "atmos", input: { earn: "distance", status: "gold", fields: { distance: 1000 } }, expect: 1500 },
     // 250% plus Gold's 50% of the 100% base, not 250% x 1.5.
-    { name: "Icelandair on Atmos, partner price chart, Saga Premium, Gold", airline: "atmos", input: { earn: "partner", fare: "business", status: "gold", fields: { distance: 1000 } }, expect: 3000 }
+    { name: "Icelandair on Atmos, partner price chart, Saga Premium, Gold", airline: "atmos", input: { earn: "partner", fare: "business", status: "gold", fields: { distance: 1000 } }, expect: 3000 },
+    // BWI-BOS is about 370 miles; BWI-LAX about 2,329 miles.
+    { name: "Icelandair booking with a Southwest flight, Rapid Rewards, short", airline: "rapidrewards", input: { earn: "southwest", status: "member", fields: { distance: 370 } }, expect: 500 },
+    { name: "Icelandair booking with a Southwest flight, Rapid Rewards, long", airline: "rapidrewards", input: { earn: "southwest", status: "alist", fields: { distance: 2329 } }, expect: 1500 },
+    { name: "Icelandair flight only, Rapid Rewards", airline: "rapidrewards", input: { earn: "none", status: "member" }, expect: 0 }
   ],
   rules
 };

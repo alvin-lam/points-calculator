@@ -4,7 +4,8 @@
    program id, or "program:airline" for group programs. Where the head
    office is not at a main airport, the airline's largest hub is used
    instead: Lufthansa FRA, SWISS ZRH, Virgin Atlantic LHR, JetBlue JFK,
-   Icelandair KEF, Korean Air ICN. Southwest uses DAL, its home airport. */
+   Icelandair KEF (BWI for Rapid Rewards, where the airport boxes ask
+   for the Southwest flight), Korean Air ICN. Southwest uses DAL, its home airport. */
 module.exports = {
   // North America
   alaska: "SEA", allegiant: "LAS", "american:aa": "DFW", breeze: "SLC",
@@ -17,7 +18,7 @@ module.exports = {
   // Europe
   ram: "CMN", omanair: "MCT", rj: "AMM",
   "condor:trueblue": "FRA", "condor:atmos": "FRA",
-  "aegean:a3": "ATH", "aegean:oa": "ATH", airbaltic: "RIX", aireuropa: "PMI", finnair: "HEL", "icelandair:saga": "KEF", "icelandair:trueblue": "KEF", "icelandair:atmos": "KEF",
+  "aegean:a3": "ATH", "aegean:oa": "ATH", airbaltic: "RIX", aireuropa: "PMI", finnair: "HEL", "icelandair:saga": "KEF", "icelandair:trueblue": "KEF", "icelandair:atmos": "KEF", "icelandair:rapidrewards": "BWI",
   "norwegian:dy": "OSL", "norwegian:wf": "BOO", sas: "ARN", tap: "LIS", turkish: "IST", pegasus: "SAW", sunexpress: "AYT", egyptair: "CAI", ethiopian: "ADD", kenya: "NBO", saudia: "JED", mea: "BEY", loganair: "GLA", kmmalta: "MLA", virgin: "LHR",
   "flyingblue:af": "CDG", "flyingblue:kl": "AMS", "flyingblue:transavia": "AMS",
   "iag:ba": "LHR", "iag:ei": "DUB", "iag:ib": "MAD", "iag:i2": "MAD", "iag:level": "BCN", "iag:vy": "BCN",

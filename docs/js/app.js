@@ -76,6 +76,10 @@
     distanceEl.placeholder = "e.g. " + num.format(km ? 2000 : 1200);
     $("distanceHint").textContent = "This program awards points by distance, not by price. Enter airport codes or cities to fill this in, or type the " +
       (km ? "kilometres" : "miles") + " yourself" + (km ? " (the airline counts kilometres)." : ".");
+    // A program can say which flight's distance counts (Rapid Rewards on an
+    // Icelandair booking: the Southwest flight's).
+    if (p && p.distanceHint) $("distanceHint").textContent = p.distanceHint;
+    if (p && p.distanceLabel) document.querySelector('label[for="distance"]').textContent = p.distanceLabel;
     if (distanceEl.dataset.miles) {
       distanceEl.value = inUnit(p, Number(distanceEl.dataset.miles));
       // The airport line names the distance too; redo it in the new unit.
@@ -1153,6 +1157,14 @@
       var perDollar = em.rate * status.multiplier;
       points = airfare * perDollar;
       rateLabel = num.format(perDollar) + " " + p.unit + " per " + symbols[p.currency || "USD"].trim();
+    } else if (em.id === "distance" && (em.distanceBands || p.distanceBands)) {
+      // A fixed amount by distance band (Rapid Rewards on a Southwest flight
+      // booked with Icelandair: 500, 1,000 or 1,500 points).
+      var bands = em.distanceBands || p.distanceBands;
+      var band = bands.filter(function (b) { return b.upTo == null || distance <= b.upTo; })[0];
+      var bandMult = status.multiplier || 1;
+      points = band.points * bandMult;
+      rateLabel = "fixed for " + band.name + (bandMult !== 1 ? ", plus " + Math.round((bandMult - 1) * 100) + "% status bonus" : "");
     } else if (em.id === "distance") {
       // What a fare earns: a share of the distance (a number), a share with a
       // minimum per flight ({ share, min }), or a fixed amount ({ fixed }).
@@ -1496,7 +1508,7 @@
       row(dl, "Taxes & Airport Fees", usd.format(taxes) + (p.taxesEarn && taxes ? " (earns)" : ""));
       row(dl, "Total trip cost", usd.format(tripCost));
     }
-    if (method === "distance" && !routeFixed) row(dl, "Distance flown", countedText(p, distance));
+    if (method === "distance" && !routeFixed) row(dl, p.distanceRow || "Distance flown", countedText(p, distance));
     if (method === "distance" && p.zones) row(dl, "Route", find(p.zones, zoneEl.value).name);
     if (method === "segments") row(dl, "Segments flown", num.format(segments));
     if (method === "zone" && p.routePicker) {

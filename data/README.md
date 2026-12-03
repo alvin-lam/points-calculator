@@ -42,6 +42,15 @@ method:
 earnMethods (optional): ways a member can choose to earn (Atmos Rewards):
   "distance", "price" (rate per dollar), or "segments" (perSegment).
   The status multiplier applies to each.
+  A choice can name its method separately from its id (method), so two
+  choices can share one; method "cardOnly" marks a flight that earns
+  nothing, with the result showing flightLabel.
+distanceBands (optional): fixed points by distance band instead of a share
+  of the distance, as [{ upTo, points, name }], the last with no upTo
+  (Rapid Rewards on an Icelandair booking: 500, 1,000 or 1,500 points).
+distanceLabel, distanceHint, distanceRow (optional): replace the distance
+  box's label and hint and the result's "Distance flown" row, when the
+  distance is not the operating airline's flight (the Southwest flight).
 
 cards (optional): co-branded credit cards and the extra points each earns
 per dollar charged to it for the ticket, taxes included. Cards marked
