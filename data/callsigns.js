@@ -12,7 +12,7 @@ module.exports = {
   aircanada: "AIR CANADA", porter: "PORTER AIR", transat: "AIR TRANSAT", westjet: "WESTJET",
   aeromexico: "AEROMEXICO", viva: "VIVA", volaris: "VOLARIS",
   // Latin America
-  aerolineas: "ARGENTINA", azul: "AZUL", copa: "COPA", gol: "GOL",
+  aerolineas: "ARGENTINA", azul: "AZUL", copa: "COPA", "gol:smiles": "GOL", "gol:aadvantage": "GOL", "gol:flyingblue": "GOL",
   "american:ja": "ROCKSMART", lifemiles: "AVIANCA", skyairline: "AEROSKY",
   latam: "LAN CHILE/TAM/LAN PERU/LAN COLOMBIA/LAN ECUADOR/PARAGUAYA",
   // Europe

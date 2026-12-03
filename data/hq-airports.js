@@ -14,7 +14,7 @@ module.exports = {
   aircanada: "YUL", porter: "YTZ", transat: "YUL", westjet: "YYC",
   aeromexico: "MEX", viva: "MTY", volaris: "MEX",
   // Central and South America
-  copa: "PTY", lifemiles: "BOG", latam: "SCL", "american:ja": "SCL", skyairline: "SCL", gol: "CGH", azul: "VCP", aerolineas: "AEP",
+  copa: "PTY", lifemiles: "BOG", latam: "SCL", "american:ja": "SCL", skyairline: "SCL", "gol:smiles": "CGH", "gol:aadvantage": "CGH", "gol:flyingblue": "CGH", azul: "VCP", aerolineas: "AEP",
   // Europe
   ram: "CMN", omanair: "MCT", rj: "AMM",
   "condor:trueblue": "FRA", "condor:atmos": "FRA",

@@ -48,6 +48,9 @@ earnMethods (optional): ways a member can choose to earn (Atmos Rewards):
 distanceBands (optional): fixed points by distance band instead of a share
   of the distance, as [{ upTo, points, name }], the last with no upTo
   (Rapid Rewards on an Icelandair booking: 500, 1,000 or 1,500 points).
+statusHint, fareTypeHint (optional): a line under the level menu or the
+  fare menu (GOL on Flying Blue: no Elite bonus; other booking classes
+  earn nothing).
 distanceLabel, distanceHint, distanceRow (optional): replace the distance
   box's label and hint and the result's "Distance flown" row, when the
   distance is not the operating airline's flight (the Southwest flight).
@@ -75,7 +78,7 @@ carrier-imposed fees (Southwest, Allegiant). Others earn on both.
 Distance options (method "distance"):
 
 - minDistance (optional): a flight shorter than this counts as this
-  distance before the class share (Thai, Copa, Ethiopian, Cedar Miles).
+  distance before the class share (Thai, Copa, Ethiopian, Cedar Miles, GOL on Flying Blue).
   A route type can set its own (TAROM: 500 domestic, 750 international).
 - status.bonus (optional): a status bonus figured as a share of the
   distance and added to the class miles (ShebaMiles, Cedar Miles), in

@@ -829,6 +829,9 @@
     // The level menu is named after the program ("AAdvantage Level").
     var progName = p.programName || ((p.name || "").split(" | ")[1] || "");
     $("statusLabel").textContent = progName ? progName + " Level" : "Membership Level";
+    // An optional line under the level menu (GOL on Flying Blue: no Elite bonus).
+    $("statusHint").textContent = p.statusHint || "";
+    $("statusHint").hidden = !p.statusHint;
     syncAllianceStatus();
 
     fareTypeField.hidden = !p.fareTypes;
@@ -907,6 +910,9 @@
     $("carrierLabel").textContent = p.carrierLabel || "Carrier-imposed Fees";
     $("carrierHint").textContent = p.carrierHint || "Fuel or other airline surcharges (YQ/YR), if any. Leave blank if none.";
     $("fareTypeLabel").textContent = p.fareTypeLabel || "Fare Type";
+    // An optional line under the fare menu (GOL: other booking classes earn nothing).
+    $("fareTypeHint").textContent = p.fareTypeHint || "";
+    $("fareTypeHint").hidden = !p.fareTypeHint;
     // An optional upgrade bonus per route (SAS Upgrade bids).
     upgradeEl.replaceChildren();
     upgradeField.hidden = !p.upgradeBonus;

@@ -15,7 +15,7 @@ module.exports = {
   aircanada: "ACA", porter: "POE", transat: "TSC", westjet: "WJA",
   aeromexico: "AMX", viva: "VIV", volaris: "VOI",
   // Latin America
-  aerolineas: "ARG", azul: "AZU", copa: "CMP", gol: "GLO",
+  aerolineas: "ARG", azul: "AZU", copa: "CMP", "gol:smiles": "GLO", "gol:aadvantage": "GLO", "gol:flyingblue": "GLO",
   "american:ja": "JAT", lifemiles: "AVA/GLG/LRC/TAI/GUG", skyairline: "SKU",
   latam: "LAN/TAM/LPE/ARE/LNE/LAP",
   // Europe

@@ -327,7 +327,25 @@
     "circle": "icons/airlines/circle/transavia-2025-logo.png",
     "iconSource": "App Store icon of \"Transavia\" by Transavia Airlines C.V."
   },
-  "gol": {
+  "gol:smiles": {
+    "file": "icons/airlines/gol-linhas-a-reas-inteligentes-logo-2015-without-the-slogan.svg",
+    "title": "Gol Linhas Aéreas Inteligentes logo (2015, without the slogan)",
+    "source": "https://commons.wikimedia.org/wiki/File:Gol_Linhas_A%C3%A9reas_Inteligentes_logo_(2015,_without_the_slogan).svg",
+    "license": "Public domain (Wikimedia Commons)",
+    "author": "Gol Linhas Aéreas Inteligentes",
+    "square": "icons/airlines/square/gol-linhas-a-reas-inteligentes-logo-2015-without-the-slogan.png",
+    "circle": "icons/airlines/circle/gol-linhas-a-reas-inteligentes-logo-2015-without-the-slogan.png"
+  },
+  "gol:aadvantage": {
+    "file": "icons/airlines/gol-linhas-a-reas-inteligentes-logo-2015-without-the-slogan.svg",
+    "title": "Gol Linhas Aéreas Inteligentes logo (2015, without the slogan)",
+    "source": "https://commons.wikimedia.org/wiki/File:Gol_Linhas_A%C3%A9reas_Inteligentes_logo_(2015,_without_the_slogan).svg",
+    "license": "Public domain (Wikimedia Commons)",
+    "author": "Gol Linhas Aéreas Inteligentes",
+    "square": "icons/airlines/square/gol-linhas-a-reas-inteligentes-logo-2015-without-the-slogan.png",
+    "circle": "icons/airlines/circle/gol-linhas-a-reas-inteligentes-logo-2015-without-the-slogan.png"
+  },
+  "gol:flyingblue": {
     "file": "icons/airlines/gol-linhas-a-reas-inteligentes-logo-2015-without-the-slogan.svg",
     "title": "Gol Linhas Aéreas Inteligentes logo (2015, without the slogan)",
     "source": "https://commons.wikimedia.org/wiki/File:Gol_Linhas_A%C3%A9reas_Inteligentes_logo_(2015,_without_the_slogan).svg",

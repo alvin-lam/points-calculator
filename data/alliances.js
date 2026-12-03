@@ -12,6 +12,8 @@ module.exports = function applyAlliances(P) {
   var ALLIANCE_TIERS = {
     // oneworld
     american: { gold: "Ruby", platinum: "Sapphire", platpro: "Sapphire", exp: "Emerald" },
+    // GOL credited to AAdvantage: AAdvantage tiers, GOL not a member.
+    "gol:aadvantage": { gold: "Ruby", platinum: "Sapphire", platpro: "Sapphire", exp: "Emerald" },
     alaska: { silver: "Ruby", gold: "Sapphire", platinum: "Emerald", titanium: "Emerald" },
     // Condor and Icelandair credited to Atmos Rewards: Atmos tiers, the
     // airline not a member.
@@ -69,6 +71,8 @@ module.exports = function applyAlliances(P) {
     delta: { silver: "Elite", gold: "Elite Plus", platinum: "Elite Plus", diamond: "Elite Plus" },
     aeromexico: { silver: "Elite", gold: "Elite Plus", platinum: "Elite Plus", titanium: "Elite Plus" },
     flyingblue: { silver: "Elite", gold: "Elite Plus", platinum: "Elite Plus", ultimate: "Elite Plus" },
+    // GOL credited to Flying Blue: Flying Blue tiers, GOL not a member.
+    "gol:flyingblue": { silver: "Elite", gold: "Elite Plus", platinum: "Elite Plus", ultimate: "Elite Plus" },
     // TAROM has its own copy of the Flying Blue levels, so it needs its own key.
     "flyingblue:tarom": { silver: "Elite", gold: "Elite Plus", platinum: "Elite Plus", ultimate: "Elite Plus" },
     virgin: { silver: "Elite", gold: "Elite Plus" },
