@@ -394,7 +394,32 @@
     return window.COUNTRIES.some(function (c) { return countryCode(c, w); });
   }
   // Choices that match a search, grouped by country in menu order.
-  function collect(filter) {
+  // Whether two words are at most one typo apart: one letter added,
+  // dropped, changed, or two neighbours swapped ("atom" and "atmo").
+  function oneTypo(a, b) {
+    if (a === b) return true;
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > 1) return false;
+    var i = 0;
+    while (i < la && i < lb && a[i] === b[i]) i++;
+    if (la === lb) {
+      return a.slice(i + 1) === b.slice(i + 1) ||
+        (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+    }
+    return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+  }
+  // Whether a word of four or more letters is one typo from the start of a
+  // word in the text ("atom" for "Atmos", "rewads" for "Rewards").
+  function nearWord(text, w) {
+    if (w.length < 4) return false;
+    return text.split(/[^a-z0-9]+/).some(function (t) {
+      return [w.length - 1, w.length, w.length + 1].some(function (n) {
+        return n <= t.length && oneTypo(t.slice(0, n), w);
+      });
+    });
+  }
+  // fuzzy: also accept words one typo away (used when nothing matches).
+  function collect(filter, fuzzy) {
     var words = String(filter || "").toLowerCase().replace(/\s*&\s*/g, " and ").split(/\s+/).filter(Boolean);
     var groups = [];
     countryOrder.forEach(function (c) {
@@ -420,7 +445,7 @@
             // ("My" in "AIR DO My AIRDO").
             if (isAnyCountryCode(w)) return words.length > 1 && (" " + label + " " + p.name + " " + ((al && al.program && al.program.programName) || p.programName || "") + " ")
               .toLowerCase().replace(/\s*&\s*/g, " and ").split(/[\s|]+/).indexOf(w) !== -1;
-            return text.indexOf(w) !== -1;
+            return text.indexOf(w) !== -1 || (fuzzy && nearWord(text, w));
           });
           if (ok) choices.push([value, label, al]);
           return ok;
@@ -436,7 +461,8 @@
             // A search that names the shown entry's credited program
             // ("TrueBlue") labels it with that program ("Condor | TrueBlue").
             var named = p.creditChoice && al.program && words.some(function (w) {
-              return (al.program.programName || "").toLowerCase().indexOf(w) !== -1;
+              var pn = (al.program.programName || "").toLowerCase();
+              return pn.indexOf(w) !== -1 || (fuzzy && nearWord(pn, w));
             });
             var shownHit = add(key + ":" + al.id, named ? airlineLabel(p, al) : (al.menuLabel || airlineLabel(p, al)), al);
             // A search for one of the other credited programs ("Atmos")
@@ -1608,7 +1634,9 @@
     items[active].scrollIntoView({ block: "nearest" });
   }
   function openList(filter) {
+    // A search with no match tries again allowing one typo per word.
     var groups = collect(filter);
+    if (!groups.length) groups = collect(filter, true);
     var q = String(filter || "").trim();
     listEl.replaceChildren();
     var n = 0;
