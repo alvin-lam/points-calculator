@@ -39,7 +39,7 @@ module.exports = {
     aleutian: { code: "VC", color: "#0E1A52", source: alaska("aleutian-airways") },
     capeair: { code: "9K", color: "#1B4A9E", source: alaska("cape-air") },
     kenmore: { code: "M5", color: "#F8C020", source: alaska("kenmore-air") },
-    southern: { code: "9X", color: "#1B3D6B", source: alaska("southern-airways-express") },
+    southern: { code: "9X", color: "#091723", source: alaska("southern-airways-express") },
     contour: { code: "LF", color: "#00307D", source: alaska("contour") },
     mokulele: { color: "#E31B23", source: alaska("mokulele") },
     airtahiti: { code: "VT", color: "#DC0023", source: alaska("air-tahiti") },

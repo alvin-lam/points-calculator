@@ -1319,16 +1319,16 @@
     "license": "Trademark of Kenmore Air; logo file supplied by the site owner",
     "square": "icons/airlines/square/kenmore.png",
     "circle": "icons/airlines/circle/kenmore.png",
-    "iconSource": "The Kenmore Air floatplane, cut from the full logo, centered on white"
+    "iconSource": "App Store icon of \"Kenmore Air\" by Kenmore Air Harbor LLC"
   },
   "atmospartners:southern": {
     "file": "icons/airlines/southern.png",
-    "title": "Southern Airways Express logo",
-    "source": "Logo file supplied by the site owner",
-    "license": "Trademark of Southern Airways Express; logo file supplied by the site owner",
+    "title": "Southern Airways Express 2026 logo",
+    "source": "https://www.iflysouthern.com/wp-content/uploads/2026/07/2026-southern-white.svg (white wordmark, shown in navy #091723)",
+    "license": "Trademark of Southern Airways Express",
     "square": "icons/airlines/square/southern.png",
     "circle": "icons/airlines/circle/southern.png",
-    "iconSource": "The full Southern Airways Express badge, centered on white"
+    "iconSource": "App Store icon of \"Southern Airways\" by Southern Airways Express LLC"
   },
   "atmospartners:mokulele": {
     "file": "icons/airlines/mokulele.png",
@@ -1360,29 +1360,29 @@
   "bahamasair:flyer": {
     "file": "icons/airlines/bahamasair.png",
     "title": "Bahamasair logo",
-    "source": "Logo file supplied by the site owner",
-    "license": "Trademark of Bahamasair; logo file supplied by the site owner",
+    "source": "https://www.bahamasair.com/templates/k2airways/images/Bahamasair_Logo.svg",
+    "license": "Trademark of Bahamasair",
     "square": "icons/airlines/square/bahamasair.png",
     "circle": "icons/airlines/circle/bahamasair.png",
-    "iconSource": "The Bahamasair wordmark, centered on white"
+    "iconSource": "App Store icon of \"bahamasair\" (published for Bahamasair by Hitit), also the apple-touch icon on bahamasair.com"
   },
   "bahamasair:atmos": {
     "file": "icons/airlines/bahamasair.png",
     "title": "Bahamasair logo",
-    "source": "Logo file supplied by the site owner",
-    "license": "Trademark of Bahamasair; logo file supplied by the site owner",
+    "source": "https://www.bahamasair.com/templates/k2airways/images/Bahamasair_Logo.svg",
+    "license": "Trademark of Bahamasair",
     "square": "icons/airlines/square/bahamasair.png",
     "circle": "icons/airlines/circle/bahamasair.png",
-    "iconSource": "The Bahamasair wordmark, centered on white"
+    "iconSource": "App Store icon of \"bahamasair\" (published for Bahamasair by Hitit), also the apple-touch icon on bahamasair.com"
   },
   "atmospartners:aleutian": {
     "file": "icons/airlines/aleutian.png",
     "title": "Aleutian Airways logo",
-    "source": "Logo file supplied by the site owner",
-    "license": "Trademark of Aleutian Airways; logo file supplied by the site owner",
+    "source": "https://flyaleutian.com/wp-content/uploads/2021/10/cropped-logo_t_color2-1.png",
+    "license": "Trademark of Aleutian Airways",
     "square": "icons/airlines/square/aleutian.png",
     "circle": "icons/airlines/circle/aleutian.png",
-    "iconSource": "The full Aleutian Airways logo, centered on white"
+    "iconSource": "The puffin site icon on flyaleutian.com (https://flyaleutian.com/wp-content/uploads/2021/10/cropped-icon_color-1.jpg); Aleutian has no App Store app"
   },
   "atmospartners:airrarotonga": {
     "file": "icons/airlines/airrarotonga.png",

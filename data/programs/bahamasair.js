@@ -44,8 +44,8 @@ module.exports = {
   id: "bahamasair",
   reviewed: "2026-12",
   airlines: {
-    flyer: { code: "UP", color: "#1B66A1", source: "https://www.bahamasair.com/frequent-flyer-program" },
-    atmos: { code: "UP", color: "#1B66A1", source: "https://www.alaskaair.com/atmosrewards/content/partners/airlines/bahamasair" }
+    flyer: { code: "UP", color: "#0399D7", source: "https://www.bahamasair.com/frequent-flyer-program" },
+    atmos: { code: "UP", color: "#0399D7", source: "https://www.alaskaair.com/atmosrewards/content/partners/airlines/bahamasair" }
   },
   examples: [
     // NAS-MIA is about 185 miles.
