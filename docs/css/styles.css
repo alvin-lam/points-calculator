@@ -516,6 +516,7 @@ input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; marg
 
 /* Rules review date and source under each result. */
 .source-line { margin-top: 10px; font-size: 0.85rem; }
+.trademark-line { margin-top: 6px; font-size: 0.75rem; opacity: 0.8; }
 .source-line a, .flight-estimate a, .flight-estimate-result a { color: var(--accent); }
 
 /* Published route list (Copa), above the airport lookup. */

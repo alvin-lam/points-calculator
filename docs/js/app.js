@@ -1562,6 +1562,14 @@
       if (host === "cwsi.net") srcEl.appendChild(document.createTextNode(", which republishes the airline\u2019s own table"));
       srcEl.appendChild(document.createTextNode("."));
     }
+    // Trademark note: the airline's name and logo and its program's name
+    // belong to their owners (a partner program, such as Atmos Rewards on
+    // Cape Air, belongs to another airline).
+    var tmParts = (airline ? airlineLabel(lineSel.program, airline) : p.name).split(" | ");
+    var tmAirline = tmParts[0], tmProgram = tmParts[1] || p.programName || "";
+    $("resultTrademark").textContent = "The " + tmAirline + " name and logo" +
+      (tmProgram && tmProgram !== tmAirline ? ", and the " + tmProgram + " program name," : "") +
+      " are trademarks and copyrighted material of their owners, shown only to identify the airline and its program. This site is not affiliated with or endorsed by them.";
     resultEl.hidden = false;
     // On a single-column (phone) layout, bring the result into view.
     if (window.matchMedia("(max-width: 959px)").matches) {
@@ -2310,6 +2318,29 @@
 
   var yearEl = $("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+  // Choosing a different airline program starts a new flight, so the
+  // typed values (fare, fees, taxes, airports, distance, segments, card
+  // charge) are cleared. Changing only the credited program (Condor,
+  // Icelandair, Bahamasair) keeps them, since the flight is the same.
+  var lastProgram = programEl.value;
+  programEl.addEventListener("change", function () {
+    var changed = lastProgram && programEl.value !== lastProgram;
+    lastProgram = programEl.value;
+    if (!changed) return;
+    form.querySelectorAll('input[type="number"], input[type="text"], input:not([type])').forEach(function (el) {
+      if (el === searchEl || !el.value) return;
+      el.value = "";
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    delete distanceEl.dataset.miles;
+    airportResult.textContent = "";
+    delete airportResult.dataset.picks;
+    clearLookupDistance();
+    if (routeSelect) { routeSelect.value = ""; delete routeSelect.dataset.program; }
+    airfareEl.readOnly = false;
+    resultEl.hidden = true;
+    errorEl.hidden = true;
+  });
   programEl.addEventListener("change", onProgramChange);
   statusEl.addEventListener("change", syncAllianceStatus);
   // Any edit to the form makes the shown result out of date.
