@@ -376,7 +376,14 @@
     var group = value.indexOf(":") === -1 ? (p.name || "") : "";
     // The airline name without spaces too, so "elal" finds "El Al".
     var compact = label.split(" | ")[0].replace(/\s+/g, "");
-    return [label, compact, country.label, CODES[value] || "", p.programName || "", group].concat(shortNames(label, al, p), callsigns(value), callsigns(value).map(function (c) { return c.replace(/[\s-]+/g, ""); })).join(" ").toLowerCase();
+    // An airline with its own program (Condor credited to TrueBlue) matches
+    // on that program's name, not the group's.
+    var progName = (al && al.program && al.program.programName) || p.programName || "";
+    // The program name without spaces too ("milesandmore", "aeroplan").
+    var progCompact = progName.replace(/\s*&\s*/g, "and").replace(/\s+/g, "");
+    return [label, compact, country.label, CODES[value] || "", progName, progCompact, group].concat(shortNames(label, al, p), callsigns(value), callsigns(value).map(function (c) { return c.replace(/[\s-]+/g, ""); })).join(" ").toLowerCase()
+      // "&" reads as "and", so "miles and more" finds "Miles & More".
+      .replace(/\s*&\s*/g, " and ");
   }
   // Whether a typed word is one of the country's two- or three-letter
   // ISO codes (or "UK"), compared without regard to case.
@@ -388,7 +395,7 @@
   }
   // Choices that match a search, grouped by country in menu order.
   function collect(filter) {
-    var words = String(filter || "").toLowerCase().split(/\s+/).filter(Boolean);
+    var words = String(filter || "").toLowerCase().replace(/\s*&\s*/g, " and ").split(/\s+/).filter(Boolean);
     var groups = [];
     countryOrder.forEach(function (c) {
       var choices = [];
@@ -412,6 +419,7 @@
             return text.indexOf(w) !== -1;
           });
           if (ok) choices.push([value, label, al]);
+          return ok;
         };
         if (p.airlines) {
           // Each airline sits under its own country.
@@ -420,8 +428,21 @@
             var homes = al.countries || [al.country || p.country || "US"];
             // An airline credited to a choice of programs (Condor) is listed
             // once; the form then asks which program (creditChoice).
-            if (al.menuHidden) return;
-            if (homes.indexOf(c.id) !== -1) add(key + ":" + al.id, al.menuLabel || airlineLabel(p, al), al);
+            if (al.menuHidden || homes.indexOf(c.id) === -1) return;
+            // A search that names the shown entry's credited program
+            // ("TrueBlue") labels it with that program ("Condor | TrueBlue").
+            var named = p.creditChoice && al.program && words.some(function (w) {
+              return (al.program.programName || "").toLowerCase().indexOf(w) !== -1;
+            });
+            var shownHit = add(key + ":" + al.id, named ? airlineLabel(p, al) : (al.menuLabel || airlineLabel(p, al)), al);
+            // A search for one of the other credited programs ("Atmos")
+            // lists that choice by name ("Condor | Atmos Rewards"), so the
+            // form opens with that program chosen.
+            if (!shownHit && words.length && p.creditChoice) {
+              p.airlines.forEach(function (h) {
+                if (h.menuHidden) add(key + ":" + h.id, airlineLabel(p, h), h);
+              });
+            }
           });
         } else if ((p.countries || [p.country || "US"]).indexOf(c.id) !== -1) {
           // A single program can sit under several countries (LATAM).

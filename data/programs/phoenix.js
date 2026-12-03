@@ -67,10 +67,8 @@ const rules = {
           { id: "lpn", name: "Economy (L, P, N)", earn: [{ share: 0.25, min: 500 }] }
         ],
         // PhoenixMiles does not say whether its status bonus applies to
-        // Air Macau flights, so only the base level is offered.
-        statuses: [
-          { id: "member", name: "PhoenixMiles Member", multiplier: 1 }
-        ],
+        // Air Macau flights; the site owner chose to show Air China's
+        // Silver, Gold and Platinum bonuses, as for Shenzhen Airlines.
         // Co-brand cards listed on Air Macau's site. Both earn on all card
         // spending, Air Macau tickets included, in patacas.
         cards: [
@@ -78,7 +76,7 @@ const rules = {
           { id: "icbc-nx-plat", name: "ICBC Air Macau Platinum Card (Visa or UnionPay)", rate: 1 / 9, per: 9, currency: "MOP", bank: "ICBC (Macau)" },
           { id: "icbc-nx-gold", name: "ICBC Air Macau Gold Card (Visa or UnionPay)", rate: 1 / 10, per: 10, currency: "MOP", bank: "ICBC (Macau)" }
         ],
-        note: "PhoenixMiles earns a share of the distance in kilometres by booking class on flights operated by Air Macau, with a minimum per flight (500 km in Economy and Joyful Economy, 800 km in Business), from the PhoenixMiles Air Macau table valid from 1 April 2026. Air Macau has no First class. Classes R, A, K, O, I and X earn nothing. PhoenixMiles does not state whether its Silver, Gold and Platinum bonuses apply to Air Macau flights, so this estimate shows member earning only. The Bank of China (Macau) Air Card earns 1 km per MOP 10 spent. The ICBC (Macau) Air Macau cards earn 1 km per MOP 9 on Platinum and 1 km per MOP 10 on Gold. Card kilometres count all card spending, not only Air Macau tickets."
+        note: "PhoenixMiles earns a share of the distance in kilometres by booking class on flights operated by Air Macau, with a minimum per flight (500 km in Economy and Joyful Economy, 800 km in Business), from the PhoenixMiles Air Macau table valid from 1 April 2026. Air Macau has no First class. Classes R, A, K, O, I and X earn nothing. The Silver, Gold and Platinum bonuses shown (25%, 30% and 50%) are Air China's and are not confirmed for Air Macau. The Bank of China (Macau) Air Card earns 1 km per MOP 10 spent. The ICBC (Macau) Air Macau cards earn 1 km per MOP 9 on Platinum and 1 km per MOP 10 on Gold. Card kilometres count all card spending, not only Air Macau tickets."
       } }
   ],
   fareTypes: [
@@ -126,6 +124,8 @@ module.exports = {
     { name: "Air Macau Economy (Y)", airline: "nx", input: { fare: "yb", status: "member", fields: { distance: 1609 } }, expect: 1770 },
     // 1,609 km in J at 250% is 4,023 km.
     { name: "Air Macau Business (J)", airline: "nx", input: { fare: "j", status: "member", fields: { distance: 1609 } }, expect: 4023 },
+    // Gold: 1,770 km x 1.3 = 2,301 km (Air China's Gold bonus).
+    { name: "Air Macau Economy (Y), Gold", airline: "nx", input: { fare: "yb", status: "gold", fields: { distance: 1609 } }, expect: 2301 },
     // 483 km (300 miles) in L is 121 km, raised to the 500 km minimum.
     { name: "Air Macau Economy (L) minimum", airline: "nx", input: { fare: "lpn", status: "member", fields: { distance: 483 } }, expect: 500 }
   ],
