@@ -46,5 +46,7 @@ module.exports = {
   "cebupacific:ceb": "CEBU", "cebupacific:cebgo": "BLUE JAY", garuda: "INDONESIA",
   "airindia:ai": "AIRINDIA", "airindia:ix": "EXPRESS INDIA", indigo: "IFLY", spicejet: "SPICEJET", srilankan: "SRILANKAN",
   qantas: "QANTAS", jetstar: "JETSTAR", virginaustralia: "VELOCITY", airnz: "NEW ZEALAND",
-  airtahitinui: "TAHITI AIRLINES", "american:fj": "FIJI"
+  airtahitinui: "TAHITI AIRLINES", "american:fj": "FIJI",
+  // Atmos Rewards partners and Bahamasair
+  "atmospartners:aleutian": "STINGRAY", "atmospartners:capeair": "CAIR", "atmospartners:kenmore": "KENMORE", "atmospartners:southern": "FRIENDLY", "atmospartners:contour": "VOLUNTEER", "atmospartners:mokulele": "MAHALO", "atmospartners:airtahiti": "AIR TAHITI", "atmospartners:airrarotonga": "RAROTONGA", "bahamasair:flyer": "BAHAMAS", "bahamasair:atmos": "BAHAMAS"
 };

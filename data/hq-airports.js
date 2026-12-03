@@ -34,5 +34,7 @@ module.exports = {
   jetstarjapan: "NRT", solaseed: "KMI", starflyer: "KKJ", airdo: "CTS", korean: "ICN", krisflyer: "SIN", royalbrunei: "BWN", "phoenix:ca": "PEK", "phoenix:zh": "SZX", vietnam: "HAN", vietjet: "HAN", jejuair: "ICN", airpremia: "ICN", airbusan: "PUS", jinair: "ICN", garuda: "CGK", bangkokair: "BKK", "flyingblue:sb": "NOU", "flyingblue:tarom": "OTP", spicejet: "DEL", tigerairtw: "TPE", "phoenix:nx": "MFM", pal: "MNL", "cebupacific:ceb": "MNL", "cebupacific:cebgo": "MNL", srilankan: "CMB", airtahitinui: "PPT",
   scoot: "SIN", starlux: "TPE", thai: "BKK", xiamen: "XMN",
   // Oceania
-  airnz: "AKL", "american:fj": "NAN", jetstar: "MEL", qantas: "SYD", virginaustralia: "BNE"
+  airnz: "AKL", "american:fj": "NAN", jetstar: "MEL", qantas: "SYD", virginaustralia: "BNE",
+  // Atmos Rewards partners and Bahamasair
+  "atmospartners:aleutian": "ANC", "atmospartners:capeair": "HYA", "atmospartners:kenmore": "KEH", "atmospartners:southern": "DFW", "atmospartners:contour": "BNA", "atmospartners:mokulele": "OGG", "atmospartners:airtahiti": "PPT", "atmospartners:airrarotonga": "RAR", "bahamasair:flyer": "NAS", "bahamasair:atmos": "NAS"
 };

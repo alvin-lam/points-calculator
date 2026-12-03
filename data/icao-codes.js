@@ -49,5 +49,7 @@ module.exports = {
   "cebupacific:ceb": "CEB", "cebupacific:cebgo": "SRQ", garuda: "GIA",
   "airindia:ai": "AIC", "airindia:ix": "AXB", indigo: "IGO", spicejet: "SEJ", srilankan: "ALK",
   qantas: "QFA", jetstar: "JST", virginaustralia: "VOZ", airnz: "ANZ",
-  airtahitinui: "THT", "american:fj": "FJI"
+  airtahitinui: "THT", "american:fj": "FJI",
+  // Atmos Rewards partners and Bahamasair
+  "atmospartners:aleutian": "SRY", "atmospartners:capeair": "KAP", "atmospartners:kenmore": "KEN", "atmospartners:southern": "FDY", "atmospartners:contour": "VTE", "atmospartners:mokulele": "MHO", "atmospartners:airtahiti": "VTA", "atmospartners:airrarotonga": "RAR", "bahamasair:flyer": "BHS", "bahamasair:atmos": "BHS"
 };

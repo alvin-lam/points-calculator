@@ -71,22 +71,23 @@ function compile() {
       REVIEWED[key] = p.reviewed;
     });
   });
+  // Every airline key, including airlines with no IATA code (Mokulele).
+  const AIRLINE_KEYS = new Set();
+  programs.forEach((p) => (p.rules.airlines ? p.rules.airlines.map((a) => p.id + ":" + a.id) : [p.id]).forEach((k) => AIRLINE_KEYS.add(k)));
   require(path.join(DATA, "alliances.js"))(PROGRAMS);
   // Headquarters airports: one for every airline, each in the airport list.
   const HQ_AIRPORTS = require(path.join(DATA, "hq-airports.js"));
   const AIRPORTS = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "docs", "js", "airports.json"), "utf8"));
-  Object.keys(AIRLINE_CODES).forEach((key) => {
-    if (key.indexOf(":") === -1 && PROGRAMS[key] && PROGRAMS[key].airlines) return;
+  AIRLINE_KEYS.forEach((key) => {
     if (!HQ_AIRPORTS[key]) throw new Error("hq-airports.js has no airport for " + key);
   });
   // ICAO designators: one for every airline, each three letters.
   const AIRLINE_ICAO = require(path.join(DATA, "icao-codes.js"));
-  Object.keys(AIRLINE_CODES).forEach((key) => {
-    if (key.indexOf(":") === -1 && PROGRAMS[key] && PROGRAMS[key].airlines) return;
+  AIRLINE_KEYS.forEach((key) => {
     if (!AIRLINE_ICAO[key]) throw new Error("icao-codes.js has no code for " + key);
   });
   Object.entries(AIRLINE_ICAO).forEach(([key, codes]) => {
-    if (!AIRLINE_CODES[key]) throw new Error("icao-codes.js: " + key + " is not an airline");
+    if (!AIRLINE_KEYS.has(key)) throw new Error("icao-codes.js: " + key + " is not an airline");
     codes.split("/").forEach((c) => { if (!/^[A-Z]{3}$/.test(c)) throw new Error("icao-codes.js: " + c + " (" + key + ") is not three letters"); });
   });
   // Radio callsigns: one or more for every airline, keyed like the ICAO codes.

@@ -26,6 +26,7 @@ Other files:
 - `countries.js`: the country groups in the airline menu.
 - `hq-airports.js`: each airline's home airport. The build checks that each one is in the airport list.
 - `icao-codes.js`: each airline's three-letter ICAO code, which the airline search matches. The build checks that every airline has one.
+- `atmos-partner.js`: Alaska's universal Atmos Rewards rules for small partner airlines, shared by `programs/atmospartners.js` and `programs/bahamasair.js`. It is not a program file.
 - `callsigns.js`: each airline's radio callsign ("SPEEDBIRD"), which the airline search matches. The build checks that every airline has one.
 
 ## Rule fields

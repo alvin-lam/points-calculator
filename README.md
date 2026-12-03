@@ -1,6 +1,6 @@
 # Airline Points Calculator
 
-A static web app that estimates the points or miles you earn on a flight. It covers 133 airlines in 102 loyalty programs, with status levels, alliance tiers and co-branded credit cards.
+A static web app that estimates the points or miles you earn on a flight. It covers 142 airlines in 104 loyalty programs, with status levels, alliance tiers and co-branded credit cards.
 
 Live site: https://points.alltripsconsidered.com/
 
@@ -8,14 +8,15 @@ Live site: https://points.alltripsconsidered.com/
 
 ## Airlines covered
 
-133 airlines in 102 programs, grouped by country as in the program menu. Each entry shows the airline, its code and the program its flights earn in. Airlines that fly from several countries (JetSMART, LATAM, Transavia) appear under each.
+142 airlines in 104 programs, grouped by country as in the program menu. Each entry shows the airline, its code and the program its flights earn in. Airlines that fly from several countries (JetSMART, LATAM, Transavia) appear under each.
 
-- **United States:** Alaska Airlines (AS): Atmos Rewards; Allegiant Air (G4): Allways Rewards; American Airlines (AA): AAdvantage; Breeze Airways (MX): Breezy Rewards; Delta Air Lines (DL): SkyMiles; Frontier Airlines (F9): Frontier Miles; Hawaiian Airlines (HA/AS): Atmos Rewards; JetBlue Airways (B6): TrueBlue; Southwest Airlines (WN): Rapid Rewards; United Airlines (UA): MileagePlus
+- **United States:** Alaska Airlines (AS): Atmos Rewards; Aleutian Airways (VC): Atmos Rewards; Allegiant Air (G4): Allways Rewards; American Airlines (AA): AAdvantage; Breeze Airways (MX): Breezy Rewards; Cape Air (9K): Atmos Rewards; Contour Airlines (LF): Atmos Rewards; Delta Air Lines (DL): SkyMiles; Frontier Airlines (F9): Frontier Miles; Hawaiian Airlines (HA/AS): Atmos Rewards; JetBlue Airways (B6): TrueBlue; Kenmore Air (M5): Atmos Rewards; Mokulele Airlines (no IATA code): Atmos Rewards; Southern Airways Express (9X): Atmos Rewards; Southwest Airlines (WN): Rapid Rewards; United Airlines (UA): MileagePlus
 - **Canada:** Air Canada (AC): Aeroplan; Air Transat (TS): Staria; Porter Airlines (PD): VIPorter; WestJet (WS): WestJet Rewards
 - **Mexico:** Aeroméxico (AM): Aeroméxico Rewards; Viva Aerobus (VB): Doters; Volaris (Y4): Altitude
 - **Argentina:** Aerolíneas Argentinas (AR): Aerolíneas Plus; JetSMART (JA/JZ/WJ/J6): AAdvantage
 - **Australia:** Jetstar Airways (JQ): Qantas Frequent Flyer; Qantas (QF): Qantas Frequent Flyer; Virgin Australia (VA): Velocity
 - **Austria:** Austrian Airlines (OS): Miles & More
+- **Bahamas:** Bahamasair (UP): Bahamasair Frequent Flyer or Atmos Rewards
 - **Bahrain:** Gulf Air (GF): Falconflyer
 - **Belgium:** Brussels Airlines (SN): Miles & More
 - **Brazil:** Azul (AD): Azul Fidelidade; GOL (G3): Smiles; LATAM Airlines (LA/JJ/LP/4C/XL/PZ): LATAM Pass
@@ -23,6 +24,7 @@ Live site: https://points.alltripsconsidered.com/
 - **Chile:** JetSMART (JA/JZ/WJ/J6): AAdvantage; LATAM Airlines (LA/JJ/LP/4C/XL/PZ): LATAM Pass; SKY Airline (H2): SKY Plus
 - **China:** Air China (CA): PhoenixMiles; China Eastern (MU): Eastern Miles; China Southern (CZ): Sky Pearl Club; Hainan Airlines (HU): Fortune Wings Club; Juneyao Air (HO): Juneyao Air Club; Shanghai Airlines (FM): Eastern Miles; Shenzhen Airlines (ZH): PhoenixMiles; Xiamen Airlines (MF): Egret Miles
 - **Colombia:** Avianca (AV/2K/LR/GU): LifeMiles; JetSMART (JA/JZ/WJ/J6): AAdvantage; LATAM Airlines (LA/JJ/LP/4C/XL/PZ): LATAM Pass
+- **Cook Islands:** Air Rarotonga (GZ): Atmos Rewards
 - **Costa Rica:** Avianca (AV/2K/LR/GU): LifeMiles
 - **Croatia:** Croatia Airlines (OU): Miles & More
 - **Ecuador:** Avianca (AV/2K/LR/GU): LifeMiles; LATAM Airlines (LA/JJ/LP/4C/XL/PZ): LATAM Pass
@@ -32,7 +34,7 @@ Live site: https://points.alltripsconsidered.com/
 - **Fiji:** Fiji Airways (FJ): AAdvantage
 - **Finland:** Finnair (AY): Finnair Plus
 - **France:** Air France (AF): Flying Blue; Transavia (HV/TO): Flying Blue
-- **French Polynesia:** Air Tahiti Nui (TN): Club Tiare
+- **French Polynesia:** Air Tahiti (VT): Atmos Rewards; Air Tahiti Nui (TN): Club Tiare
 - **Germany:** Condor (DE): TrueBlue or Atmos Rewards; Discover Airlines (4Y): Miles & More; Eurowings (EW): Miles & More; Lufthansa (LH): Miles & More
 - **Greece:** Aegean Airlines (A3): Miles+Bonus; Olympic Air (OA): Miles+Bonus
 - **Guatemala:** Avianca (AV/2K/LR/GU): LifeMiles
@@ -228,6 +230,13 @@ The second fee field takes each airline's own name for its charge (`carrierLabel
 - EVA Air, China Airlines, and STARLUX earn a share of the distance by booking class, so they ask for the class and the miles flown. UNI Air (EVA's regional airline) and Mandarin Airlines (China Airlines' regional airline) have their own menu entries and earn on their parent's table.
 - EVA Air's card section, worded "Did you pay with an EVA Air co-brand card?", lists the EVA Air co-brand cards from American Express and Cathay United Bank on EVA's Infinity MileageLands credit card page. The American Express Platinum and Gold charge cards are kept simple at 1 point (1 award mile) per NT$25; their extra miles on EVA Air tickets (50% for Platinum, 67% on the first 2,000 miles a month for Gold) are not counted. Cathay United's Supreme Infinite, Infinite and Supreme Signature cards earn 1 per NT$10 on EVA Air tickets for international EVA Air and UNI Air flights, and its Signature card earns 1 per NT$30. The other cards on EVA's page are left out by choice.
 - Icelandair (FI) is listed once, and the form asks "Which program do you credit this flight to?" (Saga Club, TrueBlue or Atmos Rewards), as for Condor. Saga Club awards fixed Saga Points per flight by fare and route, so it asks for the fare and the route. TrueBlue earns a share of the distance flown by Icelandair fare (Saga Premium Flex 150%, Saga Premium 125%, Economy Flex 100%, Economy Standard 50%, Economy Light 25%), from JetBlue's Icelandair page; Mosaic adds nothing, since JetBlue says Mosaic perks do not extend to partner flights. Atmos Rewards follows the rules from 1 January 2027, as for Condor: 1 point per mile, 500 per segment, or the price paid (5 points per dollar if bought from Alaska or Hawaiian; otherwise 250% of the distance in Saga Premium, 50% in Economy and 25% in Discount Economy). Atmos status bonuses are figured on base points only, so in Saga Premium they are a share of the distance flown. Alaska's 2026 booking-class table for Icelandair ends on 31 December 2026 and is not used.
+- Bahamasair (UP) is listed once, and the form asks which program the flight is credited to: Bahamasair Frequent Flyer or Atmos Rewards. Bahamasair Frequent Flyer earns 1 mile per mile flown on every fare, from Bahamasair's program page. Its tiers (Basic, Bronze, Silver, Gold and Platinum) add no miles per flight, so the result is the same for every tier. Silver, Gold and Platinum members earn 2,500, 5,000 or 7,500 bonus miles for five flights in one month, which the calculator does not count.
+- Eight small Alaska partners earn only in Atmos Rewards: Aleutian Airways, Cape Air, Kenmore Air, Southern Airways Express, Contour Airlines, Mokulele Airlines, Air Tahiti and Air Rarotonga. Each has its own menu entry. Alaska gives its global partners "universal earn rates" from 1 January 2027, so all eight (and Bahamasair on Atmos) use the same rules, kept in `data/atmos-partner.js`:
+  - Members earn 1 point per mile flown, 500 points per segment, or on the price paid.
+  - On price paid, a flight bought from Alaska or Hawaiian earns 5 points per dollar. One bought elsewhere earns 50% of the distance in Economy or 25% in Discount Economy.
+  - Silver, Gold, Platinum and Titanium add 25%, 50%, 100% and 150% of the base points.
+  - Contour and Mokulele earn only on select flights sold by Alaska or Hawaiian. Air Rarotonga earns only when booked through Alaska or Hawaiian, so its form has no "booked elsewhere" choice.
+  - Mokulele Airlines has no IATA code, so its entry shows no code. The airline search still finds it by its ICAO code (MHO) and callsign (MAHALO).
 - Allegiant earns 1 point per dollar up to $500 and 2 per dollar above that.
 - Alliance airlines added in November 2026 follow each airline's published table:
   - Some earn a share of the distance by booking class, with a minimum per flight (Turkish, PhoenixMiles).
@@ -250,6 +259,7 @@ The second fee field takes each airline's own name for its charge (`carrierLabel
 
 Distance-based programs can work out the distance flown from two airports. The airport list (about 3,200 airports with scheduled service) is fetched only when a distance-based program is chosen, and `docs/js/distance.js` computes the great-circle distance. The distance box uses the airline's own unit, whatever the device's region: miles for most programs, and kilometres for Air China, Shenzhen Airlines, Air Macau and China Southern (`distanceFactor`). The distance is a whole number in that unit. A looked-up distance is rounded to a whole mile or kilometre, a typed one must be a whole number, and the result earns on the same figure it shows as "Distance flown". A result stays visible when you leave an airport box without changing the airports.
 
+- In December 2026, 43 small airports served by the new Atmos partners were added from OurAirports, such as Kenmore Air Harbor (KEH), Martha's Vineyard (MVY) and Aitutaki (AIT).
 - Typing "DJT" in an airport box asks "Did you mean PBI?" and lists Palm Beach International first (`AIRPORT_ASK` in `app.js`).
 
 ### Airline logos
@@ -286,7 +296,7 @@ Everything the site serves lives in `docs/`, which GitHub Pages publishes. Devel
 ```text
 docs/index.html                   The calculator page
 docs/privacy.html                 Privacy policy
-docs/airlines/<name>/index.html   One generated page per airline (136), plus 2 redirect pages
+docs/airlines/<name>/index.html   One generated page per airline (146), plus 2 redirect pages
 docs/js/app.js                    Calculator, airline search, airport lookup and Appearance panel
 docs/js/programs.js               Earning data the browser loads (generated from data/, do not edit)
 docs/js/distance.js               Great-circle distance between two airports
@@ -442,7 +452,7 @@ The two South African Airways Voyager "$" Mastercards are Ecobank Ghana cards th
 
 - [ ] **Partner earnings:** estimate the miles earned when a flight on one airline is credited to a partner's program, for example a Delta flight credited to Flying Blue, or a Qatar Airways flight credited to AAdvantage. Today each airline earns only in its own program (plus a few shared-program cases such as Condor). Partner earning usually follows the crediting program's partner chart: a share of the distance by the operating airline and booking class, sometimes revenue-based, with its own status bonus rules. Each chart needs an official source, as with the airlines' own tables. A first step would be the alliance partners within each program (oneworld, SkyTeam and Star Alliance), then other partners.
   - [x] **Icelandair (FI):** done in December 2026. Icelandair flights can be credited to Saga Club, TrueBlue or Atmos Rewards (see the program notes above). Open question: which Icelandair economy fares Alaska counts as Discount Economy.
-- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines", and the structured data says "100+ airlines and 100+ loyalty programs" (133 airlines in 102 programs today; the programs wording was raised from "90+" in December 2026). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines.
+- [ ] **"100+ airlines" wording:** the descriptions, share titles and preview image say "100+ airlines", and the structured data says "100+ airlines and 100+ loyalty programs" (142 airlines in 104 programs today; the programs wording was raised from "90+" in December 2026). Update the wording and remake the preview image (`tools/og-image.html`) when the count passes 150 airlines.
 
 ### Watch list
 
