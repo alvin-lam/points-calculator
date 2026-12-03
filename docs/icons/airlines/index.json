@@ -1311,5 +1311,95 @@
     "square": "icons/airlines/square/flydubai.png",
     "circle": "icons/airlines/circle/flydubai.png",
     "iconSource": "flydubai app icon supplied by the site owner: trimmed to square corners for the square icon, and shown whole (at 76%) inside the circle so the orange corner stays visible"
+  },
+  "atmospartners:kenmore": {
+    "file": "icons/airlines/kenmore.png",
+    "title": "Kenmore Air logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Kenmore Air; logo file supplied by the site owner",
+    "square": "icons/airlines/square/kenmore.png",
+    "circle": "icons/airlines/circle/kenmore.png",
+    "iconSource": "The Kenmore Air floatplane, cut from the full logo, centered on white"
+  },
+  "atmospartners:southern": {
+    "file": "icons/airlines/southern.png",
+    "title": "Southern Airways Express logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Southern Airways Express; logo file supplied by the site owner",
+    "square": "icons/airlines/square/southern.png",
+    "circle": "icons/airlines/circle/southern.png",
+    "iconSource": "The full Southern Airways Express badge, centered on white"
+  },
+  "atmospartners:mokulele": {
+    "file": "icons/airlines/mokulele.png",
+    "title": "Mokulele Airlines logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Mokulele Airlines; logo file supplied by the site owner",
+    "square": "icons/airlines/square/mokulele.png",
+    "circle": "icons/airlines/circle/mokulele.png",
+    "iconSource": "The Mokulele flower, cut from the full logo, centered on white"
+  },
+  "atmospartners:contour": {
+    "file": "icons/airlines/contour.png",
+    "title": "Contour Airlines logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Contour Airlines; logo file supplied by the site owner",
+    "square": "icons/airlines/square/contour.png",
+    "circle": "icons/airlines/circle/contour.png",
+    "iconSource": "The Contour star mark, cut from the full logo, centered on white"
+  },
+  "atmospartners:capeair": {
+    "file": "icons/airlines/capeair.png",
+    "title": "Cape Air logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Cape Air; logo file supplied by the site owner",
+    "square": "icons/airlines/square/capeair.png",
+    "circle": "icons/airlines/circle/capeair.png",
+    "iconSource": "The Cape Air gull, cut from the full logo, centered on white"
+  },
+  "bahamasair:flyer": {
+    "file": "icons/airlines/bahamasair.png",
+    "title": "Bahamasair logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Bahamasair; logo file supplied by the site owner",
+    "square": "icons/airlines/square/bahamasair.png",
+    "circle": "icons/airlines/circle/bahamasair.png",
+    "iconSource": "The Bahamasair wordmark, centered on white"
+  },
+  "bahamasair:atmos": {
+    "file": "icons/airlines/bahamasair.png",
+    "title": "Bahamasair logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Bahamasair; logo file supplied by the site owner",
+    "square": "icons/airlines/square/bahamasair.png",
+    "circle": "icons/airlines/circle/bahamasair.png",
+    "iconSource": "The Bahamasair wordmark, centered on white"
+  },
+  "atmospartners:aleutian": {
+    "file": "icons/airlines/aleutian.png",
+    "title": "Aleutian Airways logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Aleutian Airways; logo file supplied by the site owner",
+    "square": "icons/airlines/square/aleutian.png",
+    "circle": "icons/airlines/circle/aleutian.png",
+    "iconSource": "The full Aleutian Airways logo, centered on white"
+  },
+  "atmospartners:airrarotonga": {
+    "file": "icons/airlines/airrarotonga.png",
+    "title": "Air Rarotonga logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Air Rarotonga; logo file supplied by the site owner",
+    "square": "icons/airlines/square/airrarotonga.png",
+    "circle": "icons/airlines/circle/airrarotonga.png",
+    "iconSource": "The Air Rarotonga flowers, cut from the full logo, centered on white"
+  },
+  "atmospartners:airtahiti": {
+    "file": "icons/airlines/airtahiti.png",
+    "title": "Air Tahiti logo",
+    "source": "Logo file supplied by the site owner",
+    "license": "Trademark of Air Tahiti; logo file supplied by the site owner",
+    "square": "icons/airlines/square/airtahiti.png",
+    "circle": "icons/airlines/circle/airtahiti.png",
+    "iconSource": "The Air Tahiti symbol, cut from the full logo, centered on white"
   }
 }

@@ -36,14 +36,14 @@ module.exports = {
   id: "atmospartners",
   reviewed: "2026-12",
   airlines: {
-    aleutian: { code: "VC", color: "#1B2A6B", source: alaska("aleutian-airways") },
-    capeair: { code: "9K", color: "#2B4FA8", source: alaska("cape-air") },
-    kenmore: { code: "M5", color: "#1D3F6E", source: alaska("kenmore-air") },
-    southern: { code: "9X", color: "#2A4B8D", source: alaska("southern-airways-express") },
-    contour: { code: "LF", color: "#0B3B8C", source: alaska("contour") },
-    mokulele: { color: "#E31E24", source: alaska("mokulele") },
-    airtahiti: { code: "VT", color: "#E30613", source: alaska("air-tahiti") },
-    airrarotonga: { code: "GZ", color: "#1A86C8", source: alaska("air-rarotonga") }
+    aleutian: { code: "VC", color: "#0E1A52", source: alaska("aleutian-airways") },
+    capeair: { code: "9K", color: "#1B4A9E", source: alaska("cape-air") },
+    kenmore: { code: "M5", color: "#F8C020", source: alaska("kenmore-air") },
+    southern: { code: "9X", color: "#1B3D6B", source: alaska("southern-airways-express") },
+    contour: { code: "LF", color: "#00307D", source: alaska("contour") },
+    mokulele: { color: "#E31B23", source: alaska("mokulele") },
+    airtahiti: { code: "VT", color: "#DC0023", source: alaska("air-tahiti") },
+    airrarotonga: { code: "GZ", color: "#0C7DB9", source: alaska("air-rarotonga") }
   },
   examples: [
     { name: "Cape Air on Atmos, miles flown, Gold", airline: "capeair", input: { earn: "distance", status: "gold", fields: { distance: 100 } }, expect: 150 },
