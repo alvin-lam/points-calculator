@@ -378,7 +378,7 @@
     var compact = label.split(" | ")[0].replace(/\s+/g, "");
     // An airline with its own program (Condor credited to TrueBlue) matches
     // on that program's name, not the group's.
-    var progName = (al && al.program && al.program.programName) || p.programName || "";
+    var progName = (al && al.program && al.program.programName) || p.programName || label.split(" | ")[1] || "";
     // The program name without spaces too ("milesandmore", "aeroplan").
     var progCompact = progName.replace(/\s*&\s*/g, "and").replace(/\s+/g, "");
     return [label, compact, country.label, CODES[value] || "", progName, progCompact, group].concat(shortNames(label, al, p), callsigns(value), callsigns(value).map(function (c) { return c.replace(/[\s-]+/g, ""); })).join(" ").toLowerCase()
@@ -415,7 +415,11 @@
             // A country's ISO code ("JP", "JPN") lists every program there,
             // and only those (plus an airline with that two-letter code).
             if (countryCode(c, w)) return true;
-            if (isAnyCountryCode(w)) return false;
+            // In a search of several words, a word that is some other
+            // country's code still matches as a whole word of the name
+            // ("My" in "AIR DO My AIRDO").
+            if (isAnyCountryCode(w)) return words.length > 1 && (" " + label + " " + p.name + " " + ((al && al.program && al.program.programName) || p.programName || "") + " ")
+              .toLowerCase().replace(/\s*&\s*/g, " and ").split(/[\s|]+/).indexOf(w) !== -1;
             return text.indexOf(w) !== -1;
           });
           if (ok) choices.push([value, label, al]);
