@@ -289,7 +289,7 @@ Every airline, alliance and alliance status badge has a full logo, a square icon
 
 The Appearance panel sets the mode (Auto, Light, Dark) and the accent color. By default the accent follows the selected airline's brand color, and the Color list lets visitors pick any airline's color instead.
 
-- In browsers with the Popover API, the panel is a popover. The browser keeps it on top, closes it on a click outside or Escape, and returns focus to the button. Other browsers use the script-driven panel, which works the same way.
+- In browsers with the Popover API, the panel is a popover. The browser keeps it on top, closes it on a click outside or Escape, and returns focus to the button. The script places it under the button, lined up with the side of the window the button is on. Other browsers use the script-driven panel, which works the same way.
 - The accent color is adjusted until it reaches 4.6:1 contrast on every surface it is used on: the page, the cards and the result card. All airline colors pass in light and dark mode.
 
 ### Install and offline use

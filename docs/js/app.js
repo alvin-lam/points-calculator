@@ -2353,10 +2353,11 @@
       // by script (CSS anchor positioning is not yet widely supported).
       var placePanel = function () {
         var r = appearanceBtn.getBoundingClientRect();
-        var rtl = getComputedStyle(appearanceBtn).direction === "rtl";
+        // Line the panel up with the side of the window the button is on.
+        var onLeft = r.left + r.width / 2 < document.documentElement.clientWidth / 2;
         appearancePanel.style.top = Math.round(r.bottom + 8) + "px";
-        appearancePanel.style.left = rtl ? Math.round(Math.max(8, r.left)) + "px" : "auto";
-        appearancePanel.style.right = rtl ? "auto" : Math.round(Math.max(8, document.documentElement.clientWidth - r.right)) + "px";
+        appearancePanel.style.left = onLeft ? Math.round(Math.max(8, r.left)) + "px" : "auto";
+        appearancePanel.style.right = onLeft ? "auto" : Math.round(Math.max(8, document.documentElement.clientWidth - r.right)) + "px";
       };
       appearancePanel.addEventListener("beforetoggle", function (e) {
         if (e.newState === "open") { renderSchemes(); syncAppearance(); placePanel(); }
