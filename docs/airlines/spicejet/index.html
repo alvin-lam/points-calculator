@@ -7,7 +7,7 @@
   <!-- Security policy fallback. Keep it in sync with the Cloudflare header in README.md (Security). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; require-trusted-types-for 'script'; trusted-types sw; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Points Calculator | All Trips Considered</title>
+  <title>Points Calculator by All Trips Considered</title>
   <meta name="description" content="Estimate the SpiceClub points or miles you will earn on a SpiceJet flight. Choose your status, fare and card. Free, no sign-up.">
   <link rel="canonical" href="https://points.alltripsconsidered.com/airlines/spicejet/">
   <meta property="og:type" content="website">
@@ -110,7 +110,7 @@
     <header>
       <p class="brand"><a href="https://alltripsconsidered.com" target="_blank" rel="noopener">All Trips Considered</a></p>
       <h1>Airline Points Calculator ✈️</h1>
-      <p class="lede">Pick your program and status, enter your fare, and see an estimate of what you will earn.</p>
+      <p class="lede">Estimate the SpiceClub points or miles you will earn on a SpiceJet flight. Pick your status and fare to see the total.</p>
     </header>
 
     <form id="calc" class="card" novalidate autocomplete="off">
@@ -129,6 +129,14 @@
         </select>
       </div>
 
+      <!-- Right under the airline: the alliance and level below depend on it. -->
+      <div class="field" id="creditField" hidden>
+        <label for="creditTo" id="creditLabel">Which program do you credit this flight to?</label>
+        <select id="creditTo" aria-describedby="creditHint"></select>
+        <small id="creditHint"></small>
+        <p id="creditStatus" class="visually-hidden" aria-live="polite"></p>
+      </div>
+
       <!-- The alliance and the alliance tier share one row. -->
       <div class="field-pair alliance-pair">
       <div class="field" id="allianceField" hidden>
@@ -142,15 +150,9 @@
       </div>
       </div>
 
-      <div class="field" id="creditField" hidden>
-        <label for="creditTo" id="creditLabel">Which program do you credit this flight to?</label>
-        <select id="creditTo"></select>
-        <small id="creditHint"></small>
-      </div>
-
       <div class="field">
         <label for="status" id="statusLabel">Membership Level</label>
-        <select id="status" required disabled>
+        <select id="status" aria-describedby="statusHint" required disabled>
           <option value="">Choose a program first</option>
         </select>
         <small id="statusHint" hidden></small>
@@ -158,7 +160,7 @@
 
       <div class="field" id="earnField" hidden>
         <label for="earnMethod" id="earnLabel">How you earn</label>
-        <select id="earnMethod"></select>
+        <select id="earnMethod" aria-describedby="earnHint"></select>
         <small id="earnHint">The way you chose in your account.</small>
       </div>
 
@@ -174,23 +176,23 @@
         <span class="field-label">Route</span>
         <div class="airport-row">
           <label class="airport-input"><span class="visually-hidden">From</span>
-            <select id="routeFrom" aria-label="From"></select>
+            <select id="routeFrom" aria-describedby="routePickHint" aria-label="From"></select>
           </label>
           <span class="airport-arrow" aria-hidden="true">→</span>
           <label class="airport-input"><span class="visually-hidden">To</span>
-            <select id="routeTo" aria-label="To"></select>
+            <select id="routeTo" aria-describedby="routePickHint" aria-label="To"></select>
           </label>
         </div>
         <div id="routeFareWrap">
           <label for="routeFare" class="distance-label">Fare</label>
-          <select id="routeFare"></select>
+          <select id="routeFare" aria-describedby="routePickHint"></select>
         </div>
         <small id="routePickHint"></small>
       </div>
 
       <div class="field" id="fareTypeField" hidden>
         <label for="fareType" id="fareTypeLabel">Fare Type</label>
-        <select id="fareType"></select>
+        <select id="fareType" aria-describedby="fareTypeHint"></select>
         <small id="fareTypeHint" hidden></small>
       </div>
 
@@ -209,7 +211,7 @@
           <label for="airfare">Airfare</label>
           <div class="money">
             <span aria-hidden="true">$</span>
-            <input id="airfare" type="number" inputmode="decimal" min="0" step="0.01" placeholder="USD" required>
+            <input id="airfare" aria-describedby="airfareHint" type="number" inputmode="decimal" min="0" step="0.01" placeholder="USD" required>
           </div>
           <small id="airfareHint">Base fare, before fees and taxes.</small>
         </div>
@@ -225,7 +227,7 @@
           <label for="addons" id="addonsLabel">Seats, Bags and/or Bundles</label>
           <div class="money">
             <span aria-hidden="true">$</span>
-            <input id="addons" type="number" inputmode="decimal" min="0" step="0.01" placeholder="USD">
+            <input id="addons" aria-describedby="addonsHint" type="number" inputmode="decimal" min="0" step="0.01" placeholder="USD">
           </div>
           <small id="addonsHint">Seat selection, carry-on and checked bags, or a bundle, bought on this booking. They earn points like the fare.</small>
         </div>
@@ -235,7 +237,7 @@
           <label for="carrierFees" id="carrierLabel">Carrier-imposed Fees</label>
           <div class="money">
             <span aria-hidden="true">$</span>
-            <input id="carrierFees" type="number" inputmode="decimal" min="0" step="0.01" placeholder="USD">
+            <input id="carrierFees" aria-describedby="carrierHint" type="number" inputmode="decimal" min="0" step="0.01" placeholder="USD">
           </div>
           <small id="carrierHint">Fuel or other airline surcharges (YQ/YR), if any. Leave blank if none.</small>
         </div>
@@ -252,20 +254,20 @@
       <div class="field" id="distanceField" hidden>
         <div id="routeWrap" class="route-wrap" hidden>
           <label for="routeSelect" id="routeLabel">Route</label>
-          <select id="routeSelect"></select>
+          <select id="routeSelect" aria-describedby="routeHint"></select>
           <small id="routeHint">The airline's published distance for each route.</small>
         </div>
         <span class="field-label">Find the distance by airport or city</span>
         <div class="airport-row">
           <label class="airport-input"><span class="visually-hidden">From airport</span>
-            <input id="fromAirport" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fromAirportList" placeholder="From (JFK or city)" autocomplete="off" spellcheck="false" autocapitalize="words">
+            <input id="fromAirport" aria-describedby="distanceHint" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fromAirportList" placeholder="From (JFK)" autocomplete="off" spellcheck="false" autocapitalize="words">
             <button type="button" id="fromAirportClear" class="combo-clear airport-clear" aria-label="Clear the from airport" title="Clear" hidden>
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </button>
           </label>
           <span class="airport-arrow" aria-hidden="true">→</span>
           <label class="airport-input"><span class="visually-hidden">To airport</span>
-            <input id="toAirport" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="toAirportList" placeholder="To (PHL or city)" autocomplete="off" spellcheck="false" autocapitalize="words">
+            <input id="toAirport" aria-describedby="airportResult distanceHint" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="toAirportList" placeholder="To (PHL)" autocomplete="off" spellcheck="false" autocapitalize="words">
             <button type="button" id="toAirportClear" class="combo-clear airport-clear" aria-label="Clear the to airport" title="Clear" hidden>
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </button>
@@ -275,29 +277,29 @@
         </div>
         <small id="airportResult" class="airport-result" aria-live="polite"></small>
         <label for="distance" class="distance-label">Miles flown</label>
-        <input id="distance" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 1,200">
+        <input id="distance" aria-describedby="distanceHint" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 1,200">
         <small id="distanceHint">This program awards points by distance, not by price. Enter airport codes or cities to fill this in, or type the miles yourself.</small>
       </div>
 
       <div class="field" id="zoneField" hidden>
         <label for="zone" id="zoneLabel">Route and distance</label>
-        <select id="zone"></select>
+        <select id="zone" aria-describedby="zoneHint"></select>
         <small id="zoneHint">This program awards a fixed amount per flight for each route band.</small>
       </div>
 
       <div class="field" id="upgradeField" hidden>
         <label for="upgrade" id="upgradeLabel">Did you win an upgrade bid?</label>
-        <select id="upgrade"></select>
+        <select id="upgrade" aria-describedby="upgradeHint"></select>
         <small id="upgradeHint"></small>
       </div>
 
       <div class="field" id="segmentsField" hidden>
         <label for="segments">Segments flown</label>
-        <input id="segments" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 2">
-        <small>Each takeoff and landing on one flight number counts as a segment.</small>
+        <input id="segments" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 2" aria-describedby="segmentsHint">
+        <small id="segmentsHint">Each takeoff and landing on one flight number counts as a segment.</small>
       </div>
 
-      <fieldset class="field" id="cardmemberField" hidden>
+      <fieldset class="field" id="cardmemberField" hidden aria-describedby="cardmemberHint">
         <legend id="cardmemberLegend">Are you a co-branded cardmember?</legend>
         <div class="choice">
           <label><input type="radio" name="cardmember" id="cardmemberNo" value="no" checked> No</label>
@@ -322,13 +324,13 @@
 
       <div class="field" id="cardSelectField" hidden>
         <label for="card">Which card?</label>
-        <select id="card"></select>
+        <select id="card" aria-describedby="cardSelectHint"></select>
         <small id="cardSelectHint">Card points are earned on the full amount charged, taxes included.</small>
       </div>
 
       <div class="field" id="cardFxField" hidden>
         <label for="cardFx" id="cardFxLabel">Was the ticket charged in shekels or a foreign currency?</label>
-        <select id="cardFx">
+        <select id="cardFx" aria-describedby="cardFxHint">
           <option value="local" id="cardFxLocal">Shekels</option>
           <option value="foreign">Foreign currency (such as US dollars)</option>
         </select>
@@ -339,7 +341,7 @@
         <label for="cardCharge">Amount charged to card (<span id="cardChargeCurrency">US$</span>)</label>
         <div class="money wide-fixed">
           <span aria-hidden="true" id="cardChargeSymbol">US$</span>
-          <input id="cardCharge" type="number" inputmode="decimal" min="0" step="0.01" placeholder="USD">
+          <input id="cardCharge" aria-describedby="cardChargeHint" type="number" inputmode="decimal" min="0" step="0.01" placeholder="USD">
         </div>
         <small id="cardChargeHint">This card earns in a different currency than the fare. Enter the total from your card statement.</small>
       </div>
@@ -357,12 +359,14 @@
       <p class="placeholder-text">Choose a program, enter your fare, and select Calculate points. Your points and the full breakdown will appear here.</p>
     </aside>
 
-    <section id="result" class="card result" hidden aria-live="polite">
+    <p id="resultAnnounce" class="visually-hidden" aria-live="polite"></p>
+    <section id="result" class="card result" hidden aria-label="Estimate">
       <div class="result-head">
         <div class="result-logo" hidden><img id="resultLogo" alt="" decoding="async"></div>
       </div>
       <p class="eyebrow" id="resultProgram"></p>
-      <p class="big"><span id="resultPoints">0</span> <span id="resultUnit">points</span></p>
+      <p class="result-stale" id="resultStale" hidden>This result is out of date. Fix the error above and calculate again.</p>
+      <p class="big" id="resultTotal" tabindex="-1"><span id="resultPoints">0</span> <span id="resultUnit">points</span></p>
       <p class="error result-warning" id="resultWarning" role="status" hidden></p>
       <dl class="breakdown" id="breakdown"></dl>
       <p class="note flight-estimate-result" id="resultFlightEstimate" hidden></p>

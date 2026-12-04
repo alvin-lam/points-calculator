@@ -85,6 +85,9 @@ function page(html, e) {
     .replace(/<head>/, '<head>\n  <base href="../../">')
     // Every page uses the same browser title; the share title stays specific.
     .replace(/(<meta name="description" content=")[^"]*/, "$1" + esc(desc))
+    // The lede names the airline and program, so a visitor from a search
+    // engine sees at once that this page is the right one.
+    .replace(/(<p class="lede">)[^<]*/, "$1" + esc("Estimate the " + e.program + " points or miles you will earn on " + (/^(?!uni)[aeiou]|^HK /i.test(e.airline) ? "an " : "a ") + e.airline + " flight. Pick your status and fare to see the total."))
     .replace(/(<link rel="canonical" href=")[^"]*/, "$1" + url)
     .replace(/(<meta property="og:url" content=")[^"]*/, "$1" + url)
     .replace(/(<meta property="og:title" content=")[^"]*/, "$1" + esc(title))
@@ -119,7 +122,7 @@ function build() {
   // Old addresses of merged entries point to the new page (not in the sitemap).
   Object.entries(REDIRECTS).forEach(([from, to]) => {
     const url = SITE + "airlines/" + to + "/";
-    files["airlines/" + from + "/index.html"] = '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Points Calculator | All Trips Considered</title>\n' +
+    files["airlines/" + from + "/index.html"] = '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <title>Points Calculator by All Trips Considered</title>\n' +
       '  <meta name="robots" content="noindex">\n  <link rel="canonical" href="' + url + '">\n' +
       '  <meta http-equiv="refresh" content="0; url=../' + to + '/">\n</head>\n<body>\n  <p>This page moved to <a href="../' + to + '/">' + url + '</a>.</p>\n</body>\n</html>\n';
   });

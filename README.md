@@ -85,7 +85,7 @@ Live site: https://points.alltripsconsidered.com/
 
 ## Features
 
-Every page, including each airline's page, uses the browser title "Points Calculator | All Trips Considered". Share titles and descriptions stay specific to each page.
+Every page, including each airline's page, uses the browser title "Points Calculator by All Trips Considered". Share titles and descriptions stay specific to each page.
 
 ### Using the calculator
 
@@ -104,7 +104,7 @@ Every page, including each airline's page, uses the browser title "Points Calcul
 - The menu starts empty on every visit (a program page opens on its own program). A cross in the search box clears it, removes the chosen program and resets the form.
 - Typing an airline's two-letter IATA code (such as EW, LL or 4Y) lists that airline first, under "Airline code", above any other matches.
 - Once an airline is chosen, its round icon shows inside the airline box, before its name. It hides while you type a new search.
-- Every text box has an × that clears it: the airline search, the airports, and the number boxes (fare, fees, taxes, extras, distance, segments and card charge). It shows only while the box has a value. Number boxes have no up and down arrows, and the mouse wheel scrolls the page instead of changing the number.
+- Every text box has an × that clears it: the airline search, the airports, and the number boxes (fare, fees, taxes, extras, distance, segments and card charge). It shows only while the box has a value. The × is drawn at 28px, but its tap area is 44px tall. Number boxes have no up and down arrows, and the mouse wheel scrolls the page instead of changing the number.
 - Choosing a different airline program clears the text boxes (fare, fees, taxes, extras, airports, distance, segments and card charge) and hides the old result, since it is a new flight. Changing only the credited program (Condor, Icelandair, GOL or Bahamasair) keeps them, since the flight is the same.
 - Typing the start of an airline's name (such as "el al", "united" or "luft") lists that airline first under "Best match". Spaces are optional, so "elal" and "hkexpress" work too. An exact name ranks ahead of a longer name it starts, so "AIR DO" lists AIR DO before Air Dolomiti.
 - Short names work too. An airline name of three or more words matches its initials ("MEA" for Middle East Airlines, "SAA" for South African Airways, "RAM" for Royal Air Maroc, "ANZ" for Air New Zealand). Common nicknames that initials cannot produce are listed in a program's `aliases` ("SIA" for Singapore Airlines, "MAS" for Malaysia Airlines, "PAL" for Philippine Airlines). A short name lists that airline first under "Best match".
@@ -114,7 +114,7 @@ Every page, including each airline's page, uses the browser title "Points Calcul
 - "&" and "and" are the same in a search, and program names also match without spaces, so "miles and more", "Miles & More" and "milesandmore" all find Miles & More (and "milesandsmiles" finds Turkish Airlines).
 - A search that finds nothing tries again allowing one typo per word of four or more letters (a letter added, dropped, changed, or two letters swapped), so "atom rewards" finds Atmos Rewards and "luftansa" finds Lufthansa.
 - A search for a credited program on Condor, Icelandair, GOL or Bahamasair lists that choice by name: "Atmos" finds "Condor | Atmos Rewards" and "Icelandair | Atmos Rewards", and "Rapid Rewards" finds "Southwest Airlines | Rapid Rewards" and "Icelandair | Rapid Rewards". "Flying Blue" also finds "GOL | Flying Blue", and "AAdvantage" finds "GOL | AAdvantage". Choosing one opens the form with that program chosen. A search for the airline itself ("Condor") shows the single entry.
-- For programs that earn by distance, the airport boxes are searchable dropdowns. Their examples use the airport nearest the airline's headquarters to PHL (such as "From (LHR or city)" for Virgin Atlantic), from `data/hq-airports.js`. Typing a three-letter code (such as NRT), a metro area code (such as NYC, TYO or LON), a city name (such as Tokyo) or an airport name (such as Haneda) lists the matching airports, best match first. Major cities whose airports carry other town names (Tokyo with Narita, New York with Newark) are listed in `docs/js/distance.js`.
+- For programs that earn by distance, the airport boxes are searchable dropdowns. Their examples use the airport nearest the airline's headquarters to PHL (such as "From (LHR)" for Virgin Atlantic), from `data/hq-airports.js`. Typing a three-letter code (such as NRT), a metro area code (such as NYC, TYO or LON), a city name (such as Tokyo) or an airport name (such as Haneda) lists the matching airports, best match first. Major cities whose airports carry other town names (Tokyo with Narita, New York with Newark) are listed in `docs/js/distance.js`.
 - LATAM is one entry listed under Chile, Brazil, Peru, Colombia, Ecuador and Paraguay (`countries` on a single program), with the codes LA, JJ, LP, 4C, XL and PZ. LATAM Brasil (JJ) is assumed to earn the same LATAM Pass rates, as the site owner decided, because LATAM Pass Brasil's own earning page blocks automated access.
 - Avianca is one entry listed under Colombia, Ecuador, Costa Rica, El Salvador and Guatemala, where Avianca Group has an operating airline: Avianca (AV), Avianca Ecuador (2K), Avianca Costa Rica (LR), Avianca El Salvador (which flies as AV) and Avianca Guatemala (GU). All earn on the same LifeMiles table, so they share one entry, as the site owner decided. The co-brand cards stay those issued in Colombia and the US.
 - Luxair (LG) is listed under Miles & More. It earns 4 miles per euro of the ticket price, at least 125 per flight. Status members get a 25% bonus on Luxair (against 50% on core Lufthansa Group airlines), for 5 miles per euro. Luxair's own Miles & More page lists "Min. 25% more Miles" for Frequent Traveller, Senator and HON Circle, and is the cited source (the Miles & More Luxair page blocks automated access). Luxair is not a Star Alliance member, so it shows the shared-status note. The US card and the Luxembourg Spuerkeess Miles & More Luxair Visa (1 mile per 2 euros) are shown.
@@ -137,6 +137,12 @@ Every page, including each airline's page, uses the browser title "Points Calcul
 - United and Southwest also list their debit cards, grouped under Debit cards in the card menu.
 - Each program shows the month its rules were last reviewed, for example "Rules last reviewed November 2026."
 - Each result ends with a trademark note, for example: "The Cape Air name and logo, and the Atmos Rewards program name, are trademarks and copyrighted material of their owners, shown only to identify the airline and its program. This site is not affiliated with or endorsed by them." It says "their owners" because a partner program (Atmos Rewards on Cape Air) belongs to another airline.
+- The result lists only the amounts entered: blank optional fees and taxes are left out. Each rate, such as "0.75 miles per mile flown", sits on its own line under its number.
+- Screen readers hear one short line after each calculation ("Estimate: 3,064 miles."), not the whole card. On a phone, the page scrolls to the result and moves focus to the total.
+- An error names the field and what to fix, without "Please": "Enter the airfare.", "The airfare cannot be negative." or "Enter the miles flown, or choose the airports." The field gets a red border and focus, and the message is linked to it for screen readers. Typing in the field clears the error. A result already on screen stays, marked "This result is out of date."
+- Every hint under a field is linked to that field (`aria-describedby`), so screen readers read it with the field.
+- On airlines with a credit choice, the question "Which program do you credit this flight to?" comes right under Airline Program, since the alliance, level and fields below depend on it. A change is announced to screen readers, for example "Form updated for Flying Blue: choose the airports or enter the distance."
+- The trademark note uses the full muted text color, so it meets 4.5:1 contrast on every result card.
 
 ### How it calculates
 
@@ -283,6 +289,9 @@ Every airline, alliance and alliance status badge has a full logo, a square icon
 
 The Appearance panel sets the mode (Auto, Light, Dark) and the accent color. By default the accent follows the selected airline's brand color, and the Color list lets visitors pick any airline's color instead.
 
+- In browsers with the Popover API, the panel is a popover. The browser keeps it on top, closes it on a click outside or Escape, and returns focus to the button. Other browsers use the script-driven panel, which works the same way.
+- The accent color is adjusted until it reaches 4.6:1 contrast on every surface it is used on: the page, the cards and the result card. All airline colors pass in light and dark mode.
+
 ### Install and offline use
 
 The site installs as an app and opens offline. `docs/js/install.js` invites visitors to add the calculator to their home screen:
@@ -294,7 +303,7 @@ The site installs as an app and opens offline. `docs/js/install.js` invites visi
 
 ### Program pages
 
-Each program has its own page at `/airlines/<name>/` (for example `/airlines/lufthansa/`). The page opens the calculator with that program chosen. It uses the common browser title but has its own description and share-image text, such as "Estimate the Infinity MileageLands points or miles you will earn on an EVA Air flight". The description uses "a" or "an" by how the airline's name sounds ("a United Airlines flight", "an HK Express flight") and names the airline's alliance when it has one. Each page also gives search engines structured data about the airline: its name, two-letter code, alliance and square logo.
+Each program has its own page at `/airlines/<name>/` (for example `/airlines/lufthansa/`). The page opens the calculator with that program chosen. It uses the common browser title, but its intro line names the program and airline ("Estimate the Smiles points or miles you will earn on a GOL flight. Pick your status and fare to see the total."), and it has its own description and share-image text, such as "Estimate the Infinity MileageLands points or miles you will earn on an EVA Air flight". The description uses "a" or "an" by how the airline's name sounds ("a United Airlines flight", "an HK Express flight") and names the airline's alliance when it has one. Each page also gives search engines structured data about the airline: its name, two-letter code, alliance and square logo.
 
 ## Privacy
 
@@ -407,6 +416,7 @@ The site follows the All Trips Considered template (`atc-pwa-template`).
 
 - **Content-Security-Policy.** Every page carries the policy as a `<meta>` tag. It forbids inline scripts and styles, `eval` and outside resources.
 - **Trusted Types are enforced.** The browser blocks `innerHTML`, `insertAdjacentHTML`, `document.write` and script URLs. Build the interface with `textContent`, `createElement` and `replaceChildren()`. The only allowed policy is `sw`, which accepts nothing but `sw.js` so the service worker can register.
+- **Logical CSS properties.** The stylesheets use start and end (`padding-inline-start`, `inset-inline-end`, `text-align: end`) instead of left and right, so a right-to-left language can be added later. The dropdown arrow in the search boxes is still drawn from the right edge.
 - **Self-hosted fonts and no third-party requests.** Scripts, styles, fonts and data load only from this site. The Instrument Serif font is self-hosted in `docs/fonts/`.
 - **Checked input.** Saved values are checked against known options before use, and the airport list is plain JSON fetched from this site.
 

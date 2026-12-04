@@ -168,7 +168,13 @@
       input.addEventListener("input", function () { resultEl.hidden = true; });
       money.appendChild(sym); money.appendChild(input);
       div.appendChild(label); div.appendChild(money);
-      if (f.hint) { var small = document.createElement("small"); small.textContent = f.hint; div.appendChild(small); }
+      if (f.hint) {
+        var small = document.createElement("small");
+        small.id = "extra-" + f.id + "-hint";
+        small.textContent = f.hint;
+        div.appendChild(small);
+        input.setAttribute("aria-describedby", small.id);
+      }
       box.appendChild(div);
     });
   }
@@ -178,7 +184,7 @@
       var f = p.extraFields[i];
       var el = $("extra-" + f.id);
       var v = el ? (parseFloat(el.value) || 0) : 0;
-      if (v < 0) return { error: f.label + " cannot be negative." };
+      if (v < 0) return { error: f.label + " cannot be negative.", field: el };
       out.items.push({ def: f, amount: v });
       out.total += v;
     }
@@ -725,8 +731,8 @@
   var HQ = window.HQ_AIRPORTS || {};
   function syncAirportExamples() {
     var from = HQ[programEl.value];
-    $("fromAirport").placeholder = "From (" + (from && from !== "PHL" ? from : "JFK") + " or city)";
-    $("toAirport").placeholder = "To (PHL or city)";
+    $("fromAirport").placeholder = "From (" + (from && from !== "PHL" ? from : "JFK") + ")";
+    $("toAirport").placeholder = "To (PHL)";
   }
   function onProgramChange() {
     syncAirportExamples();
@@ -774,7 +780,7 @@
       $("statusLabel").textContent = "Membership Level";
       usedCardNo.checked = true;
       resultEl.hidden = true;
-      errorEl.hidden = true;
+      clearError();
       return;
     }
 
@@ -965,7 +971,7 @@
     $("earnHint").textContent = p.earnHint || "The way you chose in your account.";
     syncEarnFields();
     resultEl.hidden = true;
-    errorEl.hidden = true;
+    clearError();
   }
 
   // Distance, segment, and route-band earning do not depend on the price,
@@ -1309,25 +1315,56 @@
     return { points: points, rateLabel: rateLabel, capped: capped };
   }
 
-  function row(dl, term, value) {
+  // A breakdown row. An optional detail (the rate) goes on its own line
+  // under the value, so it does not wrap mid-phrase on a phone.
+  function row(dl, term, value, detail) {
     var dt = document.createElement("dt");
     var dd = document.createElement("dd");
     dt.textContent = term;
     dd.textContent = value;
+    if (detail) {
+      var rate = document.createElement("span");
+      rate.className = "rate";
+      rate.textContent = detail;
+      dd.appendChild(rate);
+    }
     dl.appendChild(dt);
     dl.appendChild(dd);
   }
 
-  function showError(msg) {
+  // An error names the field, marks it invalid, links the message to it and
+  // moves focus there. A result already on screen stays, marked out of date.
+  var invalidEl = null;
+  function clearError() {
+    errorEl.hidden = true;
+    if (!invalidEl) return;
+    invalidEl.removeAttribute("aria-invalid");
+    var ids = (invalidEl.getAttribute("aria-describedby") || "").split(" ").filter(function (x) { return x && x !== "error"; });
+    if (ids.length) invalidEl.setAttribute("aria-describedby", ids.join(" "));
+    else invalidEl.removeAttribute("aria-describedby");
+    invalidEl = null;
+  }
+  function showError(msg, field) {
+    clearError();
     errorEl.textContent = msg;
     errorEl.hidden = false;
-    resultEl.hidden = true;
+    $("resultStale").hidden = resultEl.hidden;
+    if (field && !field.hidden && field.offsetParent !== null) {
+      invalidEl = field;
+      field.setAttribute("aria-invalid", "true");
+      var ids = (field.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
+      ids.unshift("error");
+      field.setAttribute("aria-describedby", ids.join(" "));
+      field.focus();
+    }
   }
+  // Typing in the marked field clears its error.
+  form.addEventListener("input", function (e) { if (invalidEl && e.target === invalidEl) clearError(); });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var p = current();
-    if (!p) return showError("Please choose an airline program.");
+    if (!p) return showError("Choose an airline program.", $("programSearch"));
 
     // Distance in miles: the exact figure when it came from an airport or
     // route lookup, otherwise the typed value (converted from km if needed).
@@ -1347,7 +1384,7 @@
     // (Southwest, Allegiant) earn on the base fare only.
     // Seats and bags bought on the booking earn like the fare (p.addons).
     var addons = fareUsed && p.addons ? (parseFloat(addonsEl.value) || 0) : 0;
-    if (addons < 0) return showError("Seats, bags and/or bundles cannot be negative.");
+    if (addons < 0) return showError("Seats, bags and/or bundles cannot be negative.", addonsEl);
     // Some airlines list extras that do not earn (British Airways, Iberia,
     // Aer Lingus); they still count toward the trip cost and card earning.
     // An addonsRate means extras earn their own flat rate (Air Transat).
@@ -1358,13 +1395,13 @@
     // A few programs earn on taxes too (airBaltic: the ticket's total charges).
     var earnBase = airfare + (p.baseFareOnly ? 0 : carrier) + earnAddons + (p.taxesEarn ? taxes : 0);
     var extras = readExtraFields(p);
-    if (extras.error) return showError(extras.error);
+    if (extras.error) return showError(extras.error, extras.field);
     var tripCost = airfare + carrier + addons + taxes + extras.total;
     // GoWild!: the fare earns 1 mile, and the Early Booking Fee earns at
     // the status and fare type rate. There are no carrier-imposed fees.
     var gowild = fareUsed && goWildOn();
     var gowildFee = gowild ? (parseFloat(gowildFeeEl.value) || 0) : 0;
-    if (gowildFee < 0) return showError("The GoWild Early Booking Fee cannot be negative.");
+    if (gowildFee < 0) return showError("The GoWild Early Booking Fee cannot be negative.", gowildFeeEl);
     if (gowild) {
       airfare = 0.01;
       carrier = 0;
@@ -1372,19 +1409,21 @@
       tripCost = airfare + gowildFee + addons + taxes;
     }
 
-    if (fareUsed && (!(airfare >= 0) || airfareEl.value === "")) return showError("Please enter your airfare.");
-    if (carrier < 0) return showError("Carrier-imposed fees cannot be negative.");
-    if (taxes < 0) return showError("Taxes and airport fees cannot be negative.");
+    if (fareUsed && airfare < 0) return showError("The airfare cannot be negative.", airfareEl);
+    if (fareUsed && (!(airfare >= 0) || airfareEl.value === "")) return showError("Enter the airfare.", airfareEl);
+    if (carrier < 0) return showError("Carrier-imposed fees cannot be negative.", carrierEl);
+    if (taxes < 0) return showError("Taxes and airport fees cannot be negative.", taxesEl);
     var routeFixed = method === "distance" && p.zones && find(p.zones, zoneEl.value).fixed;
-    if (method === "distance" && !routeFixed && !(distance > 0)) return showError("Please enter the " + (unitIsKm(p) ? "kilometres" : "miles") + " flown for this trip.");
-    if (method === "distance" && !routeFixed && unitDistance !== Math.floor(unitDistance)) return showError("Please enter the " + (unitIsKm(p) ? "kilometres" : "miles") + " flown as a whole number.");
-    if (method === "segments" && !(segments > 0)) return showError("Please enter the number of segments flown.");
-    if (method === "segments" && !Number.isInteger(segments)) return showError("Please enter a whole number of segments.");
-    if (method === "segments" && segments > MAX_SEGMENTS) return showError("Please enter at most " + MAX_SEGMENTS + " segments for one trip.");
-    if (method === "distance" && !routeFixed && unitDistance < 1) return showError("Please enter a distance of at least " + unitText(p, 1).replace(/miles$/, "mile") + ".");
-    if (method === "distance" && !routeFixed && distance > MAX_MILES) return showError("Please enter a distance of at most " + unitText(p, unitIsKm(p) ? 20000 : MAX_MILES) + ". No flight is longer than that.");
+    if (method === "distance" && !routeFixed && !(distance > 0)) return showError("Enter the " + (unitIsKm(p) ? "kilometres" : "miles") + " flown, or choose the airports.", distanceEl.value === "" && fromAirport && fromAirport.offsetParent !== null ? fromAirport : distanceEl);
+    if (method === "distance" && !routeFixed && unitDistance !== Math.floor(unitDistance)) return showError("Enter the " + (unitIsKm(p) ? "kilometres" : "miles") + " flown as a whole number.", distanceEl);
+    if (method === "segments" && !(segments > 0)) return showError("Enter the number of segments flown.", segmentsEl);
+    if (method === "segments" && !Number.isInteger(segments)) return showError("Enter a whole number of segments.", segmentsEl);
+    if (method === "segments" && segments > MAX_SEGMENTS) return showError("Enter at most " + MAX_SEGMENTS + " segments for one trip.", segmentsEl);
+    if (method === "distance" && !routeFixed && unitDistance < 1) return showError("Enter a distance of at least " + unitText(p, 1).replace(/miles$/, "mile") + ".", distanceEl);
+    if (method === "distance" && !routeFixed && distance > MAX_MILES) return showError("Enter a distance of at most " + unitText(p, unitIsKm(p) ? 20000 : MAX_MILES) + ". No flight is longer than that.", distanceEl);
 
-    errorEl.hidden = true;
+    clearError();
+    $("resultStale").hidden = true;
     var cur = p.currency || "USD";
     var usd = money[cur] || (money[cur] = new Intl.NumberFormat(LOCALE, { style: "currency", currency: cur }));
     var status = find(p.statuses, statusEl.value);
@@ -1431,7 +1470,7 @@
       // A card that earns a flight bonus just for holding it (El Al FLY
       // CARD) can be held without paying with it: no amount, no card points.
       if (!(charged > 0) && card.flightBonusPct) charged = 0;
-      else if (!(charged > 0)) return showError("Please enter the amount charged to your card in " + cardSymbols[cardCurrency] + ".");
+      else if (!(charged > 0)) return showError("Enter the amount charged to your card in " + cardSymbols[cardCurrency] + ".", cardChargeEl);
     }
     // A card's rate can depend on the fare type (Breeze Easy Visa).
     var cardRate = card ? (card.rates && fareType && card.rates[fareType.id] != null ? card.rates[fareType.id] : card.rate) : 0;
@@ -1457,7 +1496,7 @@
     // 3/10,000 is 989.9999...).
     var cardPoints = card ? (p.decimals ? Math.floor(cardEarn * 100 + 1e-6) / 100 : Math.floor(cardEarn + 1e-6)) : 0;
     var total = r.points + cardPoints;
-    if (!isFinite(total) || !isFinite(tripCost) || !isFinite(charged)) return showError("One of the amounts is too large to calculate. Please check the numbers you entered.");
+    if (!isFinite(total) || !isFinite(tripCost) || !isFinite(charged)) return showError("One of the amounts is too large to calculate. Check the numbers you entered.");
     // Very high amounts still calculate, with a note to check them.
     var warnings = [];
     if (fareUsed && isHighAmount(tripCost, cur)) warnings.push("The amounts entered add up to " + usd.format(tripCost) + ", which is unusually high for one trip. Please check them for a typo.");
@@ -1507,11 +1546,12 @@
     if (fareUsed) {
       row(dl, "Airfare", usd.format(airfare) + (gowild ? " (GoWild!)" : ""));
       if (gowild) row(dl, "GoWild Early Booking Fee", usd.format(gowildFee));
-      if (p.addons && !p.addonsNoEarn) row(dl, p.addonsLabel || "Seats, Bags and/or Bundles", usd.format(addons));
-      if (!gowild && !p.noCarrier) row(dl, p.carrierLabel || "Carrier-imposed Fees", usd.format(carrier) + (p.baseFareOnly && carrier ? " (does not earn)" : ""));
-      if (p.addons && p.addonsNoEarn) row(dl, p.addonsLabel, usd.format(addons) + (addons ? " (does not earn)" : ""));
+      // Optional amounts left blank (zero) are not listed.
+      if (p.addons && !p.addonsNoEarn && addons) row(dl, p.addonsLabel || "Seats, Bags and/or Bundles", usd.format(addons));
+      if (!gowild && !p.noCarrier && carrier) row(dl, p.carrierLabel || "Carrier-imposed Fees", usd.format(carrier), p.baseFareOnly ? "Does not earn" : "");
+      if (p.addons && p.addonsNoEarn && addons) row(dl, p.addonsLabel, usd.format(addons), "Does not earn");
       extras.items.forEach(function (x) { if (x.amount) row(dl, x.def.label, usd.format(x.amount)); });
-      row(dl, "Taxes & Airport Fees", usd.format(taxes) + (p.taxesEarn && taxes ? " (earns)" : ""));
+      if (taxes) row(dl, "Taxes & Airport Fees", usd.format(taxes), p.taxesEarn ? "Earns" : "");
       row(dl, "Total trip cost", usd.format(tripCost));
     }
     if (method === "distance" && !routeFixed) row(dl, p.distanceRow || "Distance flown", countedText(p, distance));
@@ -1523,15 +1563,15 @@
       if (rp.fare) row(dl, "Fare", rp.fare);
     } else if (method === "zone" && p.zones.length > 1) row(dl, "Route", find(p.zones, zoneEl.value).name);
     if (method === "cardOnly") row(dl, "Flight earning", p.flightLabel ? p.flightLabel.charAt(0).toUpperCase() + p.flightLabel.slice(1) : "Not estimated");
-    else row(dl, "Flight earning", num.format(r.points) + " (" + r.rateLabel + ")");
+    else row(dl, "Flight earning", num.format(r.points), r.rateLabel.charAt(0).toUpperCase() + r.rateLabel.slice(1));
     if (card && (card.rate || card.tiers || card.rates) && (charged > 0 || !card.flightBonusPct)) {
       var cardMoney = foreignCard || !fareUsed
         ? cardSymbols[cardCurrency] + charged.toLocaleString(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 })
         : usd.format(charged);
       var sym = foreignCard || !fareUsed ? cardSymbols[cardCurrency] : symbols[p.currency || "USD"];
       // A card can state its rate as "1 per N" (Airpoints: 1 per NZ$70).
-      row(dl, "Card earning", num.format(cardPoints) + " (" +
-        (cardFx ? "1 per " + sym + num.format(card.foreignPer) : card.rateText ? card.rateText : card.per ? "1 per " + sym + num.format(card.per) : num.format(cardRate) + " per " + sym.trim()) + " on " + cardMoney + (cardFx ? ", foreign currency" : "") + ")");
+      row(dl, "Card earning", num.format(cardPoints),
+        (cardFx ? "1 per " + sym + num.format(card.foreignPer) : card.rateText ? card.rateText : card.per ? "1 per " + sym + num.format(card.per) : num.format(cardRate) + " per " + sym.trim()) + " on " + cardMoney + (cardFx ? ", foreign currency" : ""));
     }
     // Skip the value rows for programs without a reliable point value.
     if (p.centsPerPoint) {
@@ -1540,7 +1580,7 @@
       // units (Aircalin: "at 1.43 XPF each").
       var vCur = p.currency || "USD";
       var perPoint = minorUnit[vCur] ? p.centsPerPoint + minorUnit[vCur] : num.format(p.centsPerPoint / 100) + " " + vCur;
-      row(dl, "Approximate value", usd.format(value) + " (at " + perPoint + " each)");
+      row(dl, "Approximate value", usd.format(value), "At " + perPoint + " each");
       if (tripCost > 0) {
         row(dl, "Return on total cost", (value / tripCost * 100).toFixed(1) + "%");
       }
@@ -1589,9 +1629,16 @@
       (tmProgram && tmProgram !== tmAirline ? ", and the " + tmProgram + " program name," : "") +
       " are trademarks and copyrighted material of their owners, shown only to identify the airline and its program. This site is not affiliated with or endorsed by them.";
     resultEl.hidden = false;
-    // On a single-column (phone) layout, bring the result into view.
+    // Screen readers hear one short line, not the whole card. Cleared first
+    // so the same total is announced again.
+    var announce = $("resultAnnounce");
+    announce.textContent = "";
+    setTimeout(function () { announce.textContent = "Estimate: " + num.format(total) + " " + p.unit + "."; }, 50);
+    // On a single-column (phone) layout, bring the result into view and
+    // move focus to the total, so the next swipe reads the breakdown.
     if (window.matchMedia("(max-width: 959px)").matches) {
       resultEl.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      $("resultTotal").focus({ preventScroll: true });
     }
   });
 
@@ -1843,7 +1890,7 @@
       onProgramChange();
       syncClear();
       resultEl.hidden = true;
-      errorEl.hidden = true;
+      clearError();
       searchEl.focus();
     });
   }
@@ -2147,9 +2194,13 @@
     return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
   }
   // Shift a color toward black or white until it meets the contrast target.
+  // `against` is one color or a list of the surfaces the color sits on
+  // (page, card and result card); every one must meet the target.
   function adjust(c, toward, against, target) {
+    var list = typeof against[0] === "number" ? [against] : against;
+    var low = function (x) { return Math.min.apply(null, list.map(function (b) { return contrast(x, b); })); };
     var w = 0, out = c;
-    while (contrast(out, against) < target && w < 1) { w += 0.05; out = mix(c, toward, w); }
+    while (low(out) < target && w < 1) { w += 0.05; out = mix(c, toward, w); }
     return out;
   }
   // Color choice from the Appearance panel: "auto" follows the selected
@@ -2181,14 +2232,16 @@
     }
     var c = hexToRgb(brand), white = [255, 255, 255], ink = [15, 20, 28];
     var accent, accentText, resultBg;
+    // The accent is used for links on the page, the cards and the result
+    // card, so it must read on all three, not only on the page background.
     if (isDark()) {
-      accent = adjust(c, white, ink, 4.6);
-      accentText = contrast(accent, ink) >= contrast(accent, white) ? "#0f141c" : "#ffffff";
       resultBg = mix([24, 33, 48], c, 0.12);
+      accent = adjust(c, white, [ink, [24, 33, 48], resultBg], 4.6);
+      accentText = contrast(accent, ink) >= contrast(accent, white) ? "#0f141c" : "#ffffff";
     } else {
-      accent = adjust(c, [0, 0, 0], [244, 246, 249], 4.6);
-      accentText = "#ffffff";
       resultBg = mix(white, c, 0.08);
+      accent = adjust(c, [0, 0, 0], [[244, 246, 249], white, resultBg], 4.6);
+      accentText = "#ffffff";
     }
     style.setProperty("--accent", rgbToHex(accent));
     // The wordmark title (and other --site-accent text) follows the color too.
@@ -2287,10 +2340,39 @@
       }
       syncAppearance();
     });
-    appearanceBtn.addEventListener("click", function (e) { e.stopPropagation(); if (appearancePanel.hidden) openPanel(); else closePanel(false); });
-    appearancePanel.addEventListener("click", function (e) { e.stopPropagation(); });
-    document.addEventListener("click", function () { closePanel(false); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !appearancePanel.hidden) closePanel(true); });
+    // Where the browser supports the Popover API, the panel is a popover:
+    // the browser handles the top layer, clicks outside, Escape and focus
+    // return. Older browsers keep the script-driven panel below.
+    var usePopover = typeof appearancePanel.showPopover === "function" && "popoverTargetElement" in appearanceBtn;
+    if (usePopover) {
+      appearancePanel.hidden = false;
+      appearancePanel.popover = "auto";
+      appearanceBtn.popoverTargetElement = appearancePanel;
+      appearanceBtn.removeAttribute("aria-expanded");
+      // A popover sits in the top layer, so it is placed under the button
+      // by script (CSS anchor positioning is not yet widely supported).
+      var placePanel = function () {
+        var r = appearanceBtn.getBoundingClientRect();
+        var rtl = getComputedStyle(appearanceBtn).direction === "rtl";
+        appearancePanel.style.top = Math.round(r.bottom + 8) + "px";
+        appearancePanel.style.left = rtl ? Math.round(Math.max(8, r.left)) + "px" : "auto";
+        appearancePanel.style.right = rtl ? "auto" : Math.round(Math.max(8, document.documentElement.clientWidth - r.right)) + "px";
+      };
+      appearancePanel.addEventListener("beforetoggle", function (e) {
+        if (e.newState === "open") { renderSchemes(); syncAppearance(); placePanel(); }
+      });
+      appearancePanel.addEventListener("toggle", function (e) {
+        if (e.newState !== "open") return;
+        var checked = appearancePanel.querySelector('input[name="mode"]:checked');
+        if (checked) checked.focus();
+      });
+      window.addEventListener("resize", function () { if (appearancePanel.matches(":popover-open")) placePanel(); });
+    } else {
+      appearanceBtn.addEventListener("click", function (e) { e.stopPropagation(); if (appearancePanel.hidden) openPanel(); else closePanel(false); });
+      appearancePanel.addEventListener("click", function (e) { e.stopPropagation(); });
+      document.addEventListener("click", function () { closePanel(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !appearancePanel.hidden) closePanel(true); });
+    }
   }
   if (systemDark.addEventListener) systemDark.addEventListener("change", syncAppearance);
   programEl.addEventListener("change", applyAirlineColors);
@@ -2357,7 +2439,7 @@
     if (routeSelect) { routeSelect.value = ""; delete routeSelect.dataset.program; }
     airfareEl.readOnly = false;
     resultEl.hidden = true;
-    errorEl.hidden = true;
+    clearError();
   });
   programEl.addEventListener("change", onProgramChange);
   statusEl.addEventListener("change", syncAllianceStatus);
@@ -2378,6 +2460,17 @@
     var key = programEl.value.split(":")[0];
     programEl.value = key + ":" + creditEl.value;
     onProgramChange();
+    // Tell screen readers what the form now asks for, since the fields
+    // below can change (Smiles asks for the fare, Flying Blue the distance).
+    var p = current();
+    if (!p) return;
+    var m = earnMethod(p).id;
+    var ask = usesFare(m) ? "enter the fare" : m === "distance" ? "choose the airports or enter the distance" :
+      m === "segments" ? "enter the segments flown" : m === "cardOnly" ? "no flight entry is needed" : "choose the route";
+    var credited = creditEl.options[creditEl.selectedIndex].textContent;
+    var live = $("creditStatus");
+    live.textContent = "";
+    setTimeout(function () { live.textContent = "Form updated for " + credited + ": " + ask + "."; }, 50);
   });
   fareTypeEl.addEventListener("change", syncExtraVisibility);
   fareTypeEl.addEventListener("change", function () {

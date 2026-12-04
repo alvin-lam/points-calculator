@@ -31,8 +31,8 @@ const smiles = {
   fareTypeLabel: "Route",
   defaultFareType: "sa",
   fareTypes: [
-    { id: "sa", name: "Within South America, including Brazil (fare in R$)", currency: "BRL" },
-    { id: "intl", name: "To or from outside South America (fare in US$)", currency: "USD" }
+    { id: "sa", name: "Within South America (fare in R$)", currency: "BRL" },
+    { id: "intl", name: "Outside South America (fare in US$)", currency: "USD" }
   ],
   statuses: [
     { id: "smiles", name: "Smiles", rates: { sa: 1, intl: 5 } },
