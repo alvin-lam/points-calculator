@@ -339,6 +339,7 @@ tools/build-pages.js              Builds the program pages, sitemap.xml and robo
 tools/og-image.html               Source for docs/icons/og-image.png
 .claude/agents/qc.md              QC agent: on-demand checks of display, calculations, program changes, airports and README accuracy
 .claude/agents/bug-hunter.md      Bug Hunter agent: on-demand hunt for edge cases, security and privacy issues, and hidden bugs
+.claude/agents/ux-researcher.md   UI/UX Researcher agent: researches current UI and UX practice, reviews the front end and returns a ranked design brief (copied from the template)
 ```
 
 ### Data design
