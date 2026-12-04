@@ -12,7 +12,10 @@
 const atmosPartner = require("../atmos-partner.js");
 
 const sold = "Alaska says only select flights sold by Alaska or Hawaiian earn points.";
-const entry = (id, name, country, opts) => ({ id, name, country, program: atmosPartner(name, opts) });
+// US airlines sit under "United States" in a "Commuter & Regional"
+// sub-heading, after the major airlines (menuGroup).
+const entry = (id, name, country, opts) => Object.assign({ id, name, country, program: atmosPartner(name, opts) },
+  country === "US" ? { menuGroup: "Commuter & Regional" } : {});
 
 const airlines = [
   entry("aleutian", "Aleutian Airways", "US"),

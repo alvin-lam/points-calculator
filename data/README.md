@@ -67,6 +67,9 @@ the airline's own country. An airline's eliteRate replaces the rate of statuses 
 elite, and its note is added to the program note. An airline's program
 object, when present, replaces program fields such as currency,
 statuses, cards, and note (IAG).
+An airline's menuGroup (optional) lists it under a sub-heading after its
+country's main list, such as "Commuter & Regional" under United States
+for the six small Atmos partners.
 
 aliases (optional): other names the airline menu search matches, such
 as "SIA" for Singapore Airlines. A grouped airline can have its own.

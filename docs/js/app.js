@@ -490,7 +490,16 @@
         }
       });
       choices.sort(function (a, b) { return a[1].localeCompare(b[1]); });
-      if (choices.length) groups.push({ label: c.label, items: choices });
+      // Airlines with a menuGroup ("Commuter & Regional") follow the
+      // country's main list under their own sub-heading.
+      var subOf = function (ch) { return (ch[2] && ch[2].menuGroup) || ""; };
+      var main = choices.filter(function (ch) { return !subOf(ch); });
+      if (main.length) groups.push({ label: c.label, items: main });
+      var subNames = [];
+      choices.forEach(function (ch) { var n = subOf(ch); if (n && subNames.indexOf(n) === -1) subNames.push(n); });
+      subNames.forEach(function (n) {
+        groups.push({ label: n, parent: c.label, items: choices.filter(function (ch) { return subOf(ch) === n; }) });
+      });
     });
     // A search that starts an airline's name ("El Al", "united") lists
     // that airline first, in a "Best match" group.
@@ -505,7 +514,7 @@
           if (hit && !best.some(function (t) { return t[0] === ch[0]; })) best.push(ch);
           return !hit;
         });
-        return { label: g.label, items: rest };
+        return { label: g.label, parent: g.parent, items: rest };
       }).filter(function (g) { return g.items.length; });
       // An exact name ("Air Do") ranks ahead of a name it starts ("Air
       // Dolomiti").
@@ -527,7 +536,7 @@
           if (hit && !top.some(function (t) { return t[0] === ch[0]; })) top.push(ch);
           return !hit;
         });
-        return { label: g.label, items: rest };
+        return { label: g.label, parent: g.parent, items: rest };
       }).filter(function (g) { return g.items.length; });
       if (top.length) groups.unshift({ label: "Airline code " + words[0].toUpperCase(), items: top });
     }
@@ -539,7 +548,7 @@
     programEl.appendChild(option("", "Choose a program"));
     collect("").forEach(function (g) {
       var group = document.createElement("optgroup");
-      group.label = g.label;
+      group.label = g.parent ? g.parent + ": " + g.label : g.label;
       g.items.forEach(function (ch) { group.appendChild(option(ch[0], ch[1])); });
       programEl.appendChild(group);
     });
@@ -1713,11 +1722,17 @@
     var q = String(filter || "").trim();
     listEl.replaceChildren();
     var n = 0;
-    groups.forEach(function (g) {
+    groups.forEach(function (g, gi) {
       var head = document.createElement("li");
       head.className = "combo-group";
       head.setAttribute("role", "presentation");
-      head.textContent = g.label;
+      // A sub-heading ("Commuter & Regional") sits under its country. When
+      // a search leaves the country's main list empty, it names the country.
+      if (g.parent) {
+        var underParent = gi > 0 && (groups[gi - 1].label === g.parent || groups[gi - 1].parent === g.parent);
+        head.className += " combo-subgroup";
+        head.textContent = underParent ? g.label : g.parent + ": " + g.label;
+      } else head.textContent = g.label;
       listEl.appendChild(head);
       g.items.forEach(function (ch) {
         var li = document.createElement("li");

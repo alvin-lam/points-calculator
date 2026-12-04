@@ -100,7 +100,7 @@ Every page, including each airline's page, uses the browser title "Points Calcul
 
 ### Program menu and alliances
 
-- The program menu keeps the United States, Canada, and Mexico at the top and sorts the other countries alphabetically. Each airline has a small circular icon beside its name.
+- The program menu keeps the United States, Canada, and Mexico at the top and sorts the other countries alphabetically. Under United States, the major airlines come first, and Aleutian Airways, Cape Air, Contour Airlines, Kenmore Air, Mokulele Airlines and Southern Airways Express follow under a "Commuter & Regional" sub-heading. A search that finds only one of them names the country in the sub-heading ("United States 🇺🇸: Commuter & Regional"). Each airline has a small circular icon beside its name.
 - The menu starts empty on every visit (a program page opens on its own program). A cross in the search box clears it, removes the chosen program and resets the form.
 - Typing an airline's two-letter IATA code (such as EW, LL or 4Y) lists that airline first, under "Airline code", above any other matches.
 - Once an airline is chosen, its round icon shows inside the airline box, before its name. It hides while you type a new search.
